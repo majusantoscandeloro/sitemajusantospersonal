@@ -3,7 +3,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import { AppRouter } from "@/lib/appRouter";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { AnalyticsRoutes } from "@/components/AnalyticsInit";
@@ -16,26 +17,29 @@ import {
 import { PATHS } from "@/config/site";
 import ErrorBoundary from "./components/ErrorBoundary";
 
-/** Home eager — LCP / primeira pintura. Demais rotas em chunks separados. */
+/**
+ * Páginas indexáveis entram no bundle inicial para o HTML pré-renderizado
+ * e a primeira pintura do React serem a mesma árvore (hidratação).
+ * Rotas transacionais continuam em chunks separados.
+ */
 import Index from "./pages/Index";
+import Programs from "./pages/Programs";
+import ProgramPage from "./pages/ProgramPage";
+import Consulting from "./pages/Consulting";
+import Links from "./pages/Links";
+import Eventos from "./pages/Eventos";
+import UgcCreator from "./pages/UgcCreator";
+import WellnessExperience from "./pages/WellnessExperience";
+import { PrivacyPage, TermsPage } from "./pages/Legal";
 
-const Programs = lazy(() => import("./pages/Programs"));
-const ProgramPage = lazy(() => import("./pages/ProgramPage"));
-const Consulting = lazy(() => import("./pages/Consulting"));
-const Links = lazy(() => import("./pages/Links"));
 const Cart = lazy(() => import("./pages/Cart"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Success = lazy(() => import("./pages/Success"));
 const Pending = lazy(() => import("./pages/Pending"));
 const Failure = lazy(() => import("./pages/Failure"));
 const MyAccount = lazy(() => import("./pages/MyAccount"));
-const WellnessExperience = lazy(() => import("./pages/WellnessExperience"));
-const Eventos = lazy(() => import("./pages/Eventos"));
-const UgcCreator = lazy(() => import("./pages/UgcCreator"));
 const LegacyWellnessRedirect = lazy(() => import("./pages/LegacyWellnessRedirect"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const PrivacyPage = lazy(() => import("./pages/Legal").then((module) => ({ default: module.PrivacyPage })));
-const TermsPage = lazy(() => import("./pages/Legal").then((module) => ({ default: module.TermsPage })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,7 +63,7 @@ function RouteFallback() {
   );
 }
 
-const App = () => {
+const App = ({ ssrPath }: { ssrPath?: string }) => {
   try {
     return (
       <ErrorBoundary>
@@ -69,7 +73,7 @@ const App = () => {
               <CartProvider>
                 <Toaster />
                 <Sonner />
-                <BrowserRouter>
+                <AppRouter ssrPath={ssrPath}>
                   <AnalyticsRoutes />
                   <CookieBanner />
                   <Suspense fallback={<RouteFallback />}>
@@ -97,7 +101,7 @@ const App = () => {
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </Suspense>
-                </BrowserRouter>
+                </AppRouter>
               </CartProvider>
             </AuthProvider>
           </TooltipProvider>

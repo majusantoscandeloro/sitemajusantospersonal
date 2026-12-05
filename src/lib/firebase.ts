@@ -1,6 +1,6 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
 
 // Configuração do Firebase
 // IMPORTANTE: Substitua essas variáveis pelas suas credenciais do Firebase
@@ -14,13 +14,25 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID || 'your-app-id',
 };
 
-// Inicializar Firebase
-const app = initializeApp(firebaseConfig);
+/**
+ * Firebase só inicializa no browser. O prerender roda em Node e não pode
+ * chamar getAuth/getFirestore durante o import.
+ */
+const firebase =
+  typeof window === 'undefined'
+    ? null
+    : (() => {
+        const app = initializeApp(firebaseConfig);
+        return { app, auth: getAuth(app), db: getFirestore(app) };
+      })();
 
-// Inicializar Auth
-export const auth = getAuth(app);
+export const auth = (firebase?.auth ?? null) as Auth | null;
 
-// Inicializar Firestore
-export const db = getFirestore(app);
+export function getDb(): Firestore {
+  if (!firebase?.db) {
+    throw new Error('Firestore indisponível fora do browser.');
+  }
+  return firebase.db;
+}
 
-export default app;
+export default (firebase?.app ?? null) as FirebaseApp | null;

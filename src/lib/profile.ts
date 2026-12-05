@@ -1,5 +1,5 @@
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from './firebase';
+import { getDb } from './firebase';
 
 export interface UserProfile {
   name: string;
@@ -20,7 +20,7 @@ export type UserProfileInput = {
  */
 export async function getUserProfile(uid: string): Promise<UserProfile | null> {
   try {
-    const profileRef = doc(db, 'profiles', uid);
+    const profileRef = doc(getDb(), 'profiles', uid);
     const profileSnap = await getDoc(profileRef);
     
     if (profileSnap.exists()) {
@@ -50,7 +50,7 @@ export async function saveUserProfile(
   }
 
   try {
-    const profileRef = doc(db, 'profiles', uid);
+    const profileRef = doc(getDb(), 'profiles', uid);
     await setDoc(
       profileRef,
       {

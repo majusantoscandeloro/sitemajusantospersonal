@@ -4,12 +4,13 @@
  * Estratégia (sem Puppeteer / sem migração de framework):
  * - Copia o shell SPA
  * - Injeta title, description, canonical, OG, robots e JSON-LD por rota
- * - Coloca H1 + texto real dentro de #root (crawlers leem; React substitui ao hidratar)
+ * - Renderiza a árvore real do React em #root (mesma marcação que o cliente hidrata)
  *
  * Uso: após `vite build` → node scripts/prerender-html.mjs
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   ROOT,
   SITE_URL,
@@ -62,14 +63,12 @@ function setJsonLd(html, data) {
   return html.replace('</head>', `${tag}  </head>`);
 }
 
-function setRootContent(html, inner) {
-  return html.replace(
-    /<div id="root"><\/div>/i,
-    `<div id="root">${inner}</div>`,
-  );
+function setRootContent(html, inner, hydrate) {
+  const open = hydrate ? '<div id="root" data-hydrate="true">' : '<div id="root">';
+  return html.replace(/<div id="root"><\/div>/i, () => `${open}${inner}</div>`);
 }
 
-function applySeo(html, { title, description, path, robots, ogType, jsonLd, rootHtml }) {
+function applySeo(html, { title, description, path, robots, ogType, jsonLd, rootHtml, hydrate }) {
   const canonical = absoluteUrl(path);
   let out = html;
   out = setTitle(out, title);
@@ -88,7 +87,7 @@ function applySeo(html, { title, description, path, robots, ogType, jsonLd, root
   out = setMetaByName(out, 'twitter:url', canonical);
   out = setMetaByName(out, 'twitter:image', DEFAULT_OG_IMAGE);
   if (jsonLd) out = setJsonLd(out, jsonLd);
-  if (rootHtml) out = setRootContent(out, rootHtml);
+  if (rootHtml) out = setRootContent(out, rootHtml, hydrate !== false);
   return out;
 }
 
@@ -484,19 +483,21 @@ const catalog = loadCatalogItems();
 const intentMap = loadProgramSearchIntent();
 const pages = buildPages(catalog, intentMap);
 
-// Shell SPA puro (metas da home) para rotas transacionais via rewrite
+const serverEntry = pathToFileURL(join(ROOT, 'dist-ssr/entry-server.js')).href;
+const { render } = await import(serverEntry);
+
+// Shell vazio para rotas transacionais. Sem data-hydrate: o cliente monta com createRoot.
 const spaShell = applySeo(template, {
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   path: '/',
   robots: 'noindex, follow',
-  rootHtml: '<div data-spa-shell="true"></div>',
 });
 writeFileSync(join(distDir, 'spa.html'), spaShell, 'utf8');
 
 let count = 0;
 for (const page of pages) {
-  const html = applySeo(template, page);
+  const html = applySeo(template, { ...page, rootHtml: render(page.path), hydrate: true });
   const out = writePage(page.path, html);
   count += 1;
   console.log(`prerender: ${page.path} → ${out.replace(ROOT + '\\', '').replace(ROOT + '/', '')}`);

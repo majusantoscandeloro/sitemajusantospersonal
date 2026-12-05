@@ -4,9 +4,13 @@ import { PATHS } from '@/config/site';
 import { getConsent, setConsent, subscribeConsent } from '@/lib/consent';
 
 export function CookieBanner() {
-  const [visible, setVisible] = useState(() => getConsent() === null);
+  // Começa oculto nos dois lados. O efeito lê o consentimento depois da hidratação.
+  const [visible, setVisible] = useState(false);
 
-  useEffect(() => subscribeConsent((choice) => setVisible(choice === null)), []);
+  useEffect(() => {
+    setVisible(getConsent() === null);
+    return subscribeConsent((choice) => setVisible(choice === null));
+  }, []);
 
   if (!visible) return null;
 

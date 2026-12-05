@@ -80,7 +80,6 @@ const Hero = () => {
               text-[11px] font-semibold uppercase
               tracking-[0.32em]
               text-[#182033]/80
-              animate-fade-in
               sm:mb-4 sm:text-xs sm:tracking-[0.38em]
             "
           >
@@ -94,7 +93,6 @@ const Hero = () => {
               leading-[1.05]
               tracking-[-0.025em]
               text-[#171717]
-              animate-fade-in
               sm:text-5xl
               md:text-6xl
               lg:text-[72px] lg:leading-[0.98]
@@ -112,11 +110,9 @@ const Hero = () => {
               mt-4 max-w-[360px]
               text-[0.95rem] leading-[1.5]
               text-[#343131]
-              animate-fade-in
               sm:mt-7 sm:max-w-[400px] sm:text-base sm:leading-[1.55]
               md:text-lg
             "
-            style={{ animationDelay: '0.15s' }}
           >
             Eu monto programas de treino para diferentes objetivos, níveis e
             rotinas.
@@ -125,10 +121,8 @@ const Hero = () => {
           <div
             className="
               mt-6 flex flex-col gap-2.5
-              animate-fade-in
               sm:mt-9 sm:flex-row sm:gap-3
             "
-            style={{ animationDelay: '0.3s' }}
           >
             <a
               href="#programas"

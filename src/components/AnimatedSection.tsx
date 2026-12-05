@@ -15,16 +15,25 @@ const AnimatedSection = ({
   delay = 0 
 }: AnimatedSectionProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [hasIntersected, setHasIntersected] = useState(false);
+  // Visível na primeira pintura (servidor e cliente). Só esconde o que ainda
+  // está fora da tela, para a animação não apagar texto que o usuário já vê.
+  const [phase, setPhase] = useState<'visible' | 'waiting' | 'shown'>('visible');
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || hasIntersected) return;
+    if (!element) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const rect = element.getBoundingClientRect();
+    const alreadyVisible = rect.top < window.innerHeight - 48 && rect.bottom > 0;
+    if (alreadyVisible) return;
+
+    setPhase('waiting');
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setHasIntersected(true);
+          setPhase('shown');
+          observer.disconnect();
         }
       },
       {
@@ -35,13 +44,13 @@ const AnimatedSection = ({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [hasIntersected]);
+  }, []);
 
   const animationClasses = {
-    'fade-in': hasIntersected ? 'animate-fade-in opacity-100' : 'opacity-0',
-    'slide-up': hasIntersected ? 'animate-fade-in opacity-100 translate-y-0' : 'opacity-0 translate-y-8',
-    'slide-left': hasIntersected ? 'animate-slide-in-left opacity-100 translate-x-0' : 'opacity-0 -translate-x-8',
-    'scale-in': hasIntersected ? 'animate-scale-in opacity-100 scale-100' : 'opacity-0 scale-95',
+    'fade-in': phase === 'waiting' ? 'opacity-0' : phase === 'shown' ? 'animate-fade-in opacity-100' : 'opacity-100',
+    'slide-up': phase === 'waiting' ? 'opacity-0 translate-y-8' : phase === 'shown' ? 'animate-fade-in opacity-100 translate-y-0' : 'opacity-100 translate-y-0',
+    'slide-left': phase === 'waiting' ? 'opacity-0 -translate-x-8' : phase === 'shown' ? 'animate-slide-in-left opacity-100 translate-x-0' : 'opacity-100 translate-x-0',
+    'scale-in': phase === 'waiting' ? 'opacity-0 scale-95' : phase === 'shown' ? 'animate-scale-in opacity-100 scale-100' : 'opacity-100 scale-100',
   };
 
   return (

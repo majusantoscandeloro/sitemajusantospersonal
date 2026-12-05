@@ -7,7 +7,7 @@ import {
   onAuthStateChanged,
   AuthError,
 } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth as firebaseAuth } from '@/lib/firebase';
 import { saveUserProfile } from '@/lib/profile';
 import { linkPurchasesForUser } from '@/services/linkPurchases';
 
@@ -42,7 +42,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    if (!firebaseAuth) return;
+    const unsubscribe = onAuthStateChanged(firebaseAuth, (user) => {
       setUser(user);
       setLoading(false);
       if (user) {
@@ -55,7 +56,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = async (email: string, password: string): Promise<void> => {
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      if (!firebaseAuth) throw new Error('Autenticação indisponível neste ambiente.');
+      await signInWithEmailAndPassword(firebaseAuth, email, password);
       // Perfil será atualizado no checkout se necessário
     } catch (error) {
       const authError = error as AuthError;
@@ -70,7 +72,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     whatsapp?: string
   ): Promise<void> => {
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      if (!firebaseAuth) throw new Error('Autenticação indisponível neste ambiente.');
+      const userCredential = await createUserWithEmailAndPassword(firebaseAuth, email, password);
       
       // Salvar perfil no Firestore se houver nome e/ou WhatsApp (ex.: pós-compra só com nome)
       const trimmedName = name?.trim();
@@ -95,7 +98,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async (): Promise<void> => {
     try {
-      await signOut(auth);
+      if (!firebaseAuth) return;
+      await signOut(firebaseAuth);
     } catch (error) {
       const authError = error as AuthError;
       throw new AuthFlowError(authError.code, getAuthErrorMessage(authError));

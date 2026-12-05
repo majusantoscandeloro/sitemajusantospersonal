@@ -27,6 +27,7 @@ const CART_STORAGE_KEY = 'maju-santos-cart';
 // Função para carregar carrinho do localStorage
 function loadCartFromStorage(): CartItem[] {
   try {
+    if (typeof localStorage === 'undefined') return [];
     const stored = localStorage.getItem(CART_STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored);
@@ -72,12 +73,20 @@ function saveCartToStorage(items: CartItem[]): void {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(() => loadCartFromStorage());
+  // Estado inicial vazio no servidor e no cliente, para a hidratação bater.
+  // O carrinho salvo entra no efeito seguinte, e só então volta a ser persistido.
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [storageReady, setStorageReady] = useState(false);
 
-  // Salvar no localStorage sempre que o carrinho mudar
   useEffect(() => {
+    setItems(loadCartFromStorage());
+    setStorageReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
     saveCartToStorage(items);
-  }, [items]);
+  }, [items, storageReady]);
 
   const addItem = (product: Product) => {
     if (!isCatalogItemVisible(product.productId)) return;

@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 
@@ -9,8 +9,12 @@ if (!rootElement) {
 }
 
 try {
-  const root = createRoot(rootElement);
-  root.render(<App />);
+  const app = <App />;
+  if (rootElement.hasAttribute("data-hydrate")) {
+    hydrateRoot(rootElement, app);
+  } else {
+    createRoot(rootElement).render(app);
+  }
 } catch (error) {
   console.error("Failed to render app:", error);
   if (rootElement) {

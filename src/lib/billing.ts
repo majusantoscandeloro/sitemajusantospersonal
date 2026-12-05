@@ -8,7 +8,7 @@ import {
   Timestamp,
   where,
 } from 'firebase/firestore';
-import { db } from './firebase';
+import { getDb } from './firebase';
 
 export interface UserBilling {
   paid: boolean;
@@ -41,7 +41,7 @@ export interface UserPurchase {
  */
 export async function getUserBilling(uid: string): Promise<UserBilling | null> {
   try {
-    const userRef = doc(db, 'users', uid);
+    const userRef = doc(getDb(), 'users', uid);
     const userSnap = await getDoc(userRef);
     
     if (userSnap.exists()) {
@@ -96,7 +96,7 @@ export function subscribeToUserBilling(
   callback: (billing: UserBilling | null) => void
 ): () => void {
   try {
-    const userRef = doc(db, 'users', uid);
+    const userRef = doc(getDb(), 'users', uid);
     
     const unsubscribe = onSnapshot(
       userRef,
@@ -153,7 +153,7 @@ function isPurchaseActive(purchase: UserPurchase): boolean {
  */
 export async function getUserActivePurchases(uid: string): Promise<UserPurchase[]> {
   try {
-    const purchasesRef = collection(db, 'purchases');
+    const purchasesRef = collection(getDb(), 'purchases');
     const q = query(purchasesRef, where('uid', '==', uid));
     const snap = await getDocs(q);
 
@@ -179,7 +179,7 @@ export function subscribeToUserActivePurchases(
   callback: (purchases: UserPurchase[]) => void
 ): () => void {
   try {
-    const purchasesRef = collection(db, 'purchases');
+    const purchasesRef = collection(getDb(), 'purchases');
     const q = query(purchasesRef, where('uid', '==', uid));
 
     const unsubscribe = onSnapshot(
