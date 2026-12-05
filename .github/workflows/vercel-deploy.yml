@@ -30,6 +30,7 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+          VITE_SITE_URL: https://majusantos.com.br
 
       # vercel.json já é copiado para dist/ no `npm run build`
       - name: Install Vercel CLI

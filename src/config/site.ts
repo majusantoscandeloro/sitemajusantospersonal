@@ -1,9 +1,11 @@
 /**
  * Configuração central do site (SEO, domínio, marca).
- * Para trocar o domínio futuro: defina VITE_SITE_URL no .env / Vercel,
- * ou altere DEFAULT_SITE_URL abaixo.
+ * URL oficial de produção: https://majusantos.com.br
+ * O build usa VITE_SITE_URL (.env.production ou ambiente). DEFAULT_SITE_URL é o fallback.
+ * O host antigo continua no ar até o redirecionamento permanente ser ativado.
+ * Configuração pronta, ainda desligada: config/domain-redirects.pending.json
  */
-export const DEFAULT_SITE_URL = 'https://majusantospersonal.vercel.app';
+export const DEFAULT_SITE_URL = 'https://majusantos.com.br';
 
 export const SITE_URL = (
   (import.meta.env.VITE_SITE_URL as string | undefined) || DEFAULT_SITE_URL

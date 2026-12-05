@@ -1,0 +1,32 @@
+{
+  "status": "pending",
+  "doNotActivateUntil": "https://majusantos.com.br abre o site com HTTPS válido e as rotas principais respondem.",
+  "howToActivate": "Depois da confirmação, copie o array redirects para vercel.json e faça um novo deploy. Enquanto este arquivo existir só aqui, nenhum redirecionamento está no ar.",
+  "preservesQueryAndPath": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.majusantos.com.br" }],
+      "destination": "https://majusantos.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.majusantos.com.br" }],
+      "destination": "https://majusantos.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "majusantospersonal.vercel.app" }],
+      "destination": "https://majusantos.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "majusantospersonal.vercel.app" }],
+      "destination": "https://majusantos.com.br/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -82,6 +82,7 @@ function applySeo(html, { title, description, path, robots, ogType, jsonLd, root
   out = setMetaByProperty(out, 'og:description', description);
   out = setMetaByProperty(out, 'og:url', canonical);
   out = setMetaByProperty(out, 'og:image', DEFAULT_OG_IMAGE);
+  out = setMetaByProperty(out, 'og:image:secure_url', DEFAULT_OG_IMAGE);
   out = setMetaByName(out, 'twitter:title', title);
   out = setMetaByName(out, 'twitter:description', description);
   out = setMetaByName(out, 'twitter:url', canonical);

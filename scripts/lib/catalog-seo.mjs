@@ -9,9 +9,22 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(__dirname, '../..');
 
-export const SITE_URL = (
-  process.env.VITE_SITE_URL || 'https://majusantospersonal.vercel.app'
-).replace(/\/$/, '');
+const OFFICIAL_SITE_URL = 'https://majusantos.com.br';
+
+function loadSiteUrl() {
+  const fromProcess = process.env.VITE_SITE_URL?.trim();
+  if (fromProcess) return fromProcess;
+  try {
+    const text = readFileSync(join(ROOT, '.env.production'), 'utf8');
+    const match = text.match(/^\s*VITE_SITE_URL\s*=\s*(.+)\s*$/m);
+    if (match) return match[1].trim().replace(/^['"]|['"]$/g, '');
+  } catch {
+    // .env.production é opcional; o fallback oficial cobre o build.
+  }
+  return OFFICIAL_SITE_URL;
+}
+
+export const SITE_URL = loadSiteUrl().replace(/\/$/, '');
 
 export const SITE_NAME = 'Maju Santos';
 export const DEFAULT_TITLE = `${SITE_NAME} | Programas de Treino e Consultoria Personalizada`;

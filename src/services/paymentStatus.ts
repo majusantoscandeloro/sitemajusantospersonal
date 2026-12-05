@@ -6,7 +6,7 @@ import { MP_BACKEND_URL } from '@/services/checkout';
  *
  * Backend (VPS): GET /payment-status?payment_id=NUMERO
  * Resposta: { "status": "approved" | "pending" | "rejected" } (campo `status` da API MP v1 GET /payments/:id).
- * No servidor: fetch `https://api.mercadopago.com/v1/payments/${id}` com Bearer token; defina CORS para o domínio Vercel.
+ * No servidor: fetch `https://api.mercadopago.com/v1/payments/${id}` com Bearer token; o CORS do backend precisa permitir https://majusantos.com.br.
  */
 export async function fetchPaymentStatusFromBackend(paymentId: string): Promise<{
   status: string | null;

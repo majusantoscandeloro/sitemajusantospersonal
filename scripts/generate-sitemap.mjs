@@ -2,7 +2,7 @@
  * Gera public/sitemap.xml a partir do catálogo e rotas indexáveis.
  * Rode via: node scripts/generate-sitemap.mjs
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, SITE_URL, loadCatalogItems } from './lib/catalog-seo.mjs';
 
@@ -50,3 +50,12 @@ ${body}
 const outPath = join(ROOT, 'public/sitemap.xml');
 writeFileSync(outPath, xml, 'utf8');
 console.log(`sitemap.xml gerado com ${all.length} URLs → ${outPath}`);
+
+const robotsPath = join(ROOT, 'public/robots.txt');
+const robots = readFileSync(robotsPath, 'utf8');
+const sitemapLine = `Sitemap: ${SITE_URL}/sitemap.xml`;
+const nextRobots = /Sitemap:\s*\S+/.test(robots)
+  ? robots.replace(/Sitemap:\s*\S+/, sitemapLine)
+  : `${robots.trimEnd()}\n\n${sitemapLine}\n`;
+writeFileSync(robotsPath, nextRobots.endsWith('\n') ? nextRobots : `${nextRobots}\n`, 'utf8');
+console.log(`robots.txt atualizado → ${sitemapLine}`);
