@@ -734,7 +734,7 @@ export const catalogCategoryDefs = {
   consulting: {
     title: 'Consultoria VIP',
     description:
-      'Para quem deseja atendimento mais individual: mais contato comigo, suporte para tirar dúvidas e planejamento ajustado à rotina, objetivos e evolução.',
+      'Acompanhamento individual e online, para Marília e para todo o Brasil. O planejamento é ajustado à sua rotina — diferente dos programas prontos, que você segue no app.',
     ids: ['21', '22', '25'] as const,
   },
 } as const;

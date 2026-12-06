@@ -78,6 +78,19 @@ export function trackPixelPageView(): void {
   safeFbq('track', 'PageView');
 }
 
+/** Contact padrão do Meta. content_category identifica a frente comercial. */
+export function trackContact(leadType: string): void {
+  safeFbq(
+    'track',
+    'Contact',
+    withAttribution({
+      content_category: leadType,
+      content_name: leadType,
+      method: 'whatsapp',
+    }),
+  );
+}
+
 /** ViewContent: preço em centavos, id estável do catálogo (productId). */
 export function trackViewContent(contentName: string, contentIds?: string[], valueCents?: number) {
   const value = valueCents == null ? undefined : centsToReais(valueCents);

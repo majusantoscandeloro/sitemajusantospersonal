@@ -12,17 +12,39 @@ export const SITE_URL = (
 ).replace(/\/$/, '');
 
 export const SITE_NAME = 'Maju Santos';
-export const SITE_TAGLINE = 'Programas de Treino e Consultoria Personalizada';
+export const SITE_TAGLINE = 'Personal Trainer em Marília, Consultoria e Programas';
 
 export const DEFAULT_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
-  'Programas de treino para diferentes objetivos, níveis e rotinas, com acesso pelo Majunity GO. Para quem busca algo individual, consultoria personalizada com a Maju.';
+  'Personal trainer presencial em Marília, consultoria online personalizada para todo o Brasil e programas de treino no Majunity GO.';
+
+export const PERSONAL_SEO_TITLE = 'Personal Trainer em Marília';
+export const PERSONAL_SEO_DESCRIPTION =
+  'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.';
+
+export const CONSULTING_SEO_TITLE = 'Consultoria Online Personalizada';
+export const CONSULTING_SEO_DESCRIPTION =
+  'Acompanhamento individual online para Marília e todo o Brasil. Planejamento ajustado à rotina, suporte e análise de execução — diferente dos programas prontos.';
+
+export const PROGRAMS_SEO_DESCRIPTION =
+  'Programas digitais de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO, sem acompanhamento individual.';
 
 /** Imagem OG institucional (fallback). */
 export const DEFAULT_OG_IMAGE_PATH = '/og-image.jpg?v=2';
 
 export const WHATSAPP_NUMBER = '5514910117854';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const WHATSAPP_DISPLAY = '+55 14 91011-7854';
+
+export const INSTAGRAM_URL = 'https://www.instagram.com/majusantospersonal/';
+export const TIKTOK_URL = 'https://www.tiktok.com/@majusantospersonal';
+
+/**
+ * URL do Perfil da Empresa no Google. Deixe vazio até existir.
+ * Quando preenchida, entra no sameAs de Person e LocalBusiness.
+ * No perfil, o site indicado deve ser https://majusantos.com.br/personal-trainer-marilia
+ */
+export const GOOGLE_BUSINESS_PROFILE_URL = 'https://maps.app.goo.gl/82HoKDh8PJatq6TA8';
 
 /** Pré-cadastro da Consultoria VIP (fluxo externo). */
 export const CONSULTORIA_PRECADASTRO_URL = 'https://apponfit.web.app/';
@@ -32,6 +54,7 @@ export const PATHS = {
   home: '/',
   programs: '/programas',
   program: (slug: string) => `/programas/${slug}`,
+  personal: '/personal-trainer-marilia',
   consulting: '/consultoria-online',
   links: '/links',
   events: '/eventos',

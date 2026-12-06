@@ -27,6 +27,8 @@ import { getRelatedPrograms, resolveProgramPageSeo } from '@/lib/programSeo';
 import { getCatalogItemPath } from '@/lib/slugs';
 import { PATHS, WHATSAPP_NUMBER } from '@/config/site';
 import { trackViewContent } from '@/lib/pixel';
+import { trackServiceLead } from '@/lib/serviceLead';
+import OtherWaysToTrain from '@/components/OtherWaysToTrain';
 
 const ProgramPage = () => {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -243,6 +245,7 @@ const ProgramPage = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackServiceLead('programa_pronto')}
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-3 text-base font-semibold transition-colors hover:bg-muted"
               >
                 <WhatsAppIcon size={18} className="shrink-0" />
@@ -277,18 +280,10 @@ const ProgramPage = () => {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-foreground/55">
-              Prefere acompanhamento individual?{' '}
-              <Link
-                to={PATHS.consulting}
-                className="font-medium text-[#C15847] underline-offset-2 hover:underline"
-              >
-                Conheça a Consultoria VIP
-              </Link>
-              .
-            </p>
           </section>
         )}
+
+        <OtherWaysToTrain />
       </main>
 
       <Footer />

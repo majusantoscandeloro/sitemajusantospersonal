@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { useSmoothScroll } from '@/hooks/use-smooth-scroll';
 import WhatsAppIcon from './icons/WhatsApp';
+import { serviceWhatsAppUrl, trackServiceLead } from '@/lib/serviceLead';
 
 /** Mesmo arquivo de `public/hero.webp` (preload no index.html). */
 const heroImage = '/hero.webp';
@@ -152,9 +153,10 @@ const Hero = () => {
             </a>
 
             <a
-              href="https://wa.me/5514910117854"
+              href={serviceWhatsAppUrl('contato_geral')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackServiceLead('contato_geral')}
               className="
                 inline-flex min-h-[48px]
                 items-center justify-center gap-2

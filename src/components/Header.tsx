@@ -9,12 +9,14 @@ import CartButton from './CartButton';
 import AuthModal from './AuthModal';
 import { Button } from './ui/button';
 import { PATHS } from '@/config/site';
+import { serviceWhatsAppUrl, trackServiceLead } from '@/lib/serviceLead';
 
 const allNavLinks = [
   { label: 'Sobre', href: '#sobre', id: 'sobre', type: 'section' as const },
   { label: 'Programas', href: PATHS.programs, type: 'route' as const },
   { label: 'Como funciona', href: '#app', id: 'app', type: 'section' as const },
   { label: 'Resultados', href: '#resultados', id: 'resultados', type: 'section' as const },
+  { label: 'Personal', href: PATHS.personal, type: 'route' as const },
   { label: 'Consultoria', href: PATHS.consulting, type: 'route' as const },
   { label: 'Links', href: PATHS.links, type: 'route' as const },
   { label: 'UGC', href: PATHS.ugcCreator, type: 'route' as const },
@@ -153,7 +155,7 @@ const Header = () => {
           )}
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-8" role="navigation" aria-label="Menu principal">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6" role="navigation" aria-label="Menu principal">
             {navLinks.map((link) => {
               const isActive =
                 link.type === 'route' && location.pathname.startsWith(link.href);
@@ -162,7 +164,7 @@ const Header = () => {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link)}
-                className={`text-sm font-medium transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background rounded px-2 py-1 ${
+                className={`text-[13px] font-medium transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background rounded px-1.5 py-1 2xl:text-sm ${
                   isActive ? 'text-primary' : 'text-foreground/70 hover:text-primary'
                 }`}
                 aria-label={
@@ -232,9 +234,10 @@ const Header = () => {
             )}
 
             <a
-              href="https://wa.me/5514910117854"
+              href={serviceWhatsAppUrl('contato_geral')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackServiceLead('contato_geral')}
               className="inline-flex items-center gap-2 rounded-lg bg-[#B84F3E] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#A64536]"
             >
               <WhatsAppIcon size={16} className="w-4 h-4" />
@@ -243,12 +246,13 @@ const Header = () => {
           </div>
 
           {/* Mobile: logo + WhatsApp + menu */}
-          <div className="md:hidden flex items-center gap-1">
+          <div className="xl:hidden flex items-center gap-1">
             <a
-              href="https://wa.me/5514910117854"
+              href={serviceWhatsAppUrl('contato_geral')}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#B84F3E]"
+              onClick={() => trackServiceLead('contato_geral')}
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#B84F3E] md:hidden"
               aria-label="WhatsApp"
             >
               <WhatsAppIcon size={22} className="h-5 w-5" />
@@ -269,7 +273,7 @@ const Header = () => {
       {/* Mobile Menu — fundo sólido para legibilidade no iPhone */}
       <div
         id="mobile-menu"
-        className={`md:hidden absolute top-full left-0 right-0 z-50 border-t border-[#EBE3DE] bg-[#F5F0ED] shadow-[0_18px_40px_rgba(23,23,23,0.12)] transition-all duration-300 ${
+        className={`xl:hidden absolute top-full left-0 right-0 z-50 border-t border-[#EBE3DE] bg-[#F5F0ED] shadow-[0_18px_40px_rgba(23,23,23,0.12)] transition-all duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
         role="navigation"
@@ -369,9 +373,10 @@ const Header = () => {
           )}
           
           <a
-            href="https://wa.me/5514910117854"
+            href={serviceWhatsAppUrl('contato_geral')}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackServiceLead('contato_geral')}
             className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#B84F3E] px-4 py-3.5 text-lg font-semibold text-white"
             aria-label="Abrir WhatsApp em nova aba"
           >

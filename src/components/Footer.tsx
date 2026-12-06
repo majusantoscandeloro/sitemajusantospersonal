@@ -2,7 +2,8 @@ import { Instagram } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import WhatsAppIcon from './icons/WhatsApp';
 import TikTokIcon from './icons/TikTok';
-import { PATHS, WHATSAPP_URL } from '@/config/site';
+import { PATHS } from '@/config/site';
+import { serviceWhatsAppUrl, trackServiceLead } from '@/lib/serviceLead';
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ const Footer = () => {
 
   const allFooterNav = [
     { label: 'Programas', to: PATHS.programs },
+    { label: 'Personal', to: PATHS.personal },
     { label: 'Consultoria', to: PATHS.consulting },
     { label: 'Links', to: PATHS.links },
     { label: 'UGC Creator', to: PATHS.ugcCreator },
@@ -101,9 +103,10 @@ const Footer = () => {
               <TikTokIcon size={20} className="h-5 w-5" />
             </a>
             <a
-              href={WHATSAPP_URL}
+              href={serviceWhatsAppUrl('contato_geral')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackServiceLead('contato_geral')}
               className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-card text-foreground/70 transition-all duration-300 hover:bg-[linear-gradient(90deg,#c85c4b_0%,#743b38_100%)] hover:text-primary-foreground"
               aria-label="WhatsApp"
             >
@@ -112,9 +115,10 @@ const Footer = () => {
           </div>
 
           <a
-            href={WHATSAPP_URL}
+            href={serviceWhatsAppUrl('contato_geral')}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackServiceLead('contato_geral')}
             className="btn-primary flex min-h-[44px] items-center gap-2"
           >
             <WhatsAppIcon size={20} className="h-5 w-5" />

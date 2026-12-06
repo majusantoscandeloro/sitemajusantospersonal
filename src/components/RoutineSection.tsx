@@ -1,7 +1,10 @@
+import { Link } from 'react-router-dom';
 import routineImage from '@/assets/fotos atuais maju/IMG_7211.webp';
+import { PATHS } from '@/config/site';
 import LazyImage from './LazyImage';
 import AnimatedSection from './AnimatedSection';
 import { useSmoothScroll } from '@/hooks/use-smooth-scroll';
+import { serviceWhatsAppUrl, trackServiceLead } from '@/lib/serviceLead';
 
 const RoutineSection = () => {
   const { scrollTo } = useSmoothScroll();
@@ -38,7 +41,15 @@ const RoutineSection = () => {
               </ul>
 
               <p className="mt-6 max-w-lg text-sm leading-relaxed text-[#6F6A68]">
-                Ideal se você quer um acompanhamento mais próximo no dia a dia.
+                Ideal se você quer um acompanhamento mais próximo no dia a dia. Se você está em
+                Marília e prefere treinar presencialmente, veja o{' '}
+                <Link
+                  to={PATHS.personal}
+                  className="font-medium text-[#C15847] underline-offset-2 hover:underline"
+                >
+                  personal trainer em Marília
+                </Link>
+                .
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -53,9 +64,10 @@ const RoutineSection = () => {
                   Ver planos
                 </a>
                 <a
-                  href="https://wa.me/5514910117854?text=Ol%C3%A1%20Maju!%20Tenho%20interesse%20na%20Consultoria%20VIP.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F"
+                  href={serviceWhatsAppUrl('consultoria_online')}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackServiceLead('consultoria_online')}
                   className="btn-outline inline-flex min-h-[48px] items-center justify-center text-center"
                 >
                   Falar comigo

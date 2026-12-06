@@ -1,11 +1,18 @@
 import type { CatalogItem } from '@/data/catalog';
 import { AVAILABLE_PRODUCT_IDS } from '@/data/catalog';
 import {
+  CONSULTING_SEO_DESCRIPTION,
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE_PATH,
+  GOOGLE_BUSINESS_PROFILE_URL,
+  INSTAGRAM_URL,
   PATHS,
+  PERSONAL_SEO_DESCRIPTION,
+  PROGRAMS_SEO_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  TIKTOK_URL,
+  WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from '@/config/site';
 import { absoluteUrl } from '@/lib/seo';
@@ -19,6 +26,36 @@ function assetUrl(pathOrUrl: string | undefined): string {
   if (pathOrUrl.startsWith('/')) return `${SITE_URL}${pathOrUrl}`;
   // Import Vite em runtime já costuma ser path absoluto (/assets/...)
   return pathOrUrl;
+}
+
+const MARILIA_ADDRESS = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Marília',
+  addressRegion: 'SP',
+  addressCountry: 'BR',
+} as const;
+
+/** Perfis públicos já usados no site. O Perfil da Empresa entra só quando a URL existe. */
+export function publicSameAs(): string[] {
+  const links = [WHATSAPP_URL, INSTAGRAM_URL, TIKTOK_URL];
+  const businessUrl = GOOGLE_BUSINESS_PROFILE_URL.trim();
+  if (businessUrl) links.push(businessUrl);
+  return links;
+}
+
+export function buildPersonJsonLd(): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    name: SITE_NAME,
+    alternateName: 'Maria Julia Candeloro dos Santos',
+    jobTitle: 'Personal Trainer',
+    url: absoluteUrl(PATHS.home),
+    image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
+    telephone: WHATSAPP_DISPLAY,
+    address: MARILIA_ADDRESS,
+    knowsAbout: ['Treinamento feminino', 'Personal trainer'],
+    sameAs: publicSameAs(),
+  };
 }
 
 export function buildBreadcrumbJsonLd(
@@ -46,14 +83,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         description: DEFAULT_DESCRIPTION,
         inLanguage: 'pt-BR',
       },
-      {
-        '@type': 'Person',
-        name: SITE_NAME,
-        jobTitle: 'Personal Trainer',
-        url: absoluteUrl(PATHS.home),
-        image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
-        sameAs: [WHATSAPP_URL, 'https://www.instagram.com/majusantospersonal/'],
-      },
+      buildPersonJsonLd(),
       {
         '@type': 'ProfessionalService',
         name: SITE_NAME,
@@ -147,15 +177,17 @@ export function buildConsultingServiceJsonLd(
     '@graph': [
       {
         '@type': 'Service',
-        name: 'Consultoria VIP Online',
-        description:
-          'Acompanhamento individual com planejamento ajustado à rotina, suporte e análise de execução.',
+        name: 'Consultoria online personalizada',
+        description: CONSULTING_SEO_DESCRIPTION,
         url: absoluteUrl(PATHS.consulting),
         provider: {
           '@type': 'Person',
           name: SITE_NAME,
         },
-        areaServed: 'BR',
+        areaServed: {
+          '@type': 'Country',
+          name: 'Brasil',
+        },
         offers,
       },
       buildBreadcrumbJsonLd([
@@ -175,8 +207,7 @@ export function buildProgramsIndexJsonLd(
       {
         '@type': 'CollectionPage',
         name: 'Programas de Treino',
-        description:
-          'Programas de treino prontos para academia ou casa, com diferentes objetivos e níveis.',
+        description: PROGRAMS_SEO_DESCRIPTION,
         url: absoluteUrl(PATHS.programs),
         mainEntity: {
           '@type': 'ItemList',
@@ -191,6 +222,56 @@ export function buildProgramsIndexJsonLd(
       buildBreadcrumbJsonLd([
         { name: 'Início', path: PATHS.home },
         { name: 'Programas', path: PATHS.programs },
+      ]),
+    ],
+  };
+}
+
+export function buildPersonalTrainerJsonLd(): Record<string, unknown> {
+  const sameAs = publicSameAs();
+  const localBusiness: Record<string, unknown> = {
+    '@type': 'LocalBusiness',
+    name: SITE_NAME,
+    description: PERSONAL_SEO_DESCRIPTION,
+    url: absoluteUrl(PATHS.personal),
+    image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
+    telephone: WHATSAPP_DISPLAY,
+    address: MARILIA_ADDRESS,
+    areaServed: {
+      '@type': 'City',
+      name: 'Marília',
+      containedInPlace: {
+        '@type': 'State',
+        name: 'São Paulo',
+      },
+    },
+    sameAs,
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildPersonJsonLd(),
+      localBusiness,
+      {
+        '@type': 'Service',
+        name: 'Personal trainer presencial em Marília',
+        serviceType: 'Personal trainer',
+        description: PERSONAL_SEO_DESCRIPTION,
+        url: absoluteUrl(PATHS.personal),
+        provider: {
+          '@type': 'Person',
+          name: SITE_NAME,
+        },
+        areaServed: {
+          '@type': 'City',
+          name: 'Marília',
+          address: MARILIA_ADDRESS,
+        },
+      },
+      buildBreadcrumbJsonLd([
+        { name: 'Início', path: PATHS.home },
+        { name: 'Personal trainer em Marília', path: PATHS.personal },
       ]),
     ],
   };

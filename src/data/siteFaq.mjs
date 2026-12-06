@@ -17,6 +17,10 @@ export const SITE_FAQ = [
     a: 'Não. O programa pronto é um treino estruturado para seguir no app. A consultoria VIP é acompanhamento individual, com pré-cadastro à parte.',
   },
   {
+    q: 'A Maju atende personal trainer presencial em Marília?',
+    a: 'Sim. O atendimento presencial é em Marília-SP. A disponibilidade é confirmada no WhatsApp; o site não publica horários nem endereço de academia. Quem não está em Marília pode fazer a consultoria online. Quem prefere um treino pronto segue pelos programas digitais.',
+  },
+  {
     q: 'O treino substitui acompanhamento médico?',
     a: 'Não. Os programas são orientação de treino. Se você tem lesão, condição clínica ou dúvida de saúde, fale com um profissional de saúde antes de começar.',
   },

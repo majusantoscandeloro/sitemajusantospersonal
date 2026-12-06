@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import ServiceFronts from '@/components/ServiceFronts';
 import ProgramCarousel from '@/components/ProgramCarousel';
 import AppAccessSection from '@/components/AppAccessSection';
 import AboutSection from '@/components/AboutSection';
@@ -14,6 +15,7 @@ import SkipToContent from '@/components/SkipToContent';
 import SeoHead from '@/components/SeoHead';
 import { programCategories } from '@/data/programs';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, PATHS } from '@/config/site';
+import { Link } from 'react-router-dom';
 import { buildHomeJsonLd } from '@/lib/schema';
 
 const Index = () => {
@@ -31,6 +33,8 @@ const Index = () => {
 
       <main id="main-content">
         <Hero />
+
+        <ServiceFronts />
 
         {/* 1. Programas prontos */}
         <section id="programas" className="theme-navy py-12 md:py-20">
@@ -114,6 +118,20 @@ const Index = () => {
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
                 {programCategories.consulting.description}
+              </p>
+              <p className="mt-3 flex flex-col gap-2 text-sm sm:flex-row sm:gap-4">
+                <Link
+                  to={PATHS.consulting}
+                  className="font-medium text-[#C15847] underline-offset-2 hover:underline"
+                >
+                  Ver a consultoria online
+                </Link>
+                <Link
+                  to={PATHS.personal}
+                  className="font-medium text-white/80 underline-offset-2 hover:text-[#C15847] hover:underline"
+                >
+                  Personal presencial em Marília
+                </Link>
               </p>
             </div>
 

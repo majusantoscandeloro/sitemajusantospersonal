@@ -27,9 +27,9 @@ function loadSiteUrl() {
 export const SITE_URL = loadSiteUrl().replace(/\/$/, '');
 
 export const SITE_NAME = 'Maju Santos';
-export const DEFAULT_TITLE = `${SITE_NAME} | Programas de Treino e Consultoria Personalizada`;
+export const DEFAULT_TITLE = `${SITE_NAME} | Personal Trainer em Marília, Consultoria e Programas`;
 export const DEFAULT_DESCRIPTION =
-  'Programas de treino para diferentes objetivos, níveis e rotinas, com acesso pelo Majunity GO. Para quem busca algo individual, consultoria personalizada com a Maju.';
+  'Personal trainer presencial em Marília, consultoria online personalizada para todo o Brasil e programas de treino no Majunity GO.';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg?v=2`;
 
 function loadIdSet(source, exportName) {

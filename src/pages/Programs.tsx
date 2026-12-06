@@ -7,9 +7,10 @@ import ProgramCarousel from '@/components/ProgramCarousel';
 import { getProgramCatalogItems } from '@/data/catalog';
 import { programCategories } from '@/data/programs';
 import { getCatalogItemPath } from '@/lib/slugs';
+import OtherWaysToTrain from '@/components/OtherWaysToTrain';
 import { titleWithBrand } from '@/lib/seo';
 import { buildProgramsIndexJsonLd } from '@/lib/schema';
-import { PATHS } from '@/config/site';
+import { PATHS, PROGRAMS_SEO_DESCRIPTION } from '@/config/site';
 
 const Programs = () => {
   const programs = getProgramCatalogItems();
@@ -18,7 +19,7 @@ const Programs = () => {
     <div className="min-h-screen bg-background">
       <SeoHead
         title={titleWithBrand('Programas de Treino')}
-        description="Programas de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO."
+        description={PROGRAMS_SEO_DESCRIPTION}
         path={PATHS.programs}
         jsonLd={buildProgramsIndexJsonLd(programs)}
       />
@@ -39,18 +40,9 @@ const Programs = () => {
                 Programas de treino
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
-                Escolha seu objetivo e encontre o programa ideal para o seu momento. Eu deixo os
-                treinos completos, estruturados e prontos para acompanhar pelo Majunity GO.
-              </p>
-              <p className="mt-3 text-sm text-white/55">
-                Prefere acompanhamento individual?{' '}
-                <Link
-                  to={PATHS.consulting}
-                  className="font-medium text-[#C15847] underline-offset-2 hover:underline"
-                >
-                  Conheça a Consultoria VIP
-                </Link>
-                .
+                Estes são programas digitais prontos: o treino já está estruturado para você
+                seguir no Majunity GO. Não é o mesmo que a consultoria individual nem o personal
+                presencial.
               </p>
             </div>
 
@@ -104,6 +96,8 @@ const Programs = () => {
                 ))}
               </ul>
             </nav>
+
+            <OtherWaysToTrain tone="onNavy" />
           </div>
         </section>
       </main>

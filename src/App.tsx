@@ -26,6 +26,7 @@ import Index from "./pages/Index";
 import Programs from "./pages/Programs";
 import ProgramPage from "./pages/ProgramPage";
 import Consulting from "./pages/Consulting";
+import PersonalTrainerMarilia from "./pages/PersonalTrainerMarilia";
 import Links from "./pages/Links";
 import Eventos from "./pages/Eventos";
 import UgcCreator from "./pages/UgcCreator";
@@ -81,6 +82,7 @@ const App = ({ ssrPath }: { ssrPath?: string }) => {
                       <Route path={PATHS.home} element={<Index />} />
                       <Route path={PATHS.programs} element={<Programs />} />
                       <Route path="/programas/:slug" element={<ProgramPage />} />
+                      <Route path={PATHS.personal} element={<PersonalTrainerMarilia />} />
                       <Route path={PATHS.consulting} element={<Consulting />} />
                       <Route path={PATHS.links} element={<Links />} />
                       <Route path={PATHS.cart} element={<Cart />} />

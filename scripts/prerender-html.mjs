@@ -101,6 +101,50 @@ function writePage(routePath, html) {
   return filePath;
 }
 
+function loadGoogleBusinessUrl() {
+  try {
+    const source = readFileSync(join(ROOT, 'src/config/site.ts'), 'utf8');
+    const match = source.match(/GOOGLE_BUSINESS_PROFILE_URL\s*=\s*'([^']*)'/);
+    return match?.[1]?.trim() || '';
+  } catch {
+    return '';
+  }
+}
+
+function personNode() {
+  const sameAs = [
+    'https://wa.me/5514910117854',
+    'https://www.instagram.com/majusantospersonal/',
+    'https://www.tiktok.com/@majusantospersonal',
+  ];
+  const businessUrl = loadGoogleBusinessUrl();
+  if (businessUrl) sameAs.push(businessUrl);
+  return {
+    '@type': 'Person',
+    name: SITE_NAME,
+    alternateName: 'Maria Julia Candeloro dos Santos',
+    jobTitle: 'Personal Trainer',
+    url: absoluteUrl('/'),
+    image: DEFAULT_OG_IMAGE,
+    telephone: '+55 14 91011-7854',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Marília',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+    knowsAbout: ['Treinamento feminino', 'Personal trainer'],
+    sameAs,
+  };
+}
+
+const MARILIA_ADDRESS = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Marília',
+  addressRegion: 'SP',
+  addressCountry: 'BR',
+};
+
 function breadcrumb(items) {
   return {
     '@type': 'BreadcrumbList',
@@ -126,7 +170,7 @@ function buildPages(catalog, intentMap) {
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <h1>${escapeHtml(SITE_NAME)}</h1>
         <p>${escapeHtml(DEFAULT_DESCRIPTION)}</p>
-        <p><a href="/programas">Programas de treino</a> · <a href="/consultoria-online">Consultoria online</a> · <a href="/links">Links</a> · <a href="/ugc-creator">UGC Creator</a> · <a href="/eventos">Eventos</a></p>
+        <p><a href="/programas">Programas de treino</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/consultoria-online">Consultoria online</a> · <a href="/links">Links</a> · <a href="/ugc-creator">UGC Creator</a> · <a href="/eventos">Eventos</a></p>
         <h2>Dúvidas frequentes</h2>
         ${SITE_FAQ.map((item) => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`).join('\n        ')}
       </main>`,
@@ -140,12 +184,14 @@ function buildPages(catalog, intentMap) {
           description: DEFAULT_DESCRIPTION,
           inLanguage: 'pt-BR',
         },
+        personNode(),
         {
-          '@type': 'Person',
-          name: SITE_NAME,
-          jobTitle: 'Personal Trainer',
-          url: absoluteUrl('/'),
-          image: DEFAULT_OG_IMAGE,
+          '@type': 'FAQPage',
+          mainEntity: SITE_FAQ.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
         },
         {
           '@type': 'ProfessionalService',
@@ -166,7 +212,7 @@ function buildPages(catalog, intentMap) {
     path: '/programas',
     title: titleWithBrand('Programas de Treino'),
     description:
-      'Programas de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO.',
+      'Programas digitais de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO, sem acompanhamento individual.',
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <h1>Programas de treino</h1>
@@ -186,6 +232,8 @@ function buildPages(catalog, intentMap) {
         {
           '@type': 'CollectionPage',
           name: 'Programas de Treino',
+          description:
+            'Programas digitais de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO, sem acompanhamento individual.',
           url: absoluteUrl('/programas'),
           mainEntity: {
             '@type': 'ItemList',
@@ -222,7 +270,7 @@ function buildPages(catalog, intentMap) {
         <h1>${escapeHtml(p.fullTitle)}</h1>
         <p>${escapeHtml(p.description)}</p>
         <p><strong>Preço:</strong> R$ ${(p.priceCents / 100).toFixed(2).replace('.', ',')}</p>
-        <p><a href="/consultoria-online">Consultoria VIP Online</a> · <a href="/programas">Todos os programas</a></p>
+        <p><a href="/consultoria-online">Consultoria online</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/programas">Todos os programas</a></p>
       </main>`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -254,15 +302,69 @@ function buildPages(catalog, intentMap) {
   }
 
   pages.push({
-    path: '/consultoria-online',
-    title: titleWithBrand('Consultoria Personal Online'),
+    path: '/personal-trainer-marilia',
+    title: titleWithBrand('Personal Trainer em Marília'),
     description:
-      'Consultoria VIP com acompanhamento individual: planejamento ajustado à sua rotina, suporte e análise de execução.',
+      'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.',
+    rootHtml: `
+      <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
+        <nav><a href="/">Início</a> › Personal trainer em Marília</nav>
+        <h1>Personal trainer em Marília</h1>
+        <p>Atendimento presencial em Marília-SP. A disponibilidade é confirmada no WhatsApp.</p>
+        <p><a href="/consultoria-online">Consultoria online</a> · <a href="/programas">Programas prontos</a></p>
+      </main>`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        personNode(),
+        {
+          '@type': 'LocalBusiness',
+          name: SITE_NAME,
+          description:
+            'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.',
+          url: absoluteUrl('/personal-trainer-marilia'),
+          image: DEFAULT_OG_IMAGE,
+          telephone: '+55 14 91011-7854',
+          address: MARILIA_ADDRESS,
+          areaServed: {
+            '@type': 'City',
+            name: 'Marília',
+            containedInPlace: { '@type': 'State', name: 'São Paulo' },
+          },
+          sameAs: personNode().sameAs,
+        },
+        {
+          '@type': 'Service',
+          name: 'Personal trainer presencial em Marília',
+          serviceType: 'Personal trainer',
+          description:
+            'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.',
+          url: absoluteUrl('/personal-trainer-marilia'),
+          provider: { '@type': 'Person', name: SITE_NAME },
+          areaServed: {
+            '@type': 'City',
+            name: 'Marília',
+            address: MARILIA_ADDRESS,
+          },
+        },
+        breadcrumb([
+          { name: 'Início', path: '/' },
+          { name: 'Personal trainer em Marília', path: '/personal-trainer-marilia' },
+        ]),
+      ],
+    },
+  });
+
+  pages.push({
+    path: '/consultoria-online',
+    title: titleWithBrand('Consultoria Online Personalizada'),
+    description:
+      'Acompanhamento individual online para Marília e todo o Brasil. Planejamento ajustado à rotina, suporte e análise de execução — diferente dos programas prontos.',
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <nav><a href="/">Início</a> › Consultoria Online</nav>
-        <h1>Consultoria VIP Online</h1>
-        <p>Acompanhamento individual com planejamento ajustado à rotina, suporte e análise de execução.</p>
+        <h1>Consultoria online personalizada</h1>
+        <p>Acompanhamento individual online para Marília e todo o Brasil, diferente dos programas prontos.</p>
         <ul>
           ${consulting
             .map(
@@ -277,12 +379,12 @@ function buildPages(catalog, intentMap) {
       '@graph': [
         {
           '@type': 'Service',
-          name: 'Consultoria VIP Online',
+          name: 'Consultoria online personalizada',
           description:
-            'Acompanhamento individual com planejamento ajustado à rotina, suporte e análise de execução.',
+            'Acompanhamento individual online para Marília e todo o Brasil. Planejamento ajustado à rotina, suporte e análise de execução — diferente dos programas prontos.',
           url: absoluteUrl('/consultoria-online'),
           provider: { '@type': 'Person', name: SITE_NAME },
-          areaServed: 'BR',
+          areaServed: { '@type': 'Country', name: 'Brasil' },
           offers: consulting.map((c) => ({
             '@type': 'Offer',
             name: c.fullTitle,

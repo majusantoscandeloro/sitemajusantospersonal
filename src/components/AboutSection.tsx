@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import aboutImage from '@/assets/fotos atuais maju/IMG_7212.webp';
+import { PATHS } from '@/config/site';
 import LazyImage from './LazyImage';
 import AnimatedSection from './AnimatedSection';
 
@@ -53,6 +55,17 @@ const AboutSection = () => {
                 <p>
                   Meu objetivo é tornar o treino mais simples de seguir, sem deixar de lado aquilo
                   que realmente importa: estratégia, segurança, consistência e evolução.
+                </p>
+                <p>
+                  Em Marília, também atendo como personal trainer presencial. A disponibilidade eu
+                  confirmo no WhatsApp.{' '}
+                  <Link
+                    to={PATHS.personal}
+                    className="font-medium text-[#C15847] underline-offset-2 hover:underline"
+                  >
+                    Personal trainer em Marília
+                  </Link>
+                  .
                 </p>
               </div>
 
