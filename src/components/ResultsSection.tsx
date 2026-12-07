@@ -10,6 +10,9 @@ import resultado8 from '@/assets/resultados/resultado8.jpg';
 import resultado9 from '@/assets/resultados/resultado9.jpg';
 import resultado10 from '@/assets/resultados/resultado10.jpg';
 import resultado11 from '@/assets/resultados/resultado11.jpg';
+import { Link } from 'react-router-dom';
+import { PATHS } from '@/config/site';
+import { trackInternalCta } from '@/lib/serviceLead';
 import LazyImage from './LazyImage';
 import AnimatedSection from './AnimatedSection';
 import { useSmoothScroll } from '@/hooks/use-smooth-scroll';
@@ -69,16 +72,25 @@ const ResultsSection = () => {
         </div>
 
         <AnimatedSection animation="fade-in" className="text-center">
-          <a
-            href="#programas"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollTo('programas', 80);
-            }}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B84F3E] px-7 py-3 font-semibold text-white transition-colors hover:bg-[#A64536]"
-          >
-            Encontrar meu programa
-          </a>
+          <div className="mx-auto flex w-full max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
+            <Link
+              to={PATHS.consulting}
+              onClick={() => trackInternalCta('consultoria_online', 'prova_social', 'home')}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B84F3E] px-7 py-3 text-center font-semibold text-white transition-colors hover:bg-[#A64536] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E] focus-visible:ring-offset-2"
+            >
+              Conhecer a consultoria
+            </Link>
+            <a
+              href="#programas"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo('programas', 80);
+              }}
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-[#171717]/15 bg-white px-7 py-3 text-center font-semibold text-[#171717] transition-colors hover:border-[#B84F3E]/40 hover:text-[#B84F3E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E] focus-visible:ring-offset-2"
+            >
+              Encontrar meu programa
+            </a>
+          </div>
         </AnimatedSection>
       </div>
     </section>

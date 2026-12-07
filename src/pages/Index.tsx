@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import HomeTrainingChoice from '@/components/HomeTrainingChoice';
 import ProgramCarousel from '@/components/ProgramCarousel';
 import AppAccessSection from '@/components/AppAccessSection';
 import AboutSection from '@/components/AboutSection';
@@ -32,6 +33,7 @@ const Index = () => {
 
       <main id="main-content">
         <Hero />
+        <HomeTrainingChoice />
 
         {/* 1. Programas de treinamento */}
         <section id="programas" className="theme-navy py-12 md:py-20">

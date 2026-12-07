@@ -46,7 +46,8 @@ export type CtaPlacement =
   | 'exemplo_acompanhamento'
   | 'app'
   | 'outros_servicos'
-  | 'ajuda_escolha';
+  | 'ajuda_escolha'
+  | 'escolha_treino';
 
 export type LeadContext = {
   page?: 'personal_trainer_marilia' | 'consultoria_online' | 'programas';
@@ -135,7 +136,7 @@ export function trackInternalCta(
     | 'personal_presencial'
     | 'planos',
   placement: CtaPlacement,
-  page: 'personal_trainer_marilia' | 'consultoria_online' | 'programas' = 'personal_trainer_marilia',
+  page: 'home' | 'personal_trainer_marilia' | 'consultoria_online' | 'programas' = 'personal_trainer_marilia',
 ): void {
   try {
     if (typeof window !== 'undefined' && window.gtag) {
