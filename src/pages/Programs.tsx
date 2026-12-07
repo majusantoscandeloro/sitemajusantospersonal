@@ -330,7 +330,10 @@ function ProgramShowcaseCard({ item }: { item: CatalogItem }) {
               </div>
             ) : null}
           </dl>
-          <p className="mt-4 font-display text-2xl font-bold text-[#171717]">{formatPrice(item.priceCents)}</p>
+          {item.accessPeriod === 'Vitalício' ? (
+            <p className="mt-4 text-sm font-semibold text-[#C15847]">Acesso vitalício · pagamento único</p>
+          ) : null}
+          <p className="mt-1 font-display text-2xl font-bold text-[#171717]">{formatPrice(item.priceCents)}</p>
           {item.priceHint ? <p className="mt-0.5 text-xs text-[#6F6A68]">{item.priceHint}</p> : null}
           <span className={`${secondaryBtn} mt-5 w-full`}>Conhecer programa</span>
         </div>
@@ -345,8 +348,6 @@ const Programs = () => {
   const [level, setLevel] = useState<ProgramLevel | 'todos'>('todos');
   const [location, setLocation] = useState<string>('todos');
   const [frequency, setFrequency] = useState<string>('todos');
-  const [guideObjective, setGuideObjective] = useState<ObjectiveId | ''>('');
-  const [guideLevel, setGuideLevel] = useState<ProgramLevel | ''>('');
 
   const objectives = OBJECTIVES.filter((entry) =>
     programs.some((item) => entry.productIds.includes(item.productId)),
@@ -374,11 +375,7 @@ const Programs = () => {
     ...new Set(programs.map((item) => item.accessPeriod).filter((value): value is string => Boolean(value))),
   ];
 
-  const guideMatches = programs.filter((item) => {
-    if (guideObjective && !matchesObjective(item, guideObjective)) return false;
-    if (guideLevel && !levelsOf(item).includes(guideLevel)) return false;
-    return Boolean(guideObjective || guideLevel);
-  });
+  const lifetimeAccess = accessPeriods.length === 1 && accessPeriods[0] === 'Vitalício';
 
   return (
     <div className="min-h-screen bg-background">
@@ -470,38 +467,24 @@ const Programs = () => {
           </ul>
         </section>
 
-        <section className="bg-[#F5F0ED] py-14 md:py-16" aria-labelledby="objetivo-title">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <h2
-              id="objetivo-title"
-              className="max-w-2xl font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
-            >
-              Qual é o seu objetivo?
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#343131]">
-              Estes programas são autorais e seguidos com autonomia. A personalização e o
-              acompanhamento individual continuam na Consultoria VIP.
-            </p>
-            <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {objectives.map((entry) => (
-                <li key={entry.id}>
-                  <a
-                    href="#vitrine"
-                    onClick={() => setObjective(entry.id)}
-                    className="flex h-full flex-col rounded-2xl border border-[#EBE3DE] bg-white p-5 transition-colors hover:border-[#C15847]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E]"
-                  >
-                    <span className="font-display text-lg font-bold text-[#171717]">{entry.label}</span>
-                    <span className="mt-2 text-sm leading-relaxed text-[#343131]">{entry.text}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#6F6A68]">
-              Os programas de lipedema são de movimento, força e qualidade de vida. Eles não prometem
-              tratamento, cura ou redução de sintomas, e não substituem acompanhamento de saúde.
-            </p>
-          </div>
-        </section>
+        {lifetimeAccess ? (
+          <section className="bg-[#182033] text-white" aria-labelledby="acesso-title">
+            <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:px-8 md:flex-row md:items-end md:justify-between md:py-10">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#C15847]">
+                  Majunity Programs
+                </p>
+                <h2 id="acesso-title" className="mt-2 font-display text-2xl font-bold md:text-3xl">
+                  Acesso vitalício
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 md:text-base">
+                  Pagamento único, sem mensalidades. Você paga uma vez e o programa fica no Majunity
+                  GO. A duração publicada do treinamento neste catálogo é de {durations.length === 1 ? durations[0] : 'acordo com cada programa'} — isso é o planejamento, não o prazo de acesso.
+                </p>
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section
           id="vitrine"
@@ -513,17 +496,17 @@ const Programs = () => {
               id="vitrine-title"
               className="max-w-2xl font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
             >
-              Encontre o programa ideal para o seu momento
+              Encontre o programa ideal para você
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#343131]">
-              Compare objetivo, nível, duração e local. Os valores e as condições são os mesmos das
-              páginas de cada programa.
+              Responda com o que está publicado no catálogo. O filtro organiza os programas e não é
+              uma avaliação física nem uma prescrição individualizada.
             </p>
 
             <div className="mt-8 space-y-4">
               <fieldset>
                 <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-[#743B38]">
-                  Objetivo
+                  Qual é seu objetivo?
                 </legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <FilterChip pressed={objective === 'todos'} onClick={() => setObjective('todos')}>
@@ -542,7 +525,7 @@ const Programs = () => {
               </fieldset>
               <fieldset>
                 <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-[#743B38]">
-                  Nível de experiência
+                  Qual é seu nível de experiência?
                 </legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <FilterChip pressed={level === 'todos'} onClick={() => setLevel('todos')}>
@@ -558,7 +541,7 @@ const Programs = () => {
               {locations.length > 1 ? (
                 <fieldset>
                   <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-[#743B38]">
-                    Local de treino
+                    Onde você treina?
                   </legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <FilterChip pressed={location === 'todos'} onClick={() => setLocation('todos')}>
@@ -579,7 +562,7 @@ const Programs = () => {
               {frequencies.length > 1 ? (
                 <fieldset>
                   <legend className="text-xs font-semibold uppercase tracking-[0.18em] text-[#743B38]">
-                    Frequência semanal
+                    Quantos dias por semana deseja treinar?
                   </legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <FilterChip pressed={frequency === 'todos'} onClick={() => setFrequency('todos')}>
@@ -597,21 +580,31 @@ const Programs = () => {
                   </div>
                 </fieldset>
               ) : null}
-              {filtersActive ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setObjective('todos');
-                    setLevel('todos');
-                    setLocation('todos');
-                    setFrequency('todos');
-                  }}
-                  className="text-sm font-medium text-[#C15847] underline-offset-2 hover:underline"
-                >
-                  Limpar filtros
-                </button>
-              ) : null}
             </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm font-medium text-[#171717]">
+                {visiblePrograms.length === 1
+                  ? '1 programa encontrado'
+                  : `${visiblePrograms.length} programas encontrados`}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setObjective('todos');
+                  setLevel('todos');
+                  setLocation('todos');
+                  setFrequency('todos');
+                }}
+                disabled={!filtersActive}
+                className="text-sm font-medium text-[#C15847] underline-offset-2 hover:underline disabled:cursor-default disabled:text-[#6F6A68] disabled:no-underline"
+              >
+                Limpar filtros
+              </button>
+            </div>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#6F6A68]">
+              Os programas de lipedema são de movimento, força e qualidade de vida. Eles não prometem
+              tratamento, cura ou redução de sintomas, e não substituem acompanhamento de saúde.
+            </p>
 
             {visiblePrograms.length > 0 ? (
               <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -654,72 +647,6 @@ const Programs = () => {
               <WhatsAppIcon size={18} />
               Preciso de ajuda para escolher
             </WhatsAppLink>
-
-            <div className="mt-10 rounded-2xl border border-[#EBE3DE] bg-white p-5 md:p-6">
-              <h3 className="font-display text-xl font-bold text-[#171717]">
-                Veja os programas do catálogo
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#343131]">
-                Escolha um objetivo e um nível para ver o que está publicado. Este seletor não é uma
-                avaliação física nem uma prescrição individualizada.
-              </p>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm font-medium text-[#171717]">
-                  Objetivo
-                  <select
-                    value={guideObjective}
-                    onChange={(event) => setGuideObjective(event.target.value as ObjectiveId | '')}
-                    className="mt-2 w-full rounded-xl border border-[#EBE3DE] bg-[#F5F0ED] px-3 py-3 text-sm font-normal text-[#171717] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E]"
-                  >
-                    <option value="">Escolha um objetivo</option>
-                    {objectives.map((entry) => (
-                      <option key={entry.id} value={entry.id}>
-                        {entry.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block text-sm font-medium text-[#171717]">
-                  Nível de experiência
-                  <select
-                    value={guideLevel}
-                    onChange={(event) => setGuideLevel(event.target.value as ProgramLevel | '')}
-                    className="mt-2 w-full rounded-xl border border-[#EBE3DE] bg-[#F5F0ED] px-3 py-3 text-sm font-normal text-[#171717] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E]"
-                  >
-                    <option value="">Escolha um nível</option>
-                    {availableLevels.map((entry) => (
-                      <option key={entry} value={entry}>
-                        {entry}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              {guideObjective || guideLevel ? (
-                guideMatches.length > 0 ? (
-                  <ul className="mt-5 space-y-2">
-                    {guideMatches.map((item) => (
-                      <li key={`guia-${item.id}`}>
-                        <Link
-                          to={getCatalogItemPath(item)}
-                          className="flex flex-col rounded-xl border border-[#EBE3DE] px-4 py-3 transition-colors hover:border-[#C15847]/40"
-                        >
-                          <span className="font-semibold text-[#171717]">{programName(item)}</span>
-                          <span className="mt-1 text-sm text-[#6F6A68]">
-                            {[item.detailLevel ?? item.level, item.objective].filter(Boolean).join(' · ')}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-5 text-sm leading-relaxed text-[#343131]">
-                    Nenhum programa publicado combina com essa combinação. Ajuste a seleção ou fale
-                    comigo para eu te orientar.
-                  </p>
-                )
-              ) : null}
-            </div>
           </div>
         </section>
 
@@ -839,11 +766,11 @@ const Programs = () => {
               Muito mais do que uma sequência de exercícios
             </h2>
             <div className="mt-4 max-w-2xl space-y-4 text-base leading-relaxed text-[#343131] md:text-lg">
-              <p>Cada programa reúne uma estratégia de treinamento desenvolvida para um objetivo específico.</p>
+              <p>Cada exercício tem um propósito. Cada etapa tem uma estratégia.</p>
               <p>
-                Minha experiência acompanhando mulheres com diferentes rotinas e níveis de treinamento
-                permitiu criar programas que organizam o processo e ajudam você a treinar com mais
-                clareza e autonomia.
+                Os programas Majunity são desenvolvidos pela personal trainer Maju Santos. A seleção
+                dos exercícios, a organização das sessões e a progressão seguem o objetivo e o nível
+                publicados em cada programa.
               </p>
             </div>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -936,7 +863,7 @@ const Programs = () => {
                   onClick={() => trackInternalCta('consultoria_online', 'outros_servicos', PAGE)}
                   className={`${secondaryBtn} mt-6`}
                 >
-                  Conhecer a consultoria
+                  Consultoria online com personal trainer
                 </Link>
               </article>
               <article className="flex flex-col rounded-2xl border border-[#EBE3DE] bg-white p-6">

@@ -17,7 +17,7 @@ const allNavLinks = [
   { label: 'Como funciona', href: '#app', id: 'app', type: 'section' as const },
   { label: 'Resultados', href: '#resultados', id: 'resultados', type: 'section' as const },
   { label: 'Personal', href: PATHS.personal, type: 'route' as const },
-  { label: 'Consultoria', href: PATHS.consulting, type: 'route' as const },
+  { label: 'Consultoria online', href: PATHS.consulting, type: 'route' as const },
   { label: 'Links', href: PATHS.links, type: 'route' as const },
   { label: 'UGC', href: PATHS.ugcCreator, type: 'route' as const },
   { label: 'Eventos', href: PATHS.events, type: 'route' as const },
@@ -66,7 +66,7 @@ function navHref(link: (typeof allNavLinks)[number], pathname: string): string {
 function navAriaLabel(link: (typeof allNavLinks)[number], pathname: string): string {
   if (link.type === 'route') {
     if (link.href === PATHS.personal) return 'Ir para personal trainer presencial em Marília';
-    if (link.href === PATHS.consulting) return 'Ir para consultoria online de treinamento feminino';
+    if (link.href === PATHS.consulting) return 'Consultoria online com personal trainer para mulheres';
     return `Ir para ${link.label}`;
   }
   if (localSectionId(link, pathname)) return `Ir para seção ${link.label}`;

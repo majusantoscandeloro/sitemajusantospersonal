@@ -10,7 +10,7 @@ export const PROGRAMS_FAQ = [
   },
   {
     q: 'Como escolher o programa de acordo com meu objetivo?',
-    a: 'Compare o objetivo e o nível publicados em cada programa: hipertrofia feminina, foco em glúteos ou quadríceps, definição, início dos treinos ou os programas especiais de lipedema e de core. O seletor desta página só mostra o que existe no catálogo. Não é uma avaliação física nem uma prescrição individualizada.',
+    a: 'Use os filtros desta página — objetivo, nível, local e frequência — para ver os programas publicados que combinam. Isso organiza o catálogo e não é uma avaliação física nem uma prescrição individualizada.',
   },
   {
     q: 'Como acesso meu treinamento após a compra?',
@@ -30,7 +30,7 @@ export const PROGRAMS_FAQ = [
   },
   {
     q: 'Por quanto tempo terei acesso ao aplicativo?',
-    a: 'Os programas publicados informam acesso vitalício ao conteúdo no Majunity GO. Esse prazo de acesso é diferente da duração do treinamento, que é de 8 a 12 semanas.',
+    a: 'Os programas publicados informam acesso vitalício ao conteúdo no Majunity GO, com pagamento único e sem mensalidade. Esse prazo de acesso é diferente da duração do treinamento, que é de 8 a 12 semanas.',
   },
   {
     q: 'Posso adquirir mais de um programa?',

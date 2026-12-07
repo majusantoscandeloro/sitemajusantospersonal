@@ -34,7 +34,7 @@ const OtherWaysToTrain = ({ tone = 'light' }: OtherWaysToTrainProps) => {
           to={PATHS.consulting}
           className="font-medium text-[#C15847] underline-offset-2 hover:underline"
         >
-          Consultoria online personalizada
+          Consultoria online com personal trainer
         </Link>
         <Link
           to={PATHS.personal}

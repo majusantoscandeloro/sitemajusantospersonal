@@ -22,9 +22,9 @@ export const PERSONAL_SEO_TITLE = 'Personal Trainer em Marília para Mulheres';
 export const PERSONAL_SEO_DESCRIPTION =
   'Personal trainer em Marília com foco no treinamento feminino. Treinos individualizados para emagrecimento, hipertrofia e força. Conheça a Maju Santos.';
 
-export const CONSULTING_SEO_TITLE = 'Consultoria Online de Treinamento Feminino';
+export const CONSULTING_SEO_TITLE = 'Consultoria Online Personal Trainer Feminina';
 export const CONSULTING_SEO_DESCRIPTION =
-  'Consultoria online feminina com a Maju Santos. Treinos individualizados, acompanhamento profissional e aplicativo próprio. Treine de qualquer lugar do mundo.';
+  'Consultoria online com personal trainer para mulheres. Treino personalizado, acompanhamento profissional e aplicativo próprio Majunity GO.';
 
 export const PROGRAMS_SEO_TITLE = 'Programas de Treinamento Feminino';
 export const PROGRAMS_SEO_DESCRIPTION =

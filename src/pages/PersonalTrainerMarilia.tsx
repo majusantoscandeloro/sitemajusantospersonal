@@ -109,22 +109,6 @@ const stories = [
   { src: resultado4, alt: 'Evolução de aluna acompanhada pela Maju Santos, foto 4' },
 ];
 
-const consultingBenefits = [
-  'Treinamento individualizado.',
-  'Flexibilidade de horários e locais.',
-  'Suporte profissional à distância.',
-  'Ajustes conforme sua evolução.',
-];
-
-const programBenefits = [
-  'Programas desenvolvidos pela Maju Santos.',
-  'Diferentes objetivos e níveis de treinamento.',
-  'Vídeos demonstrativos dos exercícios.',
-  'Organização completa das sessões.',
-  'Acompanhamento dos registros de carga pelo aplicativo.',
-  'Flexibilidade e autonomia.',
-];
-
 const primaryBtn =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#B84F3E] px-6 py-3 text-[0.95rem] font-semibold text-white shadow-[0_10px_30px_rgba(184,79,62,0.18)] transition-colors hover:bg-[#A64536] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E] focus-visible:ring-offset-2';
 
@@ -535,89 +519,44 @@ const PersonalTrainerMarilia = () => {
           </div>
         </section>
 
-        <section className="bg-[#F5F0ED] py-14 md:py-20" aria-labelledby="consultoria-title">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-start lg:gap-16">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#743B38]">
-                Outra forma de treinar
-              </p>
-              <h2
-                id="consultoria-title"
-                className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
-              >
-                Consultoria online personalizada: treine de onde estiver
-              </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#343131] md:text-lg">
-                <p>A distância não precisa ser uma barreira para a sua evolução.</p>
-                <p>
-                  Com a minha consultoria online, você recebe um planejamento de treinamento
-                  individualizado, desenvolvido de acordo com seus objetivos, nível de experiência e
-                  rotina, com suporte e ajustes conforme sua evolução.
+        <section className="bg-[#F5F0ED] py-10 md:py-14" aria-labelledby="outras-formas-title">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <h2
+              id="outras-formas-title"
+              className="font-display text-xl font-bold text-[#171717] md:text-2xl"
+            >
+              Outras formas de treinar comigo
+            </h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <article className="flex flex-col rounded-2xl border border-[#EBE3DE] bg-white p-5">
+                <h3 className="font-display text-lg font-bold text-[#171717]">Consultoria VIP</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#343131]">
+                  Treinamento individualizado e online, com suporte e ajustes, para treinar de onde
+                  você estiver.
                 </p>
-                <p>
-                  A consultoria atende alunas de Marília, de outras cidades do Brasil e também do
-                  exterior, permitindo que você tenha acompanhamento profissional independentemente de
-                  onde esteja.
+                <Link
+                  to={PATHS.consulting}
+                  onClick={() => trackInternalCta('consultoria_online', 'consultoria_online')}
+                  className={`${secondaryBtn} mt-4`}
+                >
+                  Consultoria online com personal trainer
+                </Link>
+              </article>
+              <article className="flex flex-col rounded-2xl border border-[#EBE3DE] bg-white p-5">
+                <h3 className="font-display text-lg font-bold text-[#171717]">
+                  Programas de treinamento
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#343131]">
+                  Planejamentos por objetivo e nível, para seguir com autonomia no Majunity GO.
                 </p>
-                <p>
-                  É uma opção para mulheres que desejam autonomia para treinar, sem abrir mão de um
-                  planejamento individual e de um suporte mais próximo.
-                </p>
-              </div>
-            </div>
-            <div>
-              <BenefitList items={consultingBenefits} />
-              <Link
-                to={PATHS.consulting}
-                onClick={() => trackInternalCta('consultoria_online', 'consultoria_online')}
-                className={`${primaryBtn} mt-8`}
-              >
-                Conheça minha consultoria online
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white py-14 md:py-20" aria-labelledby="programas-title">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-start lg:gap-16">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#743B38]">
-                Treino com autonomia
-              </p>
-              <h2
-                id="programas-title"
-                className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
-              >
-                Programas de treinamento desenvolvidos para a sua evolução
-              </h2>
-              <div className="mt-4 space-y-4 text-base leading-relaxed text-[#343131] md:text-lg">
-                <p>Quer treinar com mais autonomia, praticidade e direção?</p>
-                <p>
-                  Desenvolvi programas de treinamento estruturados para diferentes objetivos, níveis
-                  de experiência e momentos da sua jornada, reunindo minha experiência profissional em
-                  uma metodologia organizada e acessível.
-                </p>
-                <p>
-                  Pelo aplicativo Majunity GO, você encontra seus exercícios, vídeos demonstrativos,
-                  séries, repetições e intervalos de descanso, além da possibilidade de registrar suas
-                  cargas e acompanhar sua evolução.
-                </p>
-                <p>
-                  Escolha o programa que mais combina com seu objetivo e treine no seu ritmo, com a
-                  orientação de um planejamento profissional. Essa modalidade é autônoma: não inclui o
-                  acompanhamento individual do presencial nem da consultoria online.
-                </p>
-              </div>
-            </div>
-            <div>
-              <BenefitList items={programBenefits} />
-              <Link
-                to={PATHS.programs}
-                onClick={() => trackInternalCta('programas_treinamento', 'programas_treinamento')}
-                className={`${primaryBtn} mt-8`}
-              >
-                Encontre seu programa de treinamento
-              </Link>
+                <Link
+                  to={PATHS.programs}
+                  onClick={() => trackInternalCta('programas_treinamento', 'programas_treinamento')}
+                  className={`${secondaryBtn} mt-4`}
+                >
+                  Ver os programas
+                </Link>
+              </article>
             </div>
           </div>
         </section>

@@ -70,7 +70,7 @@ const ServiceFronts = () => {
               to={PATHS.consulting}
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#B84F3E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A64536]"
             >
-              Conhecer a consultoria
+              Consultoria online com personal trainer
             </Link>
             <a
               href={serviceWhatsAppUrl('consultoria_online')}

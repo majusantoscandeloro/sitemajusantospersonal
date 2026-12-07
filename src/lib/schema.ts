@@ -58,11 +58,22 @@ export function buildPersonJsonLd(): Record<string, unknown> {
     name: SITE_NAME,
     alternateName: 'Maria Julia Candeloro dos Santos',
     jobTitle: 'Personal Trainer',
+    description:
+      'Personal trainer graduada em Educação Física, com atendimento presencial em Marília e consultoria online para mulheres.',
     url: absoluteUrl(PATHS.home),
     image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
     telephone: WHATSAPP_DISPLAY,
     address: MARILIA_ADDRESS,
-    knowsAbout: ['Treinamento feminino', 'Personal trainer'],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Graduação em Educação Física',
+    },
+    knowsAbout: [
+      'Treinamento feminino',
+      'Personal trainer',
+      'Consultoria online',
+      'Musculação',
+    ],
     sameAs: publicSameAs(),
   };
 }
@@ -210,8 +221,9 @@ export function buildConsultingServiceJsonLd(
       {
         '@type': 'Service',
         '@id': serviceId,
-        name: 'Consultoria online de treinamento feminino',
-        serviceType: 'Consultoria online de personal trainer para mulheres',
+        name: 'Consultoria online com personal trainer para mulheres',
+        alternateName: 'Consultoria Online Personal Trainer Feminina',
+        serviceType: 'Consultoria online de personal trainer',
         description: CONSULTING_SEO_DESCRIPTION,
         url: pageUrl,
         provider: { '@id': PERSON_ID },

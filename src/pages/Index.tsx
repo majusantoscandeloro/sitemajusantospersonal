@@ -124,7 +124,7 @@ const Index = () => {
                   to={PATHS.consulting}
                   className="font-medium text-[#C15847] underline-offset-2 hover:underline"
                 >
-                  Ver a consultoria online
+                  Consultoria online com personal trainer
                 </Link>
                 <Link
                   to={PATHS.personal}

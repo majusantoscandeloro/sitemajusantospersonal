@@ -30,7 +30,7 @@ const Footer = () => {
   const allFooterNav = [
     { label: 'Programas', to: PATHS.programs },
     { label: 'Personal em Marília', to: PATHS.personal },
-    { label: 'Consultoria', to: PATHS.consulting },
+    { label: 'Consultoria online', to: PATHS.consulting },
     { label: 'Links', to: PATHS.links },
     { label: 'UGC Creator', to: PATHS.ugcCreator },
     { label: 'Eventos', to: PATHS.events },

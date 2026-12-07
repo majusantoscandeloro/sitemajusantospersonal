@@ -263,14 +263,18 @@ function MobilePlansLink() {
 function PlanCard({
   plan,
   featured,
+  monthlyCents,
   onDetails,
 }: {
   plan: CatalogItem;
   featured: boolean;
+  monthlyCents: number;
   onDetails: () => void;
 }) {
   const months = planMonths(plan.duration);
   const perMonth = months > 1 ? formatPrice(Math.round(plan.priceCents / months)) : null;
+  const baseline = months > 1 ? monthlyCents * months : 0;
+  const savings = baseline > plan.priceCents ? baseline - plan.priceCents : 0;
   const planName = plan.subtitle ? `${plan.title} ${plan.subtitle}` : plan.title;
 
   return (
@@ -297,10 +301,15 @@ function PlanCard({
       {plan.cardPaymentLabel ? (
         <p className="mt-1 text-sm text-[#343131]">ou {plan.cardPaymentLabel}</p>
       ) : null}
-      {perMonth ? (
-        <p className="mt-3 text-sm leading-relaxed text-[#343131]">
-          Equivale a {perMonth} por mês, dentro do investimento total de {formatPrice(plan.priceCents)}.
-        </p>
+      {perMonth && savings > 0 ? (
+        <div className="mt-4 rounded-xl bg-[#F5F0ED] px-4 py-3">
+          <p className="text-sm font-semibold text-[#171717]">
+            Economia de {formatPrice(savings)} em relação a {months} meses no plano mensal.
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-[#343131]">
+            Equivale a {perMonth} por mês no valor à vista publicado.
+          </p>
+        </div>
       ) : null}
       <ul className="mt-6 flex-1 space-y-3">
         {(plan.features ?? []).map((feature) => (
@@ -336,6 +345,8 @@ const Consulting = () => {
     return planMonths(plan.duration) > planMonths(longest.duration) ? plan : longest;
   }, undefined)?.id;
   const [openPlanId, setOpenPlanId] = useState<string | null>(null);
+  const monthlyCents =
+    plans.find((plan) => planMonths(plan.duration) === 1)?.priceCents ?? plans[0]?.priceCents ?? 0;
 
   return (
     <div className="min-h-screen bg-background">
@@ -343,7 +354,7 @@ const Consulting = () => {
         title={titleWithBrand(CONSULTING_SEO_TITLE)}
         description={CONSULTING_SEO_DESCRIPTION}
         path={PATHS.consulting}
-        ogImageAlt="Maju Santos — consultoria online de treinamento feminino"
+        ogImageAlt="Maju Santos, personal trainer da consultoria online para mulheres"
         jsonLd={buildConsultingServiceJsonLd(plans)}
       />
       <SkipToContent />
@@ -357,7 +368,7 @@ const Consulting = () => {
           <div className="relative z-0 h-[min(42vh,320px)] w-full overflow-hidden md:absolute md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[58%] lg:w-[55%]">
             <img
               src={heroImage}
-              alt="Maju Santos, personal trainer, em retrato profissional de estúdio"
+              alt="Maju Santos, personal trainer, no retrato da consultoria online para mulheres"
               fetchPriority="high"
               decoding="async"
               width={1200}
@@ -384,7 +395,7 @@ const Consulting = () => {
                 id="consultoria-page-title"
                 className="font-display text-[2.125rem] font-bold leading-[1.05] tracking-[-0.025em] text-[#171717] sm:text-5xl md:text-[3.15rem] md:leading-[1.02]"
               >
-                Consultoria online de treinamento feminino
+                Consultoria online com personal trainer para mulheres
               </h1>
               <p className="mt-4 font-display text-xl leading-snug text-[#171717] sm:mt-6 sm:text-2xl">
                 Seu treino. Sua rotina. Minha orientação.
@@ -500,7 +511,7 @@ const Consulting = () => {
             <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
               <img
                 src={appMockup}
-                alt="Dois celulares com o Majunity GO: vídeo de um exercício e a lista da rotina de treino"
+                alt="Aplicativo próprio Majunity GO em dois celulares, com o vídeo de um exercício e a lista do treino personalizado"
                 width={840}
                 height={900}
                 loading="lazy"
@@ -645,7 +656,7 @@ const Consulting = () => {
                 <li key={src} className="overflow-hidden rounded-xl">
                   <img
                     src={src}
-                    alt={`Evolução de aluna acompanhada pela Maju Santos, foto ${index + 1}`}
+                    alt={`Registro de evolução de aluna acompanhada pela personal trainer Maju Santos, foto ${index + 1}`}
                     width={450}
                     height={600}
                     loading="lazy"
@@ -676,7 +687,7 @@ const Consulting = () => {
               <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-2xl lg:mx-0 lg:max-w-none">
                 <img
                   src={aboutImage}
-                  alt="Retrato profissional de Maju Santos, personal trainer"
+                  alt="Maju Santos, personal trainer graduada em Educação Física, responsável pela consultoria online"
                   width={800}
                   height={1000}
                   loading="lazy"
@@ -746,6 +757,7 @@ const Consulting = () => {
                   key={plan.id}
                   plan={plan}
                   featured={plan.id === featuredId}
+                  monthlyCents={monthlyCents}
                   onDetails={() => setOpenPlanId(plan.id)}
                 />
               ))}
@@ -753,28 +765,7 @@ const Consulting = () => {
           </div>
         </section>
 
-        <section className="bg-[#F5F0ED] py-14 md:py-20" aria-labelledby="depoimentos-title">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
-            <h2
-              id="depoimentos-title"
-              className="font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
-            >
-              O que dizem as mulheres que treinam comigo
-            </h2>
-            <div className="mt-4 space-y-4 text-base leading-relaxed text-[#343131] md:text-lg">
-              <p>
-                Ainda não há depoimentos escritos autorizados da Consultoria VIP para publicar nesta
-                página. Quando eu tiver relatos autorizados, eles entram aqui.
-              </p>
-              <p>
-                As fotos da seção de resultados mostram evoluções de alunas que acompanhei. Cada
-                resultado é individual e não representa apenas o atendimento online.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white py-14 md:py-20" aria-labelledby="mundo-title">
+        <section className="border-t border-[#EBE3DE] bg-white py-14 md:py-20" aria-labelledby="mundo-title">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 md:grid-cols-[1.4fr_0.8fr] md:items-center">
             <div>
               <h2
@@ -860,7 +851,7 @@ const Consulting = () => {
               id="duvidas-title"
               className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
             >
-              Perguntas frequentes sobre a Consultoria VIP
+              Perguntas frequentes sobre consultoria online
             </h2>
             <div className="mt-8 border-t border-[#EBE3DE]">
               {CONSULTING_FAQ.map((item) => (

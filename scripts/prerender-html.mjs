@@ -132,6 +132,8 @@ function personNode() {
     name: SITE_NAME,
     alternateName: 'Maria Julia Candeloro dos Santos',
     jobTitle: 'Personal Trainer',
+    description:
+      'Personal trainer graduada em Educação Física, com atendimento presencial em Marília e consultoria online para mulheres.',
     url: absoluteUrl('/'),
     image: DEFAULT_OG_IMAGE,
     telephone: '+55 14 91011-7854',
@@ -141,7 +143,16 @@ function personNode() {
       addressRegion: 'SP',
       addressCountry: 'BR',
     },
-    knowsAbout: ['Treinamento feminino', 'Personal trainer'],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Graduação em Educação Física',
+    },
+    knowsAbout: [
+      'Treinamento feminino',
+      'Personal trainer',
+      'Consultoria online',
+      'Musculação',
+    ],
     sameAs,
   };
 }
@@ -171,7 +182,7 @@ function buildPages(catalog, intentMap) {
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <h1>${escapeHtml(SITE_NAME)}</h1>
         <p>${escapeHtml(DEFAULT_DESCRIPTION)}</p>
-        <p><a href="/programas">Programas de treino</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/consultoria-online">Consultoria online</a> · <a href="/links">Links</a> · <a href="/ugc-creator">UGC Creator</a> · <a href="/eventos">Eventos</a></p>
+        <p><a href="/programas">Programas de treino</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/consultoria-online">Consultoria online com personal trainer</a> · <a href="/links">Links</a> · <a href="/ugc-creator">UGC Creator</a> · <a href="/eventos">Eventos</a></p>
         <h2>Dúvidas frequentes</h2>
         ${SITE_FAQ.map((item) => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`).join('\n        ')}
       </main>`,
@@ -288,7 +299,7 @@ function buildPages(catalog, intentMap) {
         <h1>${escapeHtml(p.fullTitle)}</h1>
         <p>${escapeHtml(p.description)}</p>
         <p><strong>Preço:</strong> R$ ${(p.priceCents / 100).toFixed(2).replace('.', ',')}</p>
-        <p><a href="/consultoria-online">Consultoria online</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/programas">Todos os programas</a></p>
+        <p><a href="/consultoria-online">Consultoria online com personal trainer</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/programas">Todos os programas</a></p>
       </main>`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -334,7 +345,7 @@ function buildPages(catalog, intentMap) {
         <nav><a href="/">Início</a> › Personal trainer em Marília</nav>
         <h1>Personal Trainer em Marília para mulheres</h1>
         <p>${escapeHtml(personalDescription)}</p>
-        <p><a href="/consultoria-online">Consultoria online</a> · <a href="/programas">Programas de treinamento</a></p>
+        <p><a href="/consultoria-online">Consultoria online com personal trainer</a> · <a href="/programas">Programas de treinamento</a></p>
       </main>`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -388,18 +399,18 @@ function buildPages(catalog, intentMap) {
   });
 
   const consultingDescription =
-    'Consultoria online feminina com a Maju Santos. Treinos individualizados, acompanhamento profissional e aplicativo próprio. Treine de qualquer lugar do mundo.';
+    'Consultoria online com personal trainer para mulheres. Treino personalizado, acompanhamento profissional e aplicativo próprio Majunity GO.';
   const consultingUrl = absoluteUrl('/consultoria-online');
 
   pages.push({
     path: '/consultoria-online',
-    title: titleWithBrand('Consultoria Online de Treinamento Feminino'),
+    title: titleWithBrand('Consultoria Online Personal Trainer Feminina'),
     description: consultingDescription,
-    ogImageAlt: 'Maju Santos — consultoria online de treinamento feminino',
+    ogImageAlt: 'Maju Santos, personal trainer da consultoria online para mulheres',
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <nav><a href="/">Início</a> › Consultoria Online</nav>
-        <h1>Consultoria online de treinamento feminino</h1>
+        <h1>Consultoria online com personal trainer para mulheres</h1>
         <p>${escapeHtml(consultingDescription)}</p>
         <ul>
           ${consulting
@@ -418,7 +429,7 @@ function buildPages(catalog, intentMap) {
           '@type': 'WebPage',
           '@id': `${consultingUrl}#webpage`,
           url: consultingUrl,
-          name: titleWithBrand('Consultoria Online de Treinamento Feminino'),
+          name: titleWithBrand('Consultoria Online Personal Trainer Feminina'),
           description: consultingDescription,
           inLanguage: 'pt-BR',
           isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') },
@@ -430,8 +441,9 @@ function buildPages(catalog, intentMap) {
         {
           '@type': 'Service',
           '@id': `${consultingUrl}#service`,
-          name: 'Consultoria online de treinamento feminino',
-          serviceType: 'Consultoria online de personal trainer para mulheres',
+          name: 'Consultoria online com personal trainer para mulheres',
+          alternateName: 'Consultoria Online Personal Trainer Feminina',
+          serviceType: 'Consultoria online de personal trainer',
           description: consultingDescription,
           url: consultingUrl,
           provider: { '@id': personId },
