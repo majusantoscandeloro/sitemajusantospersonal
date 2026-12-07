@@ -36,7 +36,7 @@ const Index = () => {
 
         <ServiceFronts />
 
-        {/* 1. Programas prontos */}
+        {/* 1. Programas de treinamento */}
         <section id="programas" className="theme-navy py-12 md:py-20">
           <div className="container mx-auto">
             <div className="mb-5 px-4 md:mb-8">
@@ -47,8 +47,8 @@ const Index = () => {
                 Programas mais procurados
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
-                Escolha seu objetivo e encontre o programa ideal para o seu momento. Eu deixo os
-                treinos completos, estruturados e prontos para acompanhar pelo Majunity GO.
+                Escolha seu objetivo e encontre o programa ideal para o seu momento. Os treinos
+                ficam organizados para você acompanhar pelo Majunity GO.
               </p>
             </div>
 
@@ -130,7 +130,7 @@ const Index = () => {
                   to={PATHS.personal}
                   className="font-medium text-white/80 underline-offset-2 hover:text-[#C15847] hover:underline"
                 >
-                  Personal presencial em Marília
+                  Personal trainer presencial em Marília
                 </Link>
               </p>
             </div>

@@ -13,12 +13,12 @@ export const SITE_FAQ = [
     a: 'No Mercado Pago, em PIX ou cartão. O site não guarda dados do cartão. No PIX, volte pelo botão da loja no Mercado Pago para ver a confirmação aqui.',
   },
   {
-    q: 'Programa pronto e consultoria são a mesma coisa?',
-    a: 'Não. O programa pronto é um treino estruturado para seguir no app. A consultoria VIP é acompanhamento individual, com pré-cadastro à parte.',
+    q: 'Programas de treinamento e consultoria são a mesma coisa?',
+    a: 'Não. Os programas de treinamento são para seguir com autonomia no aplicativo Majunity GO. A consultoria é acompanhamento individual, com pré-cadastro à parte.',
   },
   {
     q: 'A Maju atende personal trainer presencial em Marília?',
-    a: 'Sim. O atendimento presencial é em Marília-SP. A disponibilidade é confirmada no WhatsApp; o site não publica horários nem endereço de academia. Quem não está em Marília pode fazer a consultoria online. Quem prefere um treino pronto segue pelos programas digitais.',
+    a: 'Sim. O atendimento presencial é em Marília/SP, com foco em treinamento feminino. Horários e condições são combinados no WhatsApp. A consultoria online atende quem está em Marília, em outras cidades ou fora do Brasil.',
   },
   {
     q: 'O treino substitui acompanhamento médico?',

@@ -23,6 +23,56 @@ const allNavLinks = [
   { label: 'Eventos', href: PATHS.events, type: 'route' as const },
 ];
 
+/** Na landing presencial, Sobre / Como funciona / Resultados têm seção equivalente. */
+const PERSONAL_SECTION_IDS: Record<string, string> = {
+  sobre: 'sobre',
+  app: 'como-funciona',
+  resultados: 'resultados',
+};
+
+/** Na landing da consultoria, as mesmas âncoras apontam para as seções da página. */
+const CONSULTING_SECTION_IDS: Record<string, string> = {
+  sobre: 'sobre',
+  app: 'como-funciona',
+  resultados: 'resultados',
+};
+
+/** Na vitrine de programas, o menu usa as seções desta página. */
+const PROGRAMS_SECTION_IDS: Record<string, string> = {
+  sobre: 'sobre',
+  app: 'como-funciona',
+};
+
+function localSectionId(
+  link: (typeof allNavLinks)[number],
+  pathname: string,
+): string | null {
+  if (link.type !== 'section' || !('id' in link) || !link.id) return null;
+  if (pathname === '/') return link.id;
+  if (pathname === PATHS.personal) return PERSONAL_SECTION_IDS[link.id] ?? null;
+  if (pathname === PATHS.consulting) return CONSULTING_SECTION_IDS[link.id] ?? null;
+  if (pathname === PATHS.programs) return PROGRAMS_SECTION_IDS[link.id] ?? null;
+  return null;
+}
+
+function navHref(link: (typeof allNavLinks)[number], pathname: string): string {
+  if (link.type === 'route') return link.href;
+  const localId = localSectionId(link, pathname);
+  if (pathname === '/') return link.href;
+  if (localId) return `#${localId}`;
+  return `/${link.href}`;
+}
+
+function navAriaLabel(link: (typeof allNavLinks)[number], pathname: string): string {
+  if (link.type === 'route') {
+    if (link.href === PATHS.personal) return 'Ir para personal trainer presencial em Marília';
+    if (link.href === PATHS.consulting) return 'Ir para consultoria online de treinamento feminino';
+    return `Ir para ${link.label}`;
+  }
+  if (localSectionId(link, pathname)) return `Ir para seção ${link.label}`;
+  return `Ir para seção ${link.label} na página inicial`;
+}
+
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -56,19 +106,17 @@ const Header = () => {
     }
 
     e.preventDefault();
-    
-    if (!isHomePage) {
-      // Se não estiver na página inicial, navegar para lá primeiro
-      navigate('/');
-      // Aguardar a navegação e então fazer scroll
-      setTimeout(() => {
+
+    const localId = localSectionId(link, location.pathname);
+    if (localId) {
+      scrollTo(localId, 80);
+    } else if (link.type === 'section') {
+      navigate(`/#${link.id}`);
+      window.setTimeout(() => {
         scrollTo(link.id, 80);
       }, 100);
-    } else {
-      // Se já estiver na página inicial, apenas fazer scroll
-      scrollTo(link.id, 80);
     }
-    
+
     setIsMobileMenuOpen(false);
   };
 
@@ -162,16 +210,12 @@ const Header = () => {
               return (
               <a
                 key={link.label}
-                href={link.href}
+                href={navHref(link, location.pathname)}
                 onClick={(e) => handleNavClick(e, link)}
                 className={`text-[13px] font-medium transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background rounded px-1.5 py-1 2xl:text-sm ${
                   isActive ? 'text-primary' : 'text-foreground/70 hover:text-primary'
                 }`}
-                aria-label={
-                  link.type === 'route'
-                    ? `Ir para ${link.label}`
-                    : `Ir para seção ${link.label}`
-                }
+                aria-label={navAriaLabel(link, location.pathname)}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
@@ -286,16 +330,12 @@ const Header = () => {
             return (
             <a
               key={link.label}
-              href={link.href}
+              href={navHref(link, location.pathname)}
               onClick={(e) => handleNavClick(e, link)}
               className={`rounded-lg px-3 py-3 text-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#F5F0ED] ${
                 isActive ? 'text-primary' : 'text-[#171717] hover:text-primary'
               }`}
-              aria-label={
-                link.type === 'route'
-                  ? `Ir para ${link.label}`
-                  : `Ir para seção ${link.label}`
-              }
+              aria-label={navAriaLabel(link, location.pathname)}
               aria-current={isActive ? 'page' : undefined}
             >
               {link.label}

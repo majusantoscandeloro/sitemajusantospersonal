@@ -24,6 +24,9 @@ import {
   escapeHtml,
   titleWithBrand,
 } from './lib/catalog-seo.mjs';
+import { PERSONAL_TRAINER_FAQ } from '../src/data/personalTrainerFaq.mjs';
+import { CONSULTING_FAQ } from '../src/data/consultingFaq.mjs';
+import { PROGRAMS_FAQ } from '../src/data/programsFaq.mjs';
 import { SITE_FAQ } from '../src/data/siteFaq.mjs';
 
 const distDir = join(ROOT, 'dist');
@@ -68,7 +71,7 @@ function setRootContent(html, inner, hydrate) {
   return html.replace(/<div id="root"><\/div>/i, () => `${open}${inner}</div>`);
 }
 
-function applySeo(html, { title, description, path, robots, ogType, jsonLd, rootHtml, hydrate }) {
+function applySeo(html, { title, description, path, robots, ogType, ogImageAlt, jsonLd, rootHtml, hydrate }) {
   const canonical = absoluteUrl(path);
   let out = html;
   out = setTitle(out, title);
@@ -86,6 +89,10 @@ function applySeo(html, { title, description, path, robots, ogType, jsonLd, root
   out = setMetaByName(out, 'twitter:description', description);
   out = setMetaByName(out, 'twitter:url', canonical);
   out = setMetaByName(out, 'twitter:image', DEFAULT_OG_IMAGE);
+  if (ogImageAlt) {
+    out = setMetaByProperty(out, 'og:image:alt', ogImageAlt);
+    out = setMetaByName(out, 'twitter:image:alt', ogImageAlt);
+  }
   if (jsonLd) out = setJsonLd(out, jsonLd);
   if (rootHtml) out = setRootContent(out, rootHtml, hydrate !== false);
   return out;
@@ -121,6 +128,7 @@ function personNode() {
   if (businessUrl) sameAs.push(businessUrl);
   return {
     '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
     name: SITE_NAME,
     alternateName: 'Maria Julia Candeloro dos Santos',
     jobTitle: 'Personal Trainer',
@@ -137,13 +145,6 @@ function personNode() {
     sameAs,
   };
 }
-
-const MARILIA_ADDRESS = {
-  '@type': 'PostalAddress',
-  addressLocality: 'Marília',
-  addressRegion: 'SP',
-  addressCountry: 'BR',
-};
 
 function breadcrumb(items) {
   return {
@@ -208,15 +209,18 @@ function buildPages(catalog, intentMap) {
     },
   });
 
+  const programsDescription =
+    'Conheça os programas de treinamento feminino da Maju Santos. Treinos estruturados por objetivo e nível, com vídeos e acompanhamento dos seus registros no aplicativo Majunity GO.';
+  const programsUrl = absoluteUrl('/programas');
+
   pages.push({
     path: '/programas',
-    title: titleWithBrand('Programas de Treino'),
-    description:
-      'Programas digitais de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO, sem acompanhamento individual.',
+    title: titleWithBrand('Programas de Treinamento Feminino'),
+    description: programsDescription,
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
-        <h1>Programas de treino</h1>
-        <p>Treinos estruturados e prontos para seguir no Majunity GO.</p>
+        <h1>Programas de treinamento feminino</h1>
+        <p>Programas de treinamento desenvolvidos pela Maju Santos, para seguir com autonomia no Majunity GO.</p>
         <ul>
           ${programs
             .map(
@@ -231,12 +235,14 @@ function buildPages(catalog, intentMap) {
       '@graph': [
         {
           '@type': 'CollectionPage',
-          name: 'Programas de Treino',
-          description:
-            'Programas digitais de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO, sem acompanhamento individual.',
-          url: absoluteUrl('/programas'),
+          '@id': `${programsUrl}#webpage`,
+          name: titleWithBrand('Programas de Treinamento Feminino'),
+          description: programsDescription,
+          url: programsUrl,
+          inLanguage: 'pt-BR',
           mainEntity: {
             '@type': 'ItemList',
+            numberOfItems: programs.length,
             itemListElement: programs.map((p, i) => ({
               '@type': 'ListItem',
               position: i + 1,
@@ -245,10 +251,22 @@ function buildPages(catalog, intentMap) {
             })),
           },
         },
-        breadcrumb([
-          { name: 'Início', path: '/' },
-          { name: 'Programas', path: '/programas' },
-        ]),
+        {
+          ...breadcrumb([
+            { name: 'Início', path: '/' },
+            { name: 'Programas', path: '/programas' },
+          ]),
+          '@id': `${programsUrl}#breadcrumb`,
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${programsUrl}#faq`,
+          mainEntity: PROGRAMS_FAQ.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
       ],
     },
   });
@@ -301,70 +319,88 @@ function buildPages(catalog, intentMap) {
     });
   }
 
+  const personalDescription =
+    'Personal trainer em Marília com foco no treinamento feminino. Treinos individualizados para emagrecimento, hipertrofia e força. Conheça a Maju Santos.';
+  const personalUrl = absoluteUrl('/personal-trainer-marilia');
+  const personId = `${SITE_URL}/#person`;
+
   pages.push({
     path: '/personal-trainer-marilia',
-    title: titleWithBrand('Personal Trainer em Marília'),
-    description:
-      'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.',
+    title: titleWithBrand('Personal Trainer em Marília para Mulheres'),
+    description: personalDescription,
+    ogImageAlt: 'Maju Santos, personal trainer em Marília para mulheres',
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <nav><a href="/">Início</a> › Personal trainer em Marília</nav>
-        <h1>Personal trainer em Marília</h1>
-        <p>Atendimento presencial em Marília-SP. A disponibilidade é confirmada no WhatsApp.</p>
-        <p><a href="/consultoria-online">Consultoria online</a> · <a href="/programas">Programas prontos</a></p>
+        <h1>Personal Trainer em Marília para mulheres</h1>
+        <p>${escapeHtml(personalDescription)}</p>
+        <p><a href="/consultoria-online">Consultoria online</a> · <a href="/programas">Programas de treinamento</a></p>
       </main>`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${personalUrl}#webpage`,
+          url: personalUrl,
+          name: titleWithBrand('Personal Trainer em Marília para Mulheres'),
+          description: personalDescription,
+          inLanguage: 'pt-BR',
+          isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') },
+          about: { '@id': personId },
+          mainEntity: { '@id': `${personalUrl}#service` },
+          breadcrumb: { '@id': `${personalUrl}#breadcrumb` },
+        },
         personNode(),
         {
-          '@type': 'LocalBusiness',
-          name: SITE_NAME,
-          description:
-            'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.',
-          url: absoluteUrl('/personal-trainer-marilia'),
-          image: DEFAULT_OG_IMAGE,
-          telephone: '+55 14 91011-7854',
-          address: MARILIA_ADDRESS,
+          '@type': 'Service',
+          '@id': `${personalUrl}#service`,
+          name: 'Personal trainer presencial em Marília',
+          serviceType: 'Personal trainer para mulheres',
+          description: personalDescription,
+          url: personalUrl,
+          provider: { '@id': personId },
           areaServed: {
             '@type': 'City',
             name: 'Marília',
             containedInPlace: { '@type': 'State', name: 'São Paulo' },
           },
-          sameAs: personNode().sameAs,
+          audience: { '@type': 'PeopleAudience', audienceType: 'Mulheres' },
         },
         {
-          '@type': 'Service',
-          name: 'Personal trainer presencial em Marília',
-          serviceType: 'Personal trainer',
-          description:
-            'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.',
-          url: absoluteUrl('/personal-trainer-marilia'),
-          provider: { '@type': 'Person', name: SITE_NAME },
-          areaServed: {
-            '@type': 'City',
-            name: 'Marília',
-            address: MARILIA_ADDRESS,
-          },
+          ...breadcrumb([
+            { name: 'Início', path: '/' },
+            { name: 'Personal trainer em Marília', path: '/personal-trainer-marilia' },
+          ]),
+          '@id': `${personalUrl}#breadcrumb`,
         },
-        breadcrumb([
-          { name: 'Início', path: '/' },
-          { name: 'Personal trainer em Marília', path: '/personal-trainer-marilia' },
-        ]),
+        {
+          '@type': 'FAQPage',
+          '@id': `${personalUrl}#faq`,
+          mainEntity: PERSONAL_TRAINER_FAQ.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
       ],
     },
   });
 
+  const consultingDescription =
+    'Consultoria online feminina com a Maju Santos. Treinos individualizados, acompanhamento profissional e aplicativo próprio. Treine de qualquer lugar do mundo.';
+  const consultingUrl = absoluteUrl('/consultoria-online');
+
   pages.push({
     path: '/consultoria-online',
-    title: titleWithBrand('Consultoria Online Personalizada'),
-    description:
-      'Acompanhamento individual online para Marília e todo o Brasil. Planejamento ajustado à rotina, suporte e análise de execução — diferente dos programas prontos.',
+    title: titleWithBrand('Consultoria Online de Treinamento Feminino'),
+    description: consultingDescription,
+    ogImageAlt: 'Maju Santos — consultoria online de treinamento feminino',
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <nav><a href="/">Início</a> › Consultoria Online</nav>
-        <h1>Consultoria online personalizada</h1>
-        <p>Acompanhamento individual online para Marília e todo o Brasil, diferente dos programas prontos.</p>
+        <h1>Consultoria online de treinamento feminino</h1>
+        <p>${escapeHtml(consultingDescription)}</p>
         <ul>
           ${consulting
             .map(
@@ -373,31 +409,63 @@ function buildPages(catalog, intentMap) {
             )
             .join('\n          ')}
         </ul>
+        <p><a href="/personal-trainer-marilia">Personal trainer presencial em Marília</a> · <a href="/programas">Programas de treinamento</a></p>
       </main>`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebPage',
+          '@id': `${consultingUrl}#webpage`,
+          url: consultingUrl,
+          name: titleWithBrand('Consultoria Online de Treinamento Feminino'),
+          description: consultingDescription,
+          inLanguage: 'pt-BR',
+          isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: absoluteUrl('/') },
+          about: { '@id': personId },
+          mainEntity: { '@id': `${consultingUrl}#service` },
+          breadcrumb: { '@id': `${consultingUrl}#breadcrumb` },
+        },
+        personNode(),
+        {
           '@type': 'Service',
-          name: 'Consultoria online personalizada',
-          description:
-            'Acompanhamento individual online para Marília e todo o Brasil. Planejamento ajustado à rotina, suporte e análise de execução — diferente dos programas prontos.',
-          url: absoluteUrl('/consultoria-online'),
-          provider: { '@type': 'Person', name: SITE_NAME },
-          areaServed: { '@type': 'Country', name: 'Brasil' },
+          '@id': `${consultingUrl}#service`,
+          name: 'Consultoria online de treinamento feminino',
+          serviceType: 'Consultoria online de personal trainer para mulheres',
+          description: consultingDescription,
+          url: consultingUrl,
+          provider: { '@id': personId },
+          areaServed: [
+            { '@type': 'Country', name: 'Brasil' },
+            { '@type': 'Place', name: 'Exterior' },
+          ],
+          audience: { '@type': 'PeopleAudience', audienceType: 'Mulheres' },
           offers: consulting.map((c) => ({
             '@type': 'Offer',
             name: c.fullTitle,
+            description: c.shortDescription,
             priceCurrency: 'BRL',
             price: (c.priceCents / 100).toFixed(2),
-            url: absoluteUrl('/consultoria-online'),
+            url: consultingUrl,
             availability: 'https://schema.org/InStock',
           })),
         },
-        breadcrumb([
-          { name: 'Início', path: '/' },
-          { name: 'Consultoria Online', path: '/consultoria-online' },
-        ]),
+        {
+          ...breadcrumb([
+            { name: 'Início', path: '/' },
+            { name: 'Consultoria Online', path: '/consultoria-online' },
+          ]),
+          '@id': `${consultingUrl}#breadcrumb`,
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${consultingUrl}#faq`,
+          mainEntity: CONSULTING_FAQ.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
       ],
     },
   });
@@ -567,7 +635,7 @@ function buildPages(catalog, intentMap) {
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <h1>Termos de uso</h1>
-        <p>Cada pagamento no Mercado Pago libera um programa no Majunity GO, na conta do e-mail informado. A consultoria VIP é um serviço individual, separado dos programas prontos. O treino não substitui orientação médica.</p>
+        <p>Cada pagamento no Mercado Pago libera um programa no Majunity GO, na conta do e-mail informado. A consultoria VIP é um serviço individual, separado dos programas de treinamento. O treino não substitui orientação médica.</p>
         <p><a href="/privacidade">Política de privacidade</a></p>
       </main>`,
   });

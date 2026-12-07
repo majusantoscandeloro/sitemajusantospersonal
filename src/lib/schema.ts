@@ -2,23 +2,29 @@ import type { CatalogItem } from '@/data/catalog';
 import { AVAILABLE_PRODUCT_IDS } from '@/data/catalog';
 import {
   CONSULTING_SEO_DESCRIPTION,
+  CONSULTING_SEO_TITLE,
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE_PATH,
   GOOGLE_BUSINESS_PROFILE_URL,
   INSTAGRAM_URL,
   PATHS,
   PERSONAL_SEO_DESCRIPTION,
+  PERSONAL_SEO_TITLE,
   PROGRAMS_SEO_DESCRIPTION,
+  PROGRAMS_SEO_TITLE,
   SITE_NAME,
   SITE_URL,
   TIKTOK_URL,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from '@/config/site';
-import { absoluteUrl } from '@/lib/seo';
+import { absoluteUrl, titleWithBrand } from '@/lib/seo';
 import { getCatalogItemPath, getCatalogItemSlug } from '@/lib/slugs';
 import { WELLNESS_EVENT, WELLNESS_PRICE } from '@/data/wellnessExperience';
+import { PERSONAL_TRAINER_FAQ } from '@/data/personalTrainerFaq.mjs';
+import { CONSULTING_FAQ } from '@/data/consultingFaq.mjs';
 import { SITE_FAQ } from '@/data/siteFaq.mjs';
+import { PROGRAMS_FAQ } from '@/data/programsFaq.mjs';
 
 function assetUrl(pathOrUrl: string | undefined): string {
   if (!pathOrUrl) return absoluteUrl(DEFAULT_OG_IMAGE_PATH);
@@ -43,9 +49,12 @@ export function publicSameAs(): string[] {
   return links;
 }
 
+export const PERSON_ID = `${SITE_URL}/#person`;
+
 export function buildPersonJsonLd(): Record<string, unknown> {
   return {
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: SITE_NAME,
     alternateName: 'Maria Julia Candeloro dos Santos',
     jobTitle: 'Personal Trainer',
@@ -60,9 +69,11 @@ export function buildPersonJsonLd(): Record<string, unknown> {
 
 export function buildBreadcrumbJsonLd(
   items: Array<{ name: string; path: string }>,
+  id?: string,
 ): Record<string, unknown> {
   return {
     '@type': 'BreadcrumbList',
+    ...(id ? { '@id': id } : {}),
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -162,13 +173,17 @@ export function buildProgramProductJsonLd(item: CatalogItem): Record<string, unk
 export function buildConsultingServiceJsonLd(
   plans: CatalogItem[],
 ): Record<string, unknown> {
+  const pageUrl = absoluteUrl(PATHS.consulting);
+  const webPageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
   const offers = plans.map((plan) => ({
     '@type': 'Offer',
     name: plan.subtitle ? `${plan.title} — ${plan.subtitle}` : plan.title,
     description: plan.shortDescription || plan.description,
     priceCurrency: 'BRL',
     price: (plan.priceCents / 100).toFixed(2),
-    url: absoluteUrl(PATHS.consulting),
+    url: pageUrl,
     availability: 'https://schema.org/InStock',
   }));
 
@@ -176,24 +191,59 @@ export function buildConsultingServiceJsonLd(
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Service',
-        name: 'Consultoria online personalizada',
+        '@type': 'WebPage',
+        '@id': webPageId,
+        url: pageUrl,
+        name: titleWithBrand(CONSULTING_SEO_TITLE),
         description: CONSULTING_SEO_DESCRIPTION,
-        url: absoluteUrl(PATHS.consulting),
-        provider: {
-          '@type': 'Person',
+        inLanguage: 'pt-BR',
+        isPartOf: {
+          '@type': 'WebSite',
           name: SITE_NAME,
+          url: absoluteUrl(PATHS.home),
         },
-        areaServed: {
-          '@type': 'Country',
-          name: 'Brasil',
+        about: { '@id': PERSON_ID },
+        mainEntity: { '@id': serviceId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      buildPersonJsonLd(),
+      {
+        '@type': 'Service',
+        '@id': serviceId,
+        name: 'Consultoria online de treinamento feminino',
+        serviceType: 'Consultoria online de personal trainer para mulheres',
+        description: CONSULTING_SEO_DESCRIPTION,
+        url: pageUrl,
+        provider: { '@id': PERSON_ID },
+        areaServed: [
+          { '@type': 'Country', name: 'Brasil' },
+          { '@type': 'Place', name: 'Exterior' },
+        ],
+        audience: {
+          '@type': 'PeopleAudience',
+          audienceType: 'Mulheres',
         },
         offers,
       },
-      buildBreadcrumbJsonLd([
-        { name: 'Início', path: PATHS.home },
-        { name: 'Consultoria Online', path: PATHS.consulting },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: 'Início', path: PATHS.home },
+          { name: 'Consultoria Online', path: PATHS.consulting },
+        ],
+        breadcrumbId,
+      ),
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: CONSULTING_FAQ.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
     ],
   };
 }
@@ -201,16 +251,20 @@ export function buildConsultingServiceJsonLd(
 export function buildProgramsIndexJsonLd(
   programs: CatalogItem[],
 ): Record<string, unknown> {
+  const pageUrl = absoluteUrl(PATHS.programs);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'CollectionPage',
-        name: 'Programas de Treino',
+        '@id': `${pageUrl}#webpage`,
+        name: titleWithBrand(PROGRAMS_SEO_TITLE),
         description: PROGRAMS_SEO_DESCRIPTION,
-        url: absoluteUrl(PATHS.programs),
+        url: pageUrl,
+        inLanguage: 'pt-BR',
         mainEntity: {
           '@type': 'ItemList',
+          numberOfItems: programs.length,
           itemListElement: programs.map((item, index) => ({
             '@type': 'ListItem',
             position: index + 1,
@@ -219,60 +273,95 @@ export function buildProgramsIndexJsonLd(
           })),
         },
       },
-      buildBreadcrumbJsonLd([
-        { name: 'Início', path: PATHS.home },
-        { name: 'Programas', path: PATHS.programs },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: 'Início', path: PATHS.home },
+          { name: 'Programas', path: PATHS.programs },
+        ],
+        `${pageUrl}#breadcrumb`,
+      ),
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: PROGRAMS_FAQ.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
     ],
   };
 }
 
 export function buildPersonalTrainerJsonLd(): Record<string, unknown> {
-  const sameAs = publicSameAs();
-  const localBusiness: Record<string, unknown> = {
-    '@type': 'LocalBusiness',
-    name: SITE_NAME,
-    description: PERSONAL_SEO_DESCRIPTION,
-    url: absoluteUrl(PATHS.personal),
-    image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
-    telephone: WHATSAPP_DISPLAY,
-    address: MARILIA_ADDRESS,
-    areaServed: {
-      '@type': 'City',
-      name: 'Marília',
-      containedInPlace: {
-        '@type': 'State',
-        name: 'São Paulo',
-      },
-    },
-    sameAs,
-  };
+  const pageUrl = absoluteUrl(PATHS.personal);
+  const webPageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': webPageId,
+        url: pageUrl,
+        name: titleWithBrand(PERSONAL_SEO_TITLE),
+        description: PERSONAL_SEO_DESCRIPTION,
+        inLanguage: 'pt-BR',
+        isPartOf: {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: absoluteUrl(PATHS.home),
+        },
+        about: { '@id': PERSON_ID },
+        mainEntity: { '@id': serviceId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
       buildPersonJsonLd(),
-      localBusiness,
       {
         '@type': 'Service',
+        '@id': serviceId,
         name: 'Personal trainer presencial em Marília',
-        serviceType: 'Personal trainer',
+        serviceType: 'Personal trainer para mulheres',
         description: PERSONAL_SEO_DESCRIPTION,
-        url: absoluteUrl(PATHS.personal),
-        provider: {
-          '@type': 'Person',
-          name: SITE_NAME,
-        },
+        url: pageUrl,
+        provider: { '@id': PERSON_ID },
         areaServed: {
           '@type': 'City',
           name: 'Marília',
-          address: MARILIA_ADDRESS,
+          containedInPlace: {
+            '@type': 'State',
+            name: 'São Paulo',
+          },
+        },
+        audience: {
+          '@type': 'PeopleAudience',
+          audienceType: 'Mulheres',
         },
       },
-      buildBreadcrumbJsonLd([
-        { name: 'Início', path: PATHS.home },
-        { name: 'Personal trainer em Marília', path: PATHS.personal },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: 'Início', path: PATHS.home },
+          { name: 'Personal trainer em Marília', path: PATHS.personal },
+        ],
+        breadcrumbId,
+      ),
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: PERSONAL_TRAINER_FAQ.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
     ],
   };
 }

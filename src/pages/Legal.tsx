@@ -99,7 +99,7 @@ export function TermsPage() {
       path={PATHS.terms}
     >
       <Section title="O que você está comprando">
-        <p>Programa pronto: treino digital liberado no aplicativo Majunity GO para a conta do mesmo e-mail usado no pagamento. Consultoria VIP: acompanhamento individual, com pré-cadastro em fluxo próprio, diferente do programa pronto. Evento: vaga presencial, sujeita à lotação informada na página.</p>
+        <p>Programa de treinamento: conteúdo digital liberado no aplicativo Majunity GO para a conta do mesmo e-mail usado no pagamento. Consultoria VIP: acompanhamento individual, com pré-cadastro em fluxo próprio, diferente do programa de treinamento. Evento: vaga presencial, sujeita à lotação informada na página.</p>
       </Section>
       <Section title="Pagamento">
         <p>A cobrança é feita pelo Mercado Pago, um programa por pagamento. O valor exibido no checkout é o valor da preferência enviada. PIX pode exigir que você volte pelo botão da loja no Mercado Pago para ver o status neste site.</p>

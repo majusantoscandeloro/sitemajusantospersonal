@@ -79,7 +79,7 @@ export function trackPixelPageView(): void {
 }
 
 /** Contact padrão do Meta. content_category identifica a frente comercial. */
-export function trackContact(leadType: string): void {
+export function trackContact(leadType: string, extra?: Record<string, unknown>): void {
   safeFbq(
     'track',
     'Contact',
@@ -87,6 +87,7 @@ export function trackContact(leadType: string): void {
       content_category: leadType,
       content_name: leadType,
       method: 'whatsapp',
+      ...extra,
     }),
   );
 }

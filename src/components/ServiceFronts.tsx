@@ -21,8 +21,8 @@ const ServiceFronts = () => {
           Três formas de treinar comigo
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6F6A68] md:text-base">
-          Personal presencial em Marília, consultoria online para todo o Brasil e programas
-          digitais prontos no Majunity GO. Cada uma funciona de um jeito.
+          Personal trainer presencial em Marília, consultoria online para treinar de onde
+          estiver e programas de treinamento no Majunity GO. Cada modalidade tem o seu formato.
         </p>
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -34,8 +34,8 @@ const ServiceFronts = () => {
               Personal trainer presencial
             </h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-[#6F6A68]">
-              Atendimento individual na cidade. A disponibilidade eu confirmo no WhatsApp — sem
-              grade de horários publicada aqui.
+              Atendimento individual em Marília, com treino acompanhado de perto. Horários e
+              condições a gente combina no WhatsApp.
             </p>
             <a
               href={serviceWhatsAppUrl('personal_presencial')}
@@ -51,7 +51,7 @@ const ServiceFronts = () => {
               to={PATHS.personal}
               className="mt-3 text-center text-sm font-medium text-[#C15847] underline-offset-2 hover:underline"
             >
-              Ver como funciona
+              Personal trainer presencial em Marília
             </Link>
           </article>
 
@@ -89,11 +89,11 @@ const ServiceFronts = () => {
               Majunity GO
             </p>
             <h3 className="mt-2 font-display text-xl font-bold text-[#171717]">
-              Programas digitais
+              Programas de treinamento
             </h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-[#6F6A68]">
-              Treinos estruturados e prontos para seguir no app, no seu ritmo. Sem o ajuste
-              contínuo da consultoria e sem aula presencial.
+              Programas de treinamento desenvolvidos pela Maju, para seguir no seu ritmo pelo app.
+              A modalidade é autônoma: sem o ajuste contínuo da consultoria e sem aula presencial.
             </p>
             <Link
               to={PATHS.programs}

@@ -63,7 +63,7 @@ const AboutSection = () => {
                     to={PATHS.personal}
                     className="font-medium text-[#C15847] underline-offset-2 hover:underline"
                   >
-                    Personal trainer em Marília
+                    Personal trainer presencial em Marília
                   </Link>
                   .
                 </p>

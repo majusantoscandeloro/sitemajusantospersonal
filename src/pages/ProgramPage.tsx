@@ -142,7 +142,7 @@ const ProgramPage = () => {
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#C15847]">
-              Programa de treino
+              Programa de treinamento
             </p>
             <h1 className="mt-2 font-display text-3xl font-bold leading-tight md:text-4xl">
               {item.title}

@@ -24,9 +24,10 @@ const OtherWaysToTrain = ({ tone = 'light' }: OtherWaysToTrainProps) => {
         Outras formas de treinar com a Maju
       </h2>
       <p className={`mt-2 max-w-2xl text-sm leading-relaxed ${onNavy ? 'text-white/65' : 'text-foreground/65'}`}>
-        O que está nesta página é um programa digital pronto. Se você quer acompanhamento
-        individual, a consultoria online atende Marília e todo o Brasil. Em Marília, também existe
-        personal trainer presencial.
+        O que está nesta página é um programa de treinamento para seguir com autonomia no
+        Majunity GO. Se você quer acompanhamento individual, a consultoria online atende Marília,
+        outras cidades e também quem mora fora do Brasil. Em Marília, o atendimento presencial é
+        com personal trainer.
       </p>
       <p className="mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:gap-4">
         <Link
@@ -39,7 +40,7 @@ const OtherWaysToTrain = ({ tone = 'light' }: OtherWaysToTrainProps) => {
           to={PATHS.personal}
           className="font-medium text-[#C15847] underline-offset-2 hover:underline"
         >
-          Personal trainer em Marília
+          Personal trainer presencial em Marília
         </Link>
       </p>
     </section>

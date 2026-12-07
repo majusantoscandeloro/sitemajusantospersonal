@@ -18,16 +18,17 @@ export const DEFAULT_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
   'Personal trainer presencial em Marília, consultoria online personalizada para todo o Brasil e programas de treino no Majunity GO.';
 
-export const PERSONAL_SEO_TITLE = 'Personal Trainer em Marília';
+export const PERSONAL_SEO_TITLE = 'Personal Trainer em Marília para Mulheres';
 export const PERSONAL_SEO_DESCRIPTION =
-  'Personal trainer em Marília-SP para treinamento feminino. Atendimento presencial com a Maju Santos. Disponibilidade confirmada no WhatsApp.';
+  'Personal trainer em Marília com foco no treinamento feminino. Treinos individualizados para emagrecimento, hipertrofia e força. Conheça a Maju Santos.';
 
-export const CONSULTING_SEO_TITLE = 'Consultoria Online Personalizada';
+export const CONSULTING_SEO_TITLE = 'Consultoria Online de Treinamento Feminino';
 export const CONSULTING_SEO_DESCRIPTION =
-  'Acompanhamento individual online para Marília e todo o Brasil. Planejamento ajustado à rotina, suporte e análise de execução — diferente dos programas prontos.';
+  'Consultoria online feminina com a Maju Santos. Treinos individualizados, acompanhamento profissional e aplicativo próprio. Treine de qualquer lugar do mundo.';
 
+export const PROGRAMS_SEO_TITLE = 'Programas de Treinamento Feminino';
 export const PROGRAMS_SEO_DESCRIPTION =
-  'Programas digitais de treino prontos para academia ou casa, com diferentes objetivos e níveis. Acesso pelo Majunity GO, sem acompanhamento individual.';
+  'Conheça os programas de treinamento feminino da Maju Santos. Treinos estruturados por objetivo e nível, com vídeos e acompanhamento dos seus registros no aplicativo Majunity GO.';
 
 /** Imagem OG institucional (fallback). */
 export const DEFAULT_OG_IMAGE_PATH = '/og-image.jpg?v=2';
@@ -41,7 +42,8 @@ export const TIKTOK_URL = 'https://www.tiktok.com/@majusantospersonal';
 
 /**
  * URL do Perfil da Empresa no Google. Deixe vazio até existir.
- * Quando preenchida, entra no sameAs de Person e LocalBusiness.
+ * Quando preenchida, entra no sameAs de Person.
+ * LocalBusiness fica de fora até existir endereço comercial, horário e coordenadas confirmados.
  * No perfil, o site indicado deve ser https://majusantos.com.br/personal-trainer-marilia
  */
 export const GOOGLE_BUSINESS_PROFILE_URL = 'https://maps.app.goo.gl/82HoKDh8PJatq6TA8';
