@@ -191,8 +191,7 @@ function MobileWhatsApp() {
       } ${bannerOpen ? 'bottom-44' : 'bottom-[max(1rem,env(safe-area-inset-bottom))]'}`}
     >
       <WhatsAppIcon size={16} />
-      <span className="sr-only">WhatsApp: </span>
-      Quero treinar
+      Falar no WhatsApp
     </WhatsAppLink>
   );
 }
@@ -268,21 +267,12 @@ const PersonalTrainerMarilia = () => {
               <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap">
                 <WhatsAppLink position="hero" className={primaryBtn}>
                   <WhatsAppIcon size={18} />
-                  Quero treinar com a Maju
+                  Falar com a Maju no WhatsApp
                 </WhatsAppLink>
                 <a href="#como-funciona" className={secondaryBtn}>
                   Conheça meu acompanhamento
                 </a>
               </div>
-              <p className="mt-4">
-                <WhatsAppLink
-                  position="hero"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#171717] transition-colors hover:text-[#C15847] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E]"
-                >
-                  <WhatsAppIcon size={22} />
-                  <span className="sr-only">WhatsApp</span>
-                </WhatsAppLink>
-              </p>
             </div>
           </div>
         </section>
@@ -361,6 +351,44 @@ const PersonalTrainerMarilia = () => {
           </div>
         </section>
 
+        <section
+          id="consultoria"
+          className="scroll-mt-24 border-y border-[#EBE3DE] bg-white py-14 md:py-20"
+          aria-labelledby="consultoria-local-title"
+        >
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#743B38]">
+              Consultoria online
+            </p>
+            <h2
+              id="consultoria-local-title"
+              className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-[#171717] md:text-4xl"
+            >
+              Prefere treinar na sua academia, no seu horário?
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#343131] md:text-lg">
+              Na minha consultoria online, eu monto seu treino, analiso a execução dos exercícios e
+              ajusto o planejamento conforme você evolui.
+            </p>
+            <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <Link
+                to={PATHS.consulting}
+                onClick={() => trackInternalCta('consultoria_online', 'apos_apresentacao', PAGE)}
+                className={primaryBtn}
+              >
+                Conhecer a consultoria online
+              </Link>
+              <Link
+                to={PATHS.programs}
+                onClick={() => trackInternalCta('programas_treinamento', 'apos_apresentacao', PAGE)}
+                className="text-base font-medium text-[#C15847] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B84F3E] focus-visible:ring-offset-2"
+              >
+                Ver programas de treino
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="objetivos" className="scroll-mt-24 bg-white py-14 md:py-20" aria-labelledby="objetivos-title">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#743B38]">Para quem é</p>
@@ -432,17 +460,6 @@ const PersonalTrainerMarilia = () => {
                 </li>
               ))}
             </ol>
-            <div className="mt-12 max-w-2xl border-t border-[#EBE3DE] pt-8">
-              <p className="text-base leading-relaxed text-[#343131] md:text-lg">
-                Vamos conversar sobre seus objetivos e encontrar a melhor possibilidade de
-                acompanhamento para sua rotina. Entre em contato comigo para conhecer as condições do
-                atendimento presencial e consultar os horários disponíveis em Marília.
-              </p>
-              <WhatsAppLink position="metodologia" className={`${primaryBtn} mt-6`}>
-                <WhatsAppIcon size={18} />
-                Consultar horários disponíveis
-              </WhatsAppLink>
-            </div>
           </div>
         </section>
 
@@ -514,50 +531,8 @@ const PersonalTrainerMarilia = () => {
             </p>
             <WhatsAppLink position="cta_final" className={`${primaryBtn} mt-8`}>
               <WhatsAppIcon size={18} />
-              Quero começar meu acompanhamento
+              Falar com a Maju no WhatsApp
             </WhatsAppLink>
-          </div>
-        </section>
-
-        <section className="bg-[#F5F0ED] py-10 md:py-14" aria-labelledby="outras-formas-title">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <h2
-              id="outras-formas-title"
-              className="font-display text-xl font-bold text-[#171717] md:text-2xl"
-            >
-              Outras formas de treinar comigo
-            </h2>
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <article className="flex flex-col rounded-2xl border border-[#EBE3DE] bg-white p-5">
-                <h3 className="font-display text-lg font-bold text-[#171717]">Consultoria VIP</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#343131]">
-                  Treinamento individualizado e online, com suporte e ajustes, para treinar de onde
-                  você estiver.
-                </p>
-                <Link
-                  to={PATHS.consulting}
-                  onClick={() => trackInternalCta('consultoria_online', 'consultoria_online')}
-                  className={`${secondaryBtn} mt-4`}
-                >
-                  Consultoria online com personal trainer
-                </Link>
-              </article>
-              <article className="flex flex-col rounded-2xl border border-[#EBE3DE] bg-white p-5">
-                <h3 className="font-display text-lg font-bold text-[#171717]">
-                  Programas de treinamento
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#343131]">
-                  Planejamentos por objetivo e nível, para seguir com autonomia no Majunity GO.
-                </p>
-                <Link
-                  to={PATHS.programs}
-                  onClick={() => trackInternalCta('programas_treinamento', 'programas_treinamento')}
-                  className={`${secondaryBtn} mt-4`}
-                >
-                  Ver os programas
-                </Link>
-              </article>
-            </div>
           </div>
         </section>
 

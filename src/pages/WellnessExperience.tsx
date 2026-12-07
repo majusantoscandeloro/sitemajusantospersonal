@@ -29,9 +29,10 @@ import { formatPrice, getProductDisplayName } from '@/lib/products';
 import { digitsOnly, isValidWhatsapp, toE164Digits } from '@/lib/phone';
 import { toast } from 'sonner';
 import { comprarProduto } from '@/services/checkout';
-import { savePendingPurchase } from '@/lib/pendingPurchase';
+import { pendingPurchaseFromLine, savePendingPurchase } from '@/lib/pendingPurchase';
 import { fetchWellnessCapacity, type WellnessCapacity } from '@/services/wellnessCapacity';
 import { trackInitiateCheckout } from '@/lib/pixel';
+import { trackBeginCheckout } from '@/lib/ga4';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -152,11 +153,14 @@ const WellnessExperience = () => {
         event: 'wellness_experience',
       };
       localStorage.setItem(WELLNESS_PENDING_CHECKOUT_KEY, JSON.stringify(pending));
-      savePendingPurchase({
-        valueCents: WELLNESS_PRICE,
-        contentIds: [WELLNESS_PRODUCT_ID],
-        contentName: getProductDisplayName(WELLNESS_PRODUCT_ID),
-      });
+      const wellnessLine = {
+        itemId: WELLNESS_PRODUCT_ID,
+        itemName: getProductDisplayName(WELLNESS_PRODUCT_ID),
+        priceCents: WELLNESS_PRICE,
+        quantity: 1,
+      };
+      savePendingPurchase(pendingPurchaseFromLine(wellnessLine));
+      trackBeginCheckout([wellnessLine]);
 
       trackInitiateCheckout(
         [

@@ -215,6 +215,29 @@ const ProgramPage = () => {
               </div>
             )}
 
+            {item.forWhom ? (
+              <div className="mt-8">
+                <h2 className="font-display text-xl font-bold">Para quem é</h2>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/80 md:text-base">
+                  {item.forWhom}
+                </p>
+              </div>
+            ) : null}
+
+            {item.weekOutline && item.weekOutline.length > 0 ? (
+              <div className="mt-8">
+                <h2 className="font-display text-xl font-bold">Como é uma semana de treino</h2>
+                <ol className="mt-4 space-y-3">
+                  {item.weekOutline.map((session) => (
+                    <li key={session.label} className="rounded-xl border border-border/50 px-4 py-3">
+                      <p className="text-sm font-semibold text-foreground">{session.label}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-foreground/80">{session.focus}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+
             <div className="mt-10 space-y-3">
               {!isAvailable ? (
                 <p className="rounded-lg border border-border/60 bg-muted/60 px-4 py-3 text-sm font-semibold text-foreground/80">

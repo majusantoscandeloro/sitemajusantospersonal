@@ -18,6 +18,12 @@ export const DEFAULT_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
   'Personal trainer presencial em Marília, consultoria online personalizada para todo o Brasil e programas de treino no Majunity GO.';
 
+/** SEO exclusivo da home. O fallback DEFAULT_* continua nas demais rotas sem título próprio. */
+export const HOME_SEO_TITLE =
+  'Maju Santos | Consultoria online e programas de treino para mulheres';
+export const HOME_SEO_DESCRIPTION =
+  'Conheça a consultoria online da Maju Santos para ter um treino individual com acompanhamento ou escolha um programa pronto para seguir pelo Majunity GO.';
+
 export const PERSONAL_SEO_TITLE = 'Personal Trainer em Marília para Mulheres';
 export const PERSONAL_SEO_DESCRIPTION =
   'Personal trainer em Marília com foco no treinamento feminino. Treinos individualizados para emagrecimento, hipertrofia e força. Conheça a Maju Santos.';

@@ -55,6 +55,18 @@ export interface CatalogItem {
   workoutsPerWeek?: string;
   location?: string;
   features?: string[];
+  /**
+   * Público já descrito no próprio produto.
+   * Omitir quando o catálogo não diz para quem o programa foi feito.
+   */
+  forWhom?: string;
+  /**
+   * Ênfase muscular já descrita no catálogo.
+   * Não é a divisão dos dias. Essa só entra em `weekOutline`.
+   */
+  emphasis?: string;
+  /** Divisão real da semana, somente quando cada treino estiver documentado. */
+  weekOutline?: ReadonlyArray<{ label: string; focus: string }>;
 }
 
 /**
@@ -144,6 +156,9 @@ export const catalogItems: CatalogItem[] = [
     detailLevel: 'Avançado',
     workoutsPerWeek: '4 a 5 treinos',
     location: 'Academia',
+    forWhom:
+      'Mulheres em nível avançado que buscam ganho de massa muscular, com ênfase em quadríceps.',
+    emphasis: 'Quadríceps, glúteos, superiores e cardio',
     features: [
       'Estrutura: quadríceps, glúteos, superiores e cardio',
       'Progressão pensada para hipertrofia feminina',
@@ -170,6 +185,9 @@ export const catalogItems: CatalogItem[] = [
     detailLevel: 'Avançado',
     workoutsPerWeek: '4 a 5 treinos',
     location: 'Academia',
+    forWhom:
+      'Mulheres em nível avançado que buscam ganho de massa muscular, com ênfase em glúteos.',
+    emphasis: 'Glúteos, quadríceps, superiores e cardio',
     features: [
       'Estrutura: glúteos, quadríceps, superiores e cardio',
       'Progressão pensada para hipertrofia feminina',
@@ -410,6 +428,9 @@ export const catalogItems: CatalogItem[] = [
     detailLevel: 'Avançado',
     workoutsPerWeek: '4 a 5 treinos',
     location: 'Academia',
+    forWhom:
+      'Mulheres em nível avançado que buscam ganho de massa muscular, com ênfase em superiores.',
+    emphasis: 'Superiores, glúteos, quadríceps e cardio',
     features: [
       'Estrutura: superiores, glúteos, quadríceps e cardio',
       'Progressão pensada para hipertrofia feminina',
@@ -436,6 +457,10 @@ export const catalogItems: CatalogItem[] = [
     detailLevel: 'Intermediário',
     workoutsPerWeek: '4 treinos',
     location: 'Academia',
+    forWhom:
+      'Mulheres que já possuem uma base de treinamento e querem aumentar a força, desenvolver massa muscular e conquistar mais definição corporal.',
+    emphasis:
+      'Estímulos equilibrados para glúteos, quadríceps, posteriores, costas, ombros e braços',
     features: [
       '4 treinos por semana',
       'Glúteos, quadríceps, posteriores, costas, ombros e braços',
@@ -708,7 +733,7 @@ export function getCatalogItemBySlug(slug: string): CatalogItem | undefined {
 /** Ordem e agrupamento dos carrosséis na home. */
 export const catalogCategoryDefs = {
   popular: {
-    title: 'Mais Procurados',
+    title: 'Programas mais procurados',
     ids: ['1', '2', '3'] as const,
   },
   challenges: {

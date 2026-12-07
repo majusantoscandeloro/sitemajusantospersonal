@@ -24,7 +24,21 @@ export function defaultOgImageUrl(): string {
   return absoluteUrl(DEFAULT_OG_IMAGE_PATH);
 }
 
-export type SeoRobots = 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
+/** Páginas indexáveis pedem prévia grande de imagem. O prerender usa a mesma frase. */
+export const INDEXABLE_ROBOTS = 'index, follow, max-image-preview:large';
+
+export type SeoRobots =
+  | 'index, follow'
+  | typeof INDEXABLE_ROBOTS
+  | 'noindex, follow'
+  | 'noindex, nofollow';
+
+export type ResolvedRobots = Exclude<SeoRobots, 'index, follow'>;
+
+export function resolveRobots(robots?: SeoRobots): ResolvedRobots {
+  if (!robots || robots === 'index, follow') return INDEXABLE_ROBOTS;
+  return robots;
+}
 
 export interface PageSeoInput {
   title?: string;
@@ -43,7 +57,7 @@ export interface ResolvedPageSeo {
   title: string;
   description: string;
   canonical: string;
-  robots: SeoRobots;
+  robots: ResolvedRobots;
   ogType: string;
   ogTitle: string;
   ogDescription: string;
@@ -66,7 +80,7 @@ export function resolvePageSeo(input: PageSeoInput): ResolvedPageSeo {
     title,
     description,
     canonical,
-    robots: input.robots ?? 'index, follow',
+    robots: resolveRobots(input.robots),
     ogType: input.ogType ?? 'website',
     ogTitle: title,
     ogDescription: description,

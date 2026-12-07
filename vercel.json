@@ -30,6 +30,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/wellnessexperience",
+      "destination": "/eventos/wellness-experience",
+      "permanent": true
+    },
+    {
+      "source": "/wellnessexperience/:path*",
+      "destination": "/eventos/wellness-experience",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/cart", "destination": "/spa.html" },
     { "source": "/checkout", "destination": "/spa.html" },
@@ -41,14 +53,6 @@
     {
       "source": "/eventos/wellness-experience/inscricao",
       "destination": "/spa.html"
-    },
-    {
-      "source": "/wellnessexperience",
-      "destination": "/eventos/wellness-experience"
-    },
-    {
-      "source": "/wellnessexperience/:path*",
-      "destination": "/eventos/wellness-experience"
     }
   ]
 }

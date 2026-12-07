@@ -6,9 +6,11 @@ import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice, getProductDisplayName } from '@/lib/products';
 import { comprarProduto } from '@/services/checkout';
-import { savePendingPurchase } from '@/lib/pendingPurchase';
+import { pendingPurchaseFromLine, savePendingPurchase } from '@/lib/pendingPurchase';
 import { getUserProfile, saveUserProfile } from '@/lib/profile';
 import { trackInitiateCheckout } from '@/lib/pixel';
+import { trackBeginCheckout } from '@/lib/ga4';
+import { getConsent, subscribeConsent, type ConsentChoice } from '@/lib/consent';
 import { digitsOnly, isValidWhatsapp, nationalWhatsappForForm, toE164Digits } from '@/lib/phone';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -82,6 +84,26 @@ const Checkout = () => {
   // porque o e-mail já existe).
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'signup'>('login');
+  const [consent, setConsentChoice] = useState<ConsentChoice | null>(() => getConsent());
+
+  useEffect(() => subscribeConsent(setConsentChoice), []);
+
+  const chargeProductId = chargeItem?.product.productId ?? '';
+  const chargePrice = chargeItem?.product.price ?? 0;
+  const chargeTitle = chargeItem?.product.title ?? '';
+  const chargeQuantity = chargeItem?.quantity ?? 0;
+
+  useEffect(() => {
+    if (!chargeProductId || chargePrice <= 0 || chargeQuantity <= 0) return;
+    trackBeginCheckout([
+      {
+        itemId: chargeProductId,
+        itemName: chargeTitle,
+        priceCents: chargePrice,
+        quantity: chargeQuantity,
+      },
+    ]);
+  }, [consent, chargeProductId, chargePrice, chargeTitle, chargeQuantity]);
 
   // Buscar perfil do usuário quando logado (apenas para preencher formulário)
   useEffect(() => {
@@ -201,11 +223,14 @@ const Checkout = () => {
           productId,
         };
         localStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify(pending));
-        savePendingPurchase({
-          valueCents: chargeItem.product.price,
-          contentIds: [productId],
-          contentName: chargeItem.product.title,
-        });
+        savePendingPurchase(
+          pendingPurchaseFromLine({
+            itemId: productId,
+            itemName: chargeItem.product.title,
+            priceCents: chargeItem.product.price,
+            quantity: chargeItem.quantity,
+          }),
+        );
       } catch {
         // ignorar — não bloquear o checkout por falha de storage
       }

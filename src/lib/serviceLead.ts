@@ -3,7 +3,8 @@
  * O arquivo whatsapp.ts continua só no fluxo de acesso pós-compra.
  * Os eventos só saem se GA4 ou o Pixel já tiverem sido carregados (após o cookie).
  */
-import { WHATSAPP_NUMBER } from '@/config/site';
+import { CONSULTORIA_PRECADASTRO_URL, WHATSAPP_NUMBER } from '@/config/site';
+import { GA4_EVENTS, sendGa4Event } from '@/lib/ga4';
 import { trackContact } from '@/lib/pixel';
 
 export type ServiceLeadType =
@@ -40,7 +41,9 @@ export type CtaPlacement =
   | 'consultoria_online'
   | 'programas_treinamento'
   | 'fixo_mobile'
+  | 'apos_apresentacao'
   | 'planos'
+  | 'exemplo_acompanhamento'
   | 'app'
   | 'outros_servicos'
   | 'ajuda_escolha';
@@ -73,6 +76,54 @@ export function trackServiceLead(leadType: ServiceLeadType, context?: LeadContex
     // GA ainda não carregou
   }
   trackContact(leadType, details);
+}
+
+/**
+ * A conclusão do pré-cadastro (consultoria_pre_cadastro_concluido) só existe
+ * depois que o formulário é confirmado no aplicativo AppOnFit
+ * (https://apponfit.web.app/). Esse aplicativo é outro projeto: este site
+ * não recebe o retorno do formulário e não dispara esse evento.
+ * A métrica observável aqui é o clique de saída.
+ */
+export const PRE_CADASTRO_CONCLUSION_DEPENDENCY =
+  'consultoria_pre_cadastro_concluido depende da confirmação do formulário no projeto AppOnFit (https://apponfit.web.app/), fora deste repositório. Este site mede apenas o clique de saída.';
+
+const PRE_CADASTRO_HOST = new URL(CONSULTORIA_PRECADASTRO_URL).hostname;
+
+export type PreCadastroPosition = 'card' | 'modal' | 'planos' | 'biolink';
+
+export interface PreCadastroClick {
+  page: string;
+  cta_position: PreCadastroPosition;
+  plan?: string;
+  plan_name?: string;
+}
+
+export function isConsultoriaPreCadastroUrl(url: string): boolean {
+  try {
+    return new URL(url, 'https://majusantos.com.br').hostname === PRE_CADASTRO_HOST;
+  } catch {
+    return false;
+  }
+}
+
+export function preCadastroPageFromPathname(pathname: string): string {
+  if (pathname === '/' || pathname === '') return 'home';
+  if (pathname.startsWith('/consultoria-online')) return 'consultoria_online';
+  if (pathname.startsWith('/links')) return 'links';
+  const segment = pathname.replace(/^\//, '').split('/')[0];
+  return segment || 'home';
+}
+
+/** Um clique real no link externo. Não envia dados da pessoa nem marca cadastro concluído. */
+export function trackPreCadastroClick(input: PreCadastroClick): boolean {
+  const params: Record<string, unknown> = {
+    page: input.page,
+    cta_position: input.cta_position,
+  };
+  if (input.plan) params.plan = input.plan;
+  if (input.plan_name) params.plan_name = input.plan_name;
+  return sendGa4Event(GA4_EVENTS.preCadastroClick, params);
 }
 
 /** Clique interno ou outbound que não é contato no WhatsApp. */

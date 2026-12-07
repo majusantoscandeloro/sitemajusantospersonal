@@ -1,8 +1,8 @@
-/** FAQ da landing de personal presencial. Respostas sem preço, endereço ou horário inventado. */
+/** FAQ da landing local. O mesmo array alimenta o texto visível e o FAQPage. */
 export const PERSONAL_TRAINER_FAQ = [
   {
     q: 'A Maju Santos atende como personal trainer presencial em Marília?',
-    a: 'Sim. Eu atendo como personal trainer presencial em Marília/SP, com acompanhamento individualizado para mulheres. A disponibilidade e as condições a gente combina no WhatsApp.',
+    a: 'Sim. Atuo como personal trainer em Marília/SP, com acompanhamento individualizado para mulheres.',
   },
   {
     q: 'O acompanhamento é direcionado ao público feminino?',
@@ -18,19 +18,11 @@ export const PERSONAL_TRAINER_FAQ = [
   },
   {
     q: 'Como funciona o atendimento individualizado?',
-    a: 'A gente conversa sobre a sua rotina, seus objetivos e a sua experiência. A partir disso, o treino é planejado e acompanhado presencialmente, com orientação na execução e ajustes conforme a sua evolução.',
-  },
-  {
-    q: 'Quanto custa contratar uma personal trainer em Marília?',
-    a: 'Os valores do atendimento presencial não ficam publicados nesta página, porque dependem da disponibilidade e do formato combinado com você. Me chama no WhatsApp que eu explico as condições.',
-  },
-  {
-    q: 'Como consultar os horários e locais de atendimento?',
-    a: 'Os horários disponíveis em Marília eu confirmo diretamente no WhatsApp, de acordo com a sua rotina. Assim encontramos a melhor possibilidade de acompanhamento para você.',
+    a: 'A gente conversa sobre a sua rotina, seus objetivos e a sua experiência. A partir disso, o treino é planejado para o seu momento, com orientação na execução e ajustes conforme a sua evolução.',
   },
   {
     q: 'Posso fazer consultoria online mesmo morando em Marília?',
-    a: 'Sim. A consultoria online também atende quem mora em Marília. É um planejamento individualizado, com suporte à distância, para quem prefere treinar com mais autonomia.',
+    a: 'Sim. Na consultoria online, eu monto o treino para a academia onde você treina, analiso a execução e ajusto o planejamento conforme você evolui. Esse acompanhamento também atende quem está em Marília.',
   },
   {
     q: 'A consultoria online atende pessoas que moram fora do Brasil?',
@@ -38,6 +30,6 @@ export const PERSONAL_TRAINER_FAQ = [
   },
   {
     q: 'Qual é a diferença entre acompanhamento presencial, consultoria online e programas de treinamento?',
-    a: 'No presencial, eu acompanho você nos treinos em Marília. Na consultoria online, o planejamento é individualizado, com suporte à distância, de onde você estiver. Nos programas de treinamento, você treina com autonomia pelo Majunity GO, com a estrutura que eu desenvolvi, sem o acompanhamento individual das outras duas modalidades.',
+    a: 'No presencial, eu acompanho o treino em Marília. Na consultoria online, o planejamento é individual, com análise da execução e ajustes, de onde você estiver. Nos programas de treinamento, você escolhe um programa pelo objetivo e segue com autonomia pelo Majunity GO.',
   },
 ];

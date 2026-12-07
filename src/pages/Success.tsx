@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Clock, ExternalLink, Home, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -6,9 +6,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AuthModal from '@/components/AuthModal';
 import { useAuth } from '@/context/AuthContext';
-import { trackPurchase } from '@/lib/pixel';
+import { getConsent, subscribeConsent, type ConsentChoice } from '@/lib/consent';
 import { readPendingPurchase } from '@/lib/pendingPurchase';
-import { isApprovedMpStatus } from '@/services/paymentStatus';
+import { confirmReturnedPurchase } from '@/lib/purchaseTracking';
+import { fetchPaymentStatusFromBackend } from '@/services/paymentStatus';
 import { WELLNESS_INSCRICAO_PATH, WELLNESS_PENDING_CHECKOUT_KEY } from '@/data/wellnessExperience';
 import NoIndexPageSeo from '@/components/NoIndexPageSeo';
 import { PATHS } from '@/config/site';
@@ -46,32 +47,61 @@ const Success = () => {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [stored, setStored] = useState<StoredCheckout | null>(null);
   const [wellnessStored, setWellnessStored] = useState<StoredCheckout | null>(null);
-  const purchaseTracked = useRef(false);
+  const [consent, setConsentChoice] = useState<ConsentChoice | null>(() => getConsent());
+  const [confirmation, setConfirmation] = useState<'checking' | 'approved' | 'retry' | 'declined'>('checking');
+  const [attempt, setAttempt] = useState(0);
 
+  // /success e /obrigado. O purchase espera GET /payment-status com o id do
+  // checkout. A query da URL não confirma a compra. O valor medido é o do
+  // checkout no navegador: o endpoint não devolve valor nem moeda.
+  // Sem retorno a esta página, ou sem aceite dos cookies, não há purchase.
   const status = searchParams.get('status') || searchParams.get('collection_status') || '';
+  const statusDetail = searchParams.get('status_detail') || '';
   const paymentId = searchParams.get('payment_id') || searchParams.get('collection_id') || '';
+  const preferenceId = searchParams.get('preference_id') || '';
   const emailFromUrl = searchParams.get('email') || '';
 
-  const isApproved = isApprovedMpStatus(status);
-  const isPending = ['pending', 'in_process', 'inprocess'].includes(status.toLowerCase());
+  const isApproved = confirmation === 'approved';
+  const isChecking = confirmation === 'checking';
+  const canRetry = confirmation === 'retry';
+
+  useEffect(() => subscribeConsent(setConsentChoice), []);
 
   useEffect(() => {
-    if (!isApproved || purchaseTracked.current) return;
-    const purchase = readPendingPurchase();
-    if (!purchase || purchase.valueCents <= 0) return;
-    const trackKey = `maju-purchase-tracked:${paymentId || 'sem-id'}`;
-    try {
-      if (sessionStorage.getItem(trackKey) === '1') {
-        purchaseTracked.current = true;
+    let cancelled = false;
+    setConfirmation('checking');
+
+    void confirmReturnedPurchase(
+      {
+        urlStatus: status,
+        urlStatusDetail: statusDetail,
+        paymentId,
+        preferenceId,
+        email: emailFromUrl,
+        purchase: readPendingPurchase(),
+      },
+      fetchPaymentStatusFromBackend,
+    ).then((decision) => {
+      if (cancelled) return;
+      if (decision.action === 'follow') {
+        navigate(decision.path, { replace: true });
         return;
       }
-      sessionStorage.setItem(trackKey, '1');
-    } catch {
-      // segue o ref da página
-    }
-    purchaseTracked.current = true;
-    trackPurchase(purchase.valueCents, paymentId || undefined, purchase.contentIds, purchase.contentName);
-  }, [isApproved, paymentId]);
+      if (decision.action === 'confirmed') {
+        setConfirmation('approved');
+        return;
+      }
+      if (decision.action === 'retry') {
+        setConfirmation('retry');
+        return;
+      }
+      setConfirmation('declined');
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [status, statusDetail, paymentId, preferenceId, emailFromUrl, consent, attempt, navigate]);
 
   // Carrega dados do último checkout (nome, e-mail, WhatsApp) para
   // pré-preencher o cadastro pós-pagamento.
@@ -96,7 +126,15 @@ const Success = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <NoIndexPageSeo
-        title={isApproved ? 'Pedido confirmado' : isPending ? 'Pagamento em análise' : 'Pagamento não confirmado'}
+        title={
+          isApproved
+            ? 'Pedido confirmado'
+            : isChecking
+              ? 'Confirmando pagamento'
+              : canRetry
+                ? 'Não foi possível confirmar o pagamento'
+                : 'Pagamento não confirmado'
+        }
         path={PATHS.success}
       />
       <Header />
@@ -115,9 +153,11 @@ const Success = () => {
                 ? isWellnessEvent
                   ? 'Inscrição confirmada!'
                   : 'Pagamento confirmado!'
-                : isPending
-                  ? 'Pagamento em análise'
-                  : 'Pagamento não confirmado'}
+                : isChecking
+                  ? 'Confirmando pagamento'
+                  : canRetry
+                    ? 'Não foi possível confirmar o pagamento'
+                    : 'Pagamento não confirmado'}
             </h1>
           </div>
 
@@ -145,10 +185,15 @@ const Success = () => {
                   confirmação e os próximos passos no seu{' '}
                   <strong className="text-foreground">WhatsApp</strong>.
                 </>
-              ) : isPending ? (
+              ) : isChecking ? (
                 <>
-                  O Mercado Pago ainda não aprovou este pagamento. Isso é comum no PIX. Acompanhe o status
-                  em vez de criar a conta agora.
+                  Estamos confirmando este pagamento com o servidor. A compra só é registrada se o
+                  retorno for aprovado.
+                </>
+              ) : canRetry ? (
+                <>
+                  Não foi possível consultar o pagamento agora. Nada foi registrado. Você pode tentar de
+                  novo sem gerar uma compra duplicada.
                 </>
               ) : (
                 <>
@@ -220,21 +265,23 @@ const Success = () => {
             </div>
           )}
 
+          {canRetry ? (
+            <Button
+              onClick={() => setAttempt((current) => current + 1)}
+              size="lg"
+              className="mb-3 w-full sm:w-auto min-h-[48px]"
+            >
+              Tentar confirmar de novo
+            </Button>
+          ) : null}
           <Button
-            onClick={() =>
-              navigate(
-                isPending
-                  ? `${PATHS.pending}${window.location.search}`
-                  : isWellnessEvent
-                    ? WELLNESS_INSCRICAO_PATH
-                    : '/',
-              )
-            }
+            onClick={() => navigate(isWellnessEvent && isApproved ? WELLNESS_INSCRICAO_PATH : '/')}
             size="lg"
             className="w-full sm:w-auto min-h-[48px]"
+            variant={canRetry ? 'outline' : 'default'}
           >
             <Home className="w-4 h-4 mr-2" />
-            {isPending ? 'Ver status do pagamento' : isWellnessEvent ? 'Voltar ao evento' : 'Voltar para a Home'}
+            {isWellnessEvent && isApproved ? 'Voltar ao evento' : 'Voltar para a Home'}
           </Button>
         </div>
       </main>

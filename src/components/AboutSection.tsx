@@ -57,13 +57,13 @@ const AboutSection = () => {
                   que realmente importa: estratégia, segurança, consistência e evolução.
                 </p>
                 <p>
-                  Em Marília, também atendo como personal trainer presencial. A disponibilidade eu
-                  confirmo no WhatsApp.{' '}
+                  Também atuo como personal trainer em Marília, acompanhando o treino de mulheres da
+                  região.{' '}
                   <Link
                     to={PATHS.personal}
                     className="font-medium text-[#C15847] underline-offset-2 hover:underline"
                   >
-                    Personal trainer presencial em Marília
+                    Veja como é o trabalho de personal trainer em Marília
                   </Link>
                   .
                 </p>

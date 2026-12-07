@@ -9,6 +9,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import type { LinkItem } from '../types';
+import { isConsultoriaPreCadastroUrl, trackPreCadastroClick } from '@/lib/serviceLead';
 import { linksSiteConfig } from '../siteConfig';
 import { CouponButton } from './CouponButton';
 
@@ -95,6 +96,11 @@ function TitleBlock({
   );
 }
 
+function trackBiolinkPreCadastro(url: string) {
+  if (!isConsultoriaPreCadastroUrl(url)) return;
+  trackPreCadastroClick({ page: 'links', cta_position: 'biolink' });
+}
+
 function BannerCard({ link }: { link: LinkItem }) {
   const [imageSrc, setImageSrc] = useState(link.imageUrl || linksSiteConfig.fallbackImage);
 
@@ -109,6 +115,7 @@ function BannerCard({ link }: { link: LinkItem }) {
         rel="noopener noreferrer"
         className="block aspect-[865/470] w-full"
         aria-label={`${link.title} — abrir link`}
+        onClick={() => trackBiolinkPreCadastro(link.destinationUrl)}
       >
         <img
           src={imageSrc}
@@ -143,6 +150,7 @@ function BannerCard({ link }: { link: LinkItem }) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center rounded-full border border-dashed border-[#c9785c]/70 px-3 py-1.5 text-xs font-semibold text-[#a85c43] transition-all duration-200 hover:bg-[#c9785c]/5 active:scale-95 sm:text-sm"
+            onClick={() => trackBiolinkPreCadastro(link.destinationUrl)}
           >
             Acessar
           </a>
@@ -186,7 +194,13 @@ export function LinkCard({ link, index }: LinkCardProps) {
   ].join(' ');
 
   return (
-    <a href={link.destinationUrl} target="_blank" rel="noopener noreferrer" className={shellClass}>
+    <a
+      href={link.destinationUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={shellClass}
+      onClick={() => trackBiolinkPreCadastro(link.destinationUrl)}
+    >
       <div className={imageWrapClass}>
         <div
           className={[

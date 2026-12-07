@@ -2,7 +2,8 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { toast } from 'sonner';
 import { isCatalogItemVisible } from '@/data/catalog';
 import { getProductById, Product } from '@/lib/products';
-import { toSingleCartLine } from '@/lib/cartItems';
+import { shouldMeasureAddToCart, toSingleCartLine } from '@/lib/cartItems';
+import { trackAddToCart } from '@/lib/ga4';
 
 export interface CartItem {
   product: Product;
@@ -90,6 +91,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addItem = (product: Product) => {
     if (!isCatalogItemVisible(product.productId)) return;
+    const measure = shouldMeasureAddToCart(
+      items.map((item) => item.product.id),
+      product.id,
+    );
     setItems((prevItems) => {
       const alreadyInCart = prevItems.some((item) => item.product.id === product.id);
       if (alreadyInCart && prevItems.length === 1) return prevItems;
@@ -98,6 +103,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
         toast('O carrinho leva um programa por compra. Substituí pelo que você escolheu agora.');
       }
       return [{ product, quantity: 1 }];
+    });
+    if (!measure) return;
+    trackAddToCart({
+      itemId: product.productId,
+      itemName: product.title,
+      priceCents: product.price,
+      quantity: 1,
     });
   };
 

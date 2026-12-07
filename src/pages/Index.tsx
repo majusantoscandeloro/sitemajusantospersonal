@@ -1,6 +1,5 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import ServiceFronts from '@/components/ServiceFronts';
 import ProgramCarousel from '@/components/ProgramCarousel';
 import AppAccessSection from '@/components/AppAccessSection';
 import AboutSection from '@/components/AboutSection';
@@ -14,7 +13,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import SkipToContent from '@/components/SkipToContent';
 import SeoHead from '@/components/SeoHead';
 import { programCategories } from '@/data/programs';
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, PATHS } from '@/config/site';
+import { HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, PATHS } from '@/config/site';
 import { Link } from 'react-router-dom';
 import { buildHomeJsonLd } from '@/lib/schema';
 
@@ -22,8 +21,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SeoHead
-        title={DEFAULT_TITLE}
-        description={DEFAULT_DESCRIPTION}
+        title={HOME_SEO_TITLE}
+        description={HOME_SEO_DESCRIPTION}
         path={PATHS.home}
         jsonLd={buildHomeJsonLd()}
       />
@@ -34,8 +33,6 @@ const Index = () => {
       <main id="main-content">
         <Hero />
 
-        <ServiceFronts />
-
         {/* 1. Programas de treinamento */}
         <section id="programas" className="theme-navy py-12 md:py-20">
           <div className="container mx-auto">
@@ -44,7 +41,7 @@ const Index = () => {
                 Catálogo
               </p>
               <h2 className="mt-2 font-display text-[1.75rem] font-bold leading-tight text-white md:text-4xl">
-                Programas mais procurados
+                {programCategories.popular.title}
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
                 Escolha seu objetivo e encontre o programa ideal para o seu momento. Os treinos

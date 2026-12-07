@@ -54,6 +54,50 @@ function setTitle(html, title) {
   return html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
 }
 
+function removeMetaByProperty(html, property) {
+  return html.replace(
+    new RegExp(`\\s*<meta\\s+property="${property}"\\s+content="[^"]*"\\s*/>`, 'gi'),
+    '',
+  );
+}
+
+function imageMime(url) {
+  const clean = url.split('?')[0].toLowerCase();
+  if (clean.endsWith('.webp')) return 'image/webp';
+  if (clean.endsWith('.png')) return 'image/png';
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  return 'image/jpeg';
+}
+
+function absoluteAsset(src) {
+  if (/^https?:\/\//i.test(src)) return src;
+  if (src.startsWith('//')) return `https:${src}`;
+  if (src.startsWith('/')) return `${SITE_URL}${src}`;
+  return `${SITE_URL}/${src}`;
+}
+
+function extractCoverSrc(html) {
+  const tag = html.match(/<img\b[^>]*\balt="Capa do programa[^"]*"[^>]*>/i);
+  if (!tag) return '';
+  const src = tag[0].match(/\bsrc="([^"]+)"/i);
+  return src?.[1] ?? '';
+}
+
+function withProductImage(jsonLd, image) {
+  if (!jsonLd || !image) return jsonLd;
+  const clone = structuredClone(jsonLd);
+  const graph = Array.isArray(clone['@graph']) ? clone['@graph'] : [];
+  const product = graph.find((node) => node && node['@type'] === 'Product');
+  if (!product) return null;
+  product.image = image;
+  return clone;
+}
+
+function resolveRobots(robots) {
+  if (!robots || robots === 'index, follow') return 'index, follow, max-image-preview:large';
+  return robots;
+}
+
 function setCanonical(html, href) {
   const re = /(<link\s+rel="canonical"\s+href=")[^"]*(")/i;
   if (re.test(html)) return html.replace(re, `$1${href}$2`);
@@ -71,24 +115,30 @@ function setRootContent(html, inner, hydrate) {
   return html.replace(/<div id="root"><\/div>/i, () => `${open}${inner}</div>`);
 }
 
-function applySeo(html, { title, description, path, robots, ogType, ogImageAlt, jsonLd, rootHtml, hydrate }) {
+function applySeo(html, { title, description, path, robots, ogType, ogImage, ogImageAlt, jsonLd, rootHtml, hydrate }) {
   const canonical = absoluteUrl(path);
+  const image = ogImage || DEFAULT_OG_IMAGE;
   let out = html;
   out = setTitle(out, title);
   out = setMetaByName(out, 'title', title);
   out = setMetaByName(out, 'description', description);
-  out = setMetaByName(out, 'robots', robots || 'index, follow, max-image-preview:large');
+  out = setMetaByName(out, 'robots', resolveRobots(robots));
   out = setCanonical(out, canonical);
   out = setMetaByProperty(out, 'og:type', ogType || 'website');
   out = setMetaByProperty(out, 'og:title', title);
   out = setMetaByProperty(out, 'og:description', description);
   out = setMetaByProperty(out, 'og:url', canonical);
-  out = setMetaByProperty(out, 'og:image', DEFAULT_OG_IMAGE);
-  out = setMetaByProperty(out, 'og:image:secure_url', DEFAULT_OG_IMAGE);
+  out = setMetaByProperty(out, 'og:image', image);
+  out = setMetaByProperty(out, 'og:image:secure_url', image);
   out = setMetaByName(out, 'twitter:title', title);
   out = setMetaByName(out, 'twitter:description', description);
   out = setMetaByName(out, 'twitter:url', canonical);
-  out = setMetaByName(out, 'twitter:image', DEFAULT_OG_IMAGE);
+  out = setMetaByName(out, 'twitter:image', image);
+  if (image !== DEFAULT_OG_IMAGE) {
+    out = setMetaByProperty(out, 'og:image:type', imageMime(image));
+    out = removeMetaByProperty(out, 'og:image:width');
+    out = removeMetaByProperty(out, 'og:image:height');
+  }
   if (ogImageAlt) {
     out = setMetaByProperty(out, 'og:image:alt', ogImageAlt);
     out = setMetaByName(out, 'twitter:image:alt', ogImageAlt);
@@ -174,14 +224,18 @@ function buildPages(catalog, intentMap) {
   const consulting = catalog.filter((i) => i.type === 'consultoria');
   const pages = [];
 
+  const homeTitle = 'Maju Santos | Consultoria online e programas de treino para mulheres';
+  const homeDescription =
+    'Conheça a consultoria online da Maju Santos para ter um treino individual com acompanhamento ou escolha um programa pronto para seguir pelo Majunity GO.';
+
   pages.push({
     path: '/',
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    title: homeTitle,
+    description: homeDescription,
     rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <h1>${escapeHtml(SITE_NAME)}</h1>
-        <p>${escapeHtml(DEFAULT_DESCRIPTION)}</p>
+        <p>${escapeHtml(homeDescription)}</p>
         <p><a href="/programas">Programas de treino</a> · <a href="/personal-trainer-marilia">Personal trainer em Marília</a> · <a href="/consultoria-online">Consultoria online com personal trainer</a> · <a href="/links">Links</a> · <a href="/ugc-creator">UGC Creator</a> · <a href="/eventos">Eventos</a></p>
         <h2>Dúvidas frequentes</h2>
         ${SITE_FAQ.map((item) => `<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`).join('\n        ')}
@@ -193,7 +247,7 @@ function buildPages(catalog, intentMap) {
           '@type': 'WebSite',
           name: SITE_NAME,
           url: absoluteUrl('/'),
-          description: DEFAULT_DESCRIPTION,
+          description: homeDescription,
           inLanguage: 'pt-BR',
         },
         personNode(),
@@ -208,7 +262,7 @@ function buildPages(catalog, intentMap) {
         {
           '@type': 'ProfessionalService',
           name: SITE_NAME,
-          description: DEFAULT_DESCRIPTION,
+          description: homeDescription,
           url: absoluteUrl('/'),
           image: DEFAULT_OG_IMAGE,
           areaServed: 'BR',
@@ -293,6 +347,7 @@ function buildPages(catalog, intentMap) {
       title: titleWithBrand(intent?.seoTitle || p.fullTitle),
       description: desc,
       ogType: 'product',
+      ogImageAlt: p.fullTitle,
       rootHtml: `
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <nav><a href="/">Início</a> › <a href="/programas">Programas</a> › ${escapeHtml(p.title)}</nav>
@@ -679,7 +734,23 @@ writeFileSync(join(distDir, 'spa.html'), spaShell, 'utf8');
 
 let count = 0;
 for (const page of pages) {
-  const html = applySeo(template, { ...page, rootHtml: render(page.path), hydrate: true });
+  const rootHtml = render(page.path);
+  let ogImage = page.ogImage;
+  let jsonLd = page.jsonLd;
+  if (page.ogType === 'product') {
+    const cover = absoluteAsset(extractCoverSrc(rootHtml));
+    if (!cover.startsWith(`${SITE_URL}/assets/`)) {
+      console.error(`Capa do produto ausente ou inválida em ${page.path}: ${cover || '(vazia)'}`);
+      process.exit(1);
+    }
+    ogImage = cover;
+    jsonLd = withProductImage(jsonLd, cover);
+    if (!jsonLd) {
+      console.error(`JSON-LD Product ausente em ${page.path}`);
+      process.exit(1);
+    }
+  }
+  const html = applySeo(template, { ...page, ogImage, jsonLd, rootHtml, hydrate: true });
   const out = writePage(page.path, html);
   count += 1;
   console.log(`prerender: ${page.path} → ${out.replace(ROOT + '\\', '').replace(ROOT + '/', '')}`);

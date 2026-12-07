@@ -18,7 +18,7 @@ export const SITE_FAQ = [
   },
   {
     q: 'A Maju atende personal trainer presencial em Marília?',
-    a: 'Sim. O atendimento presencial é em Marília/SP, com foco em treinamento feminino. Horários e condições são combinados no WhatsApp. A consultoria online atende quem está em Marília, em outras cidades ou fora do Brasil.',
+    a: 'Sim. Atuo como personal trainer em Marília, com foco no treinamento feminino. A página de personal trainer em Marília apresenta esse trabalho. A consultoria online atende quem está em Marília, em outras cidades ou fora do Brasil.',
   },
   {
     q: 'O treino substitui acompanhamento médico?',

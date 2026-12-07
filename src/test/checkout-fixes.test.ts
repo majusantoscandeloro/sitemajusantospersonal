@@ -34,13 +34,17 @@ describe('carrinho de um programa', () => {
 });
 
 describe('status de pagamento', () => {
-  it('trata approved, authorized e APRO como pago', () => {
+  it('trata somente approved como pagamento efetivado', () => {
     expect(isApprovedMpStatus('approved')).toBe(true);
-    expect(isApprovedMpStatus('APRO')).toBe(true);
-    expect(isApprovedMpStatus('authorized')).toBe(true);
+    expect(isApprovedMpStatus('Approved')).toBe(true);
   });
 
-  it('não trata vazio ou pendente como pago', () => {
+  it('não trata autorização, captura pendente, APRO, vazio ou pendente como pago', () => {
+    expect(isApprovedMpStatus('authorized')).toBe(false);
+    expect(isApprovedMpStatus('pending_capture')).toBe(false);
+    expect(isApprovedMpStatus('approved', 'pending_capture')).toBe(false);
+    expect(isApprovedMpStatus('APRO')).toBe(false);
+    expect(isApprovedMpStatus('apro')).toBe(false);
     expect(isApprovedMpStatus('')).toBe(false);
     expect(isApprovedMpStatus(null)).toBe(false);
     expect(isApprovedMpStatus('pending')).toBe(false);

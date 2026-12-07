@@ -39,6 +39,7 @@ import {
   CONSULTING_LANDING_WHATSAPP_MESSAGE,
   serviceWhatsAppUrl,
   trackInternalCta,
+  trackPreCadastroClick,
   trackServiceLead,
   type CtaPlacement,
 } from '@/lib/serviceLead';
@@ -324,7 +325,15 @@ function PlanCard({
           href={CONSULTORIA_PRECADASTRO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackPlan('planos')}
+          onClick={() => {
+            trackPlan('planos');
+            trackPreCadastroClick({
+              page: PAGE,
+              cta_position: 'planos',
+              plan: plan.productId,
+              plan_name: planName,
+            });
+          }}
           className={`${primaryBtn} w-full`}
           aria-label={`Fazer pré-cadastro na ${planName}`}
         >
@@ -493,6 +502,32 @@ const Consulting = () => {
               <p>
                 Durante o acompanhamento, acompanho sua evolução e realizo os ajustes necessários
                 para que seu treino continue alinhado ao seu momento.
+              </p>
+            </div>
+            <div className="mt-10 max-w-2xl rounded-2xl border border-[#EBE3DE] bg-white p-6 md:p-8">
+              <h3 className="font-display text-2xl font-bold leading-tight text-[#171717]">
+                E se sua rotina de treino mudar?
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#343131] md:text-lg">
+                Imagine que você treinava quatro vezes por semana e agora só consegue ir três. Na
+                consultoria, eu revejo a divisão dos treinos com você: o que faz sentido manter, o
+                que precisa mudar e como organizar esses três dias para continuar trabalhando seu
+                objetivo.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#6F6A68]">
+                Esta situação é ilustrativa. Ela mostra como o acompanhamento se adapta quando a
+                rotina muda.
+              </p>
+              <a
+                href="#planos"
+                onClick={() => trackPlan('exemplo_acompanhamento')}
+                className={`${primaryBtn} mt-6`}
+              >
+                Escolher a duração do plano
+              </a>
+              <p className="mt-3 text-sm leading-relaxed text-[#343131]">
+                Os planos são mensal, trimestral e semestral. Em cada um, o próximo passo é o
+                pré-cadastro.
               </p>
             </div>
             <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

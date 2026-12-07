@@ -62,15 +62,15 @@ const Pending = () => {
 
   /** A URL do retorno do MP costuma vir com status=pending mesmo após o PIX aprovado; consultamos a API via backend. */
   useEffect(() => {
-    const urlStatus = (
-      searchParams.get('status') ||
-      searchParams.get('collection_status') ||
-      ''
-    ).toLowerCase();
+    const urlStatus = searchParams.get('status') || searchParams.get('collection_status') || '';
+    const urlDetail = searchParams.get('status_detail') || '';
 
     if (!paymentIdFromUrl) return;
 
-    if (urlStatus === 'approved' || urlStatus === 'apro') {
+    // Só segue para a confirmação quando o retorno já diz approved.
+    // authorized, pending_capture e o código de teste APRO continuam aqui
+    // até o backend devolver approved. A URL de sucesso não é forjada.
+    if (isApprovedMpStatus(urlStatus, urlDetail)) {
       navigate(buildSuccessUrl(), { replace: true });
       return;
     }

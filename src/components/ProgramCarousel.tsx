@@ -132,7 +132,11 @@ const ProgramCarousel = ({
         >
           {programs.map((program) => (
             <div key={program.id} className="carousel-item">
-              <ProgramCard {...program} onClick={() => handleCardClick(program.id)} />
+              <ProgramCard
+                {...program}
+                preCadastroPage="home"
+                onClick={() => handleCardClick(program.id)}
+              />
             </div>
           ))}
         </div>

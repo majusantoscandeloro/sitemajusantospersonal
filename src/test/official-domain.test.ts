@@ -26,10 +26,36 @@ describe('domínio oficial', () => {
     }
   });
 
-  it('não ativa redirecionamento no vercel.json', () => {
-    const vercel = readFileSync(join(root, 'vercel.json'), 'utf8');
-    expect(vercel).not.toContain('"redirects"');
-    expect(vercel).not.toContain('majusantospersonal.vercel.app');
+  it('não ativa o redirecionamento dos hosts antigos', () => {
+    const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')) as {
+      redirects?: Array<{ source: string; destination: string; permanent?: boolean }>;
+      rewrites?: Array<{ source: string; destination: string }>;
+    };
+    const raw = JSON.stringify(vercel);
+    expect(raw).not.toContain('majusantospersonal.vercel.app');
+    expect(raw).not.toContain('www.majusantos.com.br');
+    expect(vercel.redirects).toEqual([
+      {
+        source: '/wellnessexperience',
+        destination: '/eventos/wellness-experience',
+        permanent: true,
+      },
+      {
+        source: '/wellnessexperience/:path*',
+        destination: '/eventos/wellness-experience',
+        permanent: true,
+      },
+    ]);
+    expect(vercel.rewrites?.some((rule) => rule.source.startsWith('/wellnessexperience'))).toBe(
+      false,
+    );
+    expect(
+      vercel.rewrites?.some(
+        (rule) =>
+          rule.source === '/eventos/wellness-experience/inscricao' &&
+          rule.destination === '/spa.html',
+      ),
+    ).toBe(true);
     const pending = readFileSync(join(root, 'config/domain-redirects.pending.json'), 'utf8');
     expect(pending).toContain('"status": "pending"');
     expect(pending).toContain('majusantospersonal.vercel.app');

@@ -37,6 +37,13 @@ const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.majunitygo.app&pcampaignid=web_share';
 const APP_STORE_URL = 'https://apps.apple.com/br/app/majunity-go/id6749276894';
 
+const HYPERTROPHY_COMPARE_IDS = [
+  'hipertrofia_feminina',
+  'hipertrofia_feminina_quadriceps',
+  'hipertrofia_feminina_superiores',
+  'hipertrofia_feminina_intermediario',
+] as const;
+
 const SHOWCASE_ORDER = [
   'hipertrofia_feminina',
   'hipertrofia_feminina_quadriceps',
@@ -287,6 +294,132 @@ function MobileCatalogLink() {
     >
       Encontrar meu programa
     </a>
+  );
+}
+
+function comparisonRows(items: CatalogItem[]) {
+  const rows: Array<{ label: string; values: string[] }> = [
+    { label: 'Para quem é', values: items.map((item) => item.forWhom ?? '') },
+    { label: 'Objetivo', values: items.map((item) => item.objective ?? '') },
+    { label: 'Nível', values: items.map((item) => item.detailLevel ?? item.level) },
+    { label: 'Treinos por semana', values: items.map((item) => item.workoutsPerWeek ?? '') },
+    { label: 'Onde treinar', values: items.map((item) => item.location ?? '') },
+    { label: 'Ênfase', values: items.map((item) => item.emphasis ?? '') },
+  ];
+  return rows.filter((row) => row.values.every((value) => value.trim().length > 0));
+}
+
+function HypertrophyComparison({ items }: { items: CatalogItem[] }) {
+  if (items.length < 2) return null;
+  const rows = comparisonRows(items);
+
+  return (
+    <section className="mt-10" aria-labelledby="comparar-hipertrofia-title">
+      <h3
+        id="comparar-hipertrofia-title"
+        className="max-w-2xl font-display text-2xl font-bold leading-tight text-[#171717] md:text-3xl"
+      >
+        Qual programa de hipertrofia combina com você?
+      </h3>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#343131] md:text-base">
+        Compare o público, o nível, a frequência e a ênfase. O foco muscular e o nível ficam em
+        linhas separadas.
+      </p>
+
+      <div className="mt-6 hidden md:block">
+        <table className="w-full border-collapse text-left text-sm">
+          <caption className="sr-only">Comparação dos programas de hipertrofia</caption>
+          <thead>
+            <tr>
+              <th scope="col" className="w-[9.5rem] border-b border-[#EBE3DE] py-3 pr-3">
+                <span className="sr-only">Critério</span>
+              </th>
+              {items.map((item) => (
+                <th
+                  key={item.id}
+                  scope="col"
+                  className="border-b border-[#EBE3DE] px-3 py-3 align-bottom font-display text-base font-bold text-[#171717]"
+                >
+                  <Link
+                    to={getCatalogItemPath(item)}
+                    className="underline-offset-2 hover:text-[#C15847] hover:underline"
+                  >
+                    {item.subtitle ?? item.title}
+                  </Link>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label}>
+                <th
+                  scope="row"
+                  className="border-b border-[#EBE3DE] py-3 pr-3 align-top text-xs font-semibold uppercase tracking-[0.12em] text-[#743B38]"
+                >
+                  {row.label}
+                </th>
+                {row.values.map((value, index) => (
+                  <td
+                    key={`${row.label}-${items[index]?.id}`}
+                    className="border-b border-[#EBE3DE] px-3 py-3 align-top leading-relaxed text-[#343131]"
+                  >
+                    {value}
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <th scope="row" className="py-4 pr-3">
+                <span className="sr-only">Página do programa</span>
+              </th>
+              {items.map((item) => (
+                <td key={item.id} className="px-3 py-4 align-top">
+                  <Link
+                    to={getCatalogItemPath(item)}
+                    aria-label={`Ver ${item.subtitle ?? item.title}`}
+                    className={`${secondaryBtn} w-full`}
+                  >
+                    Ver programa
+                  </Link>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul className="mt-6 grid gap-3 md:hidden">
+        {items.map((item) => (
+          <li key={item.id} className="rounded-2xl border border-[#EBE3DE] bg-[#F5F0ED] p-4">
+            <h4 className="font-display text-lg font-bold leading-tight text-[#171717]">
+              {item.subtitle ?? item.title}
+            </h4>
+            <dl className="mt-3 space-y-2">
+              {rows.map((row) => {
+                const value = row.values[items.indexOf(item)];
+                if (!value) return null;
+                return (
+                  <div key={row.label}>
+                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#743B38]">
+                      {row.label}
+                    </dt>
+                    <dd className="mt-0.5 text-sm leading-relaxed text-[#343131]">{value}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <Link
+              to={getCatalogItemPath(item)}
+              aria-label={`Ver ${item.subtitle ?? item.title}`}
+              className={`${secondaryBtn} mt-4 w-full`}
+            >
+              Ver programa
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -605,6 +738,13 @@ const Programs = () => {
               Os programas de lipedema são de movimento, força e qualidade de vida. Eles não prometem
               tratamento, cura ou redução de sintomas, e não substituem acompanhamento de saúde.
             </p>
+
+            <HypertrophyComparison
+              items={HYPERTROPHY_COMPARE_IDS.flatMap((productId) => {
+                const item = visiblePrograms.find((program) => program.productId === productId);
+                return item ? [item] : [];
+              })}
+            />
 
             {visiblePrograms.length > 0 ? (
               <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

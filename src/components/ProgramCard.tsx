@@ -7,6 +7,7 @@ import { getProductById, formatPrice, isProductAvailable } from '@/lib/products'
 import { getCatalogItemById } from '@/data/catalog';
 import { getCatalogItemPath } from '@/lib/slugs';
 import { CONSULTORIA_PRECADASTRO_URL } from '@/config/site';
+import { trackPreCadastroClick } from '@/lib/serviceLead';
 import { Button } from './ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,8 @@ interface ProgramCardProps {
   duration: string;
   category?: string;
   onClick?: () => void;
+  /** Página em que o card de consultoria está. O carrossel da home usa `home`. */
+  preCadastroPage?: string;
 }
 
 const levelColors = {
@@ -28,7 +31,17 @@ const levelColors = {
   'Avançado': 'bg-red-500/50 text-red-300',
 };
 
-const ProgramCard = memo(({ id, title, subtitle, image, level, duration, category, onClick }: ProgramCardProps) => {
+const ProgramCard = memo(({
+  id,
+  title,
+  subtitle,
+  image,
+  level,
+  duration,
+  category,
+  onClick,
+  preCadastroPage = 'home',
+}: ProgramCardProps) => {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
   const { addItem, items } = useCart();
@@ -176,7 +189,15 @@ const ProgramCard = memo(({ id, title, subtitle, image, level, duration, categor
             href={CONSULTORIA_PRECADASTRO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              trackPreCadastroClick({
+                page: preCadastroPage,
+                cta_position: 'card',
+                plan: product.productId,
+                plan_name: subtitle ? `${title} — ${subtitle}` : title,
+              });
+            }}
             className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-lg py-3 text-base font-semibold border-0 bg-gradient-to-r from-[#b84f3e] to-[#743b38] text-primary-foreground shadow-sm transition-[filter] duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             aria-label={`Fazer pré-cadastro na ${title}`}
           >

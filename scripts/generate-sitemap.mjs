@@ -8,7 +8,11 @@ import { ROOT, SITE_URL, loadCatalogItems } from './lib/catalog-seo.mjs';
 
 const catalog = loadCatalogItems();
 const programs = catalog.filter((i) => i.type === 'programa' && !i.hidden);
-const today = new Date().toISOString().slice(0, 10);
+
+/**
+ * lastmod só entra quando a página tem uma data confiável de alteração
+ * significativa. A data do build não é essa data, então o campo fica de fora.
+ */
 
 const staticUrls = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
@@ -34,8 +38,9 @@ const all = [...staticUrls, ...programUrls];
 const body = all
   .map(
     (u) => `  <url>
-    <loc>${SITE_URL}${u.loc === '/' ? '/' : u.loc}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${SITE_URL}${u.loc === '/' ? '/' : u.loc}</loc>${
+      u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''
+    }
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`,

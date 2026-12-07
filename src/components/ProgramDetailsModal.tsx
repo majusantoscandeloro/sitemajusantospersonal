@@ -22,10 +22,11 @@ import { MAJUNITY_GO_VALUE_COPY, ProgramDetails } from '@/data/programDetails';
 import { useCart } from '@/context/CartContext';
 import { formatPrice, getProductById, isProductAvailable } from '@/lib/products';
 import { trackViewContent } from '@/lib/pixel';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import WhatsAppIcon from './icons/WhatsApp';
 import { CONSULTORIA_PRECADASTRO_URL } from '@/config/site';
+import { preCadastroPageFromPathname, trackPreCadastroClick } from '@/lib/serviceLead';
 
 interface ProgramDetailsModalProps {
   program: ProgramDetails | null;
@@ -35,6 +36,7 @@ interface ProgramDetailsModalProps {
 
 const ProgramDetailsModal = ({ program, open, onOpenChange }: ProgramDetailsModalProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { addItem, items } = useCart();
   const product = program ? getProductById(program.id) : null;
   const isInCart = product ? items.some(item => item.product.id === product.id) : false;
@@ -249,6 +251,15 @@ const ProgramDetailsModal = ({ program, open, onOpenChange }: ProgramDetailsModa
                   href={CONSULTORIA_PRECADASTRO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    if (!product) return;
+                    trackPreCadastroClick({
+                      page: preCadastroPageFromPathname(location.pathname),
+                      cta_position: 'modal',
+                      plan: product.productId,
+                      plan_name: fullTitle,
+                    });
+                  }}
                   className={`inline-flex items-center justify-center ${ctaButtonClass} border-0 bg-gradient-to-r from-[#b84f3e] to-[#743b38] text-primary-foreground shadow-sm transition-[filter] duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}
                 >
                   Fazer pré-cadastro
