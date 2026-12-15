@@ -29,6 +29,20 @@ const DEMO_LINKS: LinkItem[] = [
     layout: 'banner',
   },
   {
+    id: 'live',
+    title: 'LIVE!',
+    description: '',
+    category: 'Moda fitness',
+    imageUrl: '/links/imagensbiolink/6.png',
+    imageFit: 'contain',
+    destinationUrl: '',
+    coupon: 'MARIMAJU10',
+    active: true,
+    featured: true,
+    order: 3,
+    layout: 'banner',
+  },
+  {
     id: '3',
     title: 'Minha coleção Shopee',
     description: 'Coisas que eu uso e recomendo',
@@ -38,7 +52,7 @@ const DEMO_LINKS: LinkItem[] = [
     coupon: '',
     active: true,
     featured: true,
-    order: 3,
+    order: 4,
     layout: 'banner',
   },
   {
@@ -51,7 +65,7 @@ const DEMO_LINKS: LinkItem[] = [
     coupon: 'MARIMAJU',
     active: true,
     featured: true,
-    order: 4,
+    order: 5,
     layout: 'banner',
   },
   {
@@ -64,7 +78,7 @@ const DEMO_LINKS: LinkItem[] = [
     coupon: 'MAJUSANTOSPERSONAL',
     active: true,
     featured: true,
-    order: 5,
+    order: 6,
     layout: 'banner',
   },
 ];

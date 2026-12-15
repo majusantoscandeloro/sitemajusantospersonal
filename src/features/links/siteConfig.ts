@@ -1,4 +1,4 @@
-import { CONSULTORIA_PRECADASTRO_URL } from '@/config/site';
+import { PATHS } from '@/config/site';
 
 export const linksSiteConfig = {
   name: 'Maju Santos',
@@ -23,7 +23,7 @@ export const linksSiteConfig = {
   },
 
   consultoria: {
-    url: CONSULTORIA_PRECADASTRO_URL,
+    url: PATHS.consultingPreCadastro,
     label: 'Conheça minha consultoria',
   },
 

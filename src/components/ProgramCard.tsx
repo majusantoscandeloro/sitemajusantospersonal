@@ -27,9 +27,9 @@ interface ProgramCardProps {
 }
 
 const levelColors = {
-  'Iniciante': 'bg-green-500/50 text-green-300',
-  'Intermediário': 'bg-amber-500/50 text-amber-200',
-  'Avançado': 'bg-red-500/50 text-red-300',
+  'Iniciante': 'bg-green-100 text-green-900',
+  'Intermediário': 'bg-amber-100 text-amber-900',
+  'Avançado': 'bg-red-100 text-red-900',
 };
 
 const ProgramCard = memo(({
@@ -130,7 +130,7 @@ const ProgramCard = memo(({
           <span className={`px-2 py-1 text-xs font-medium rounded ${levelColors[level]}`}>{level}</span>
         </div>
       )}
-      <div className="flex items-center gap-1 text-foreground/60 text-sm">
+      <div className="flex items-center gap-1 text-foreground/80 text-sm">
         <Clock className="w-4 h-4" />
         {duration}
       </div>
@@ -162,20 +162,15 @@ const ProgramCard = memo(({
       </h3>
       <div className={cn('mb-4', isMobile && 'mb-0')}>{metaBadges}</div>
       {product && isAvailable && (
-        <div
-          className={cn(
-            'mb-3',
-            isMobile ? 'mb-0' : 'group-hover:hidden',
-          )}
-        >
-          <p className="bg-clip-text text-2xl font-bold text-transparent bg-[linear-gradient(90deg,#c15847_0%,#743b38_100%)]">
+        <div className={cn('mb-3', isMobile && 'mb-0')}>
+          <p className="text-2xl font-bold text-foreground">
             {formatPrice(product.price)}
           </p>
           {catalogItem?.priceHint && (
-            <p className="mt-0.5 text-xs text-foreground/55">{catalogItem.priceHint}</p>
+            <p className="mt-0.5 text-xs text-foreground/80">{catalogItem.priceHint}</p>
           )}
           {catalogItem?.cardPaymentLabel && (
-            <p className="mt-2 text-sm text-foreground/65">ou {catalogItem.cardPaymentLabel}</p>
+            <p className="mt-2 text-sm text-foreground/80">ou {catalogItem.cardPaymentLabel}</p>
           )}
         </div>
       )}
@@ -283,7 +278,7 @@ const ProgramCard = memo(({
 
   return (
     <article
-      className="card-program group relative aspect-[3/4] w-[280px] cursor-pointer md:w-[320px]"
+      className="card-program group relative min-h-[373px] w-[280px] cursor-pointer md:min-h-[427px] md:w-[320px]"
       onClick={onClick}
       role="article"
       aria-label={`Programa: ${title}`}
@@ -296,30 +291,24 @@ const ProgramCard = memo(({
           width={320}
           height={427}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent group-hover:bg-background/95 group-focus-within:bg-background/95" />
       </div>
 
-      <div className="absolute inset-0 flex flex-col p-5">
+      <div className="relative flex min-h-[373px] flex-col px-5 pb-5 pt-12 md:min-h-[427px]">
         {categoryBadge}
 
         <div className="mt-auto">
           {titleAndMeta}
 
-          {/* Sempre visível para teclado; no hover o overlay completo assume as ações */}
           <div className="mt-3 group-hover:hidden" onClick={(e) => e.stopPropagation()}>
             {detailsLink}
           </div>
         </div>
 
-        {/* Ações completas no hover (mouse). Teclado usa “Ver detalhes” → modal. */}
+        {/* Ações no fluxo: o card cresce se necessário sem cobrir os dados. */}
         <div
           onClick={(e) => e.stopPropagation()}
-          className="
-            absolute bottom-5 left-5 right-5 z-10
-            hidden translate-y-2 opacity-0
-            transition-all duration-300
-            group-hover:block group-hover:translate-y-0 group-hover:opacity-100
-          "
+          className="mt-3 hidden group-hover:block group-focus-within:block"
         >
           {actionsBlock}
         </div>

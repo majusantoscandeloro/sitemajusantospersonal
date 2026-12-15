@@ -11,4 +11,5 @@ export interface LinkItem {
   order: number;
   /** banner = arte completa do card; default = layout texto + imagem */
   layout?: 'default' | 'banner';
+  imageFit?: 'cover' | 'contain';
 }
