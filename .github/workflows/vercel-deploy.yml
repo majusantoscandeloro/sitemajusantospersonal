@@ -1,4 +1,4 @@
-name: Deploy to Vercel
+name: Build and Preview
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -33,13 +33,7 @@ jobs:
           VITE_SITE_URL: https://majusantos.com.br
 
       # vercel.json já é copiado para dist/ no `npm run build`
-      - name: Install Vercel CLI
-        run: npm install --global vercel@latest
-
-      # Evita `vercel pull` (falhava com secrets inválidos/expirados).
-      # Faz upload do dist já buildado (inclui HTML prerenderizado + rewrites).
-      - name: Deploy to Vercel
-        id: vercel-deploy
+      - name: Verify dist artifacts
         run: |
           set -uo pipefail
 
@@ -58,16 +52,23 @@ jobs:
             exit 1
           fi
 
+          echo "Build verificado. Produção é publicada pela integração Git da Vercel (sem vercel deploy --prod neste workflow)."
+
+      - name: Install Vercel CLI
+        if: github.event_name == 'pull_request'
+        run: npm install --global vercel@latest
+
+      - name: Deploy Preview to Vercel
+        id: vercel-deploy
+        if: github.event_name == 'pull_request'
+        run: |
+          set -uo pipefail
+
           # Captura stdout/stderr sem perder o código de saída do vercel.
           # O Actions mascara automaticamente valores de secrets no log.
           set +e
-          if [ "${{ github.event_name }}" == "pull_request" ]; then
-            OUTPUT=$(vercel deploy dist --yes --token="${{ secrets.VERCEL_TOKEN }}" --scope="${{ secrets.VERCEL_ORG_ID }}" 2>&1)
-            STATUS=$?
-          else
-            OUTPUT=$(vercel deploy dist --prod --yes --token="${{ secrets.VERCEL_TOKEN }}" --scope="${{ secrets.VERCEL_ORG_ID }}" 2>&1)
-            STATUS=$?
-          fi
+          OUTPUT=$(vercel deploy dist --yes --token="${{ secrets.VERCEL_TOKEN }}" --scope="${{ secrets.VERCEL_ORG_ID }}" 2>&1)
+          STATUS=$?
           set -e
 
           echo "$OUTPUT"
@@ -82,13 +83,8 @@ jobs:
             echo "::warning::Deploy concluiu, mas não foi possível extrair a URL *.vercel.app da saída"
           fi
 
-          if [ "${{ github.event_name }}" == "pull_request" ]; then
-            echo "preview_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
-            echo "Preview deployment: $DEPLOY_URL"
-          else
-            echo "production_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
-            echo "Production deployment: $DEPLOY_URL"
-          fi
+          echo "preview_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+          echo "Preview deployment: $DEPLOY_URL"
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
