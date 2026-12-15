@@ -63,8 +63,14 @@ export const TIKTOK_URL = 'https://www.tiktok.com/@majusantospersonal';
  */
 export const GOOGLE_BUSINESS_PROFILE_URL = 'https://maps.app.goo.gl/82HoKDh8PJatq6TA8';
 
-/** Pré-cadastro da Consultoria VIP (fluxo externo). */
-export const CONSULTORIA_PRECADASTRO_URL = 'https://apponfit.web.app/';
+/**
+ * Pré-cadastro legado no Firebase Hosting (AppOnFit).
+ * Continua no ar; o fluxo principal do site usa PATHS.consultingPreCadastro.
+ */
+export const CONSULTORIA_PRECADASTRO_EXTERNAL_URL = 'https://apponfit.web.app/';
+
+/** @deprecated Use consultingPreCadastroPath() no site; biolink ainda pode apontar para o externo. */
+export const CONSULTORIA_PRECADASTRO_URL = CONSULTORIA_PRECADASTRO_EXTERNAL_URL;
 
 /** Rotas públicas canônicas (indexáveis ou não). */
 export const PATHS = {
@@ -73,6 +79,7 @@ export const PATHS = {
   program: (slug: string) => `/programas/${slug}`,
   personal: '/personal-trainer-marilia',
   consulting: '/consultoria-online',
+  consultingPreCadastro: '/consultoria-online/pre-cadastro',
   links: '/links',
   events: '/eventos',
   ugcCreator: '/ugc-creator',
@@ -89,6 +96,18 @@ export const PATHS = {
   account: '/minha-conta',
 } as const;
 
+/**
+ * URL interna do formulário de pré-cadastro.
+ * Sem plano (ou a_decidir): formulário com "Ainda quero decidir".
+ * Com mensal|trimestral|semestral: plano já selecionado.
+ */
+export function consultingPreCadastroPath(
+  plano?: 'mensal' | 'trimestral' | 'semestral' | 'a_decidir' | null,
+): string {
+  if (!plano || plano === 'a_decidir') return PATHS.consultingPreCadastro;
+  return `${PATHS.consultingPreCadastro}?plano=${plano}`;
+}
+
 /** Páginas que não devem ser indexadas. */
 export const NOINDEX_PATHS: readonly string[] = [
   PATHS.cart,
@@ -99,4 +118,5 @@ export const NOINDEX_PATHS: readonly string[] = [
   PATHS.failure,
   PATHS.account,
   PATHS.wellnessInscricao,
+  PATHS.consultingPreCadastro,
 ];

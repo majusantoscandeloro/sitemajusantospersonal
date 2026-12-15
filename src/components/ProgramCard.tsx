@@ -6,7 +6,8 @@ import { useCart } from '@/context/CartContext';
 import { getProductById, formatPrice, isProductAvailable } from '@/lib/products';
 import { getCatalogItemById } from '@/data/catalog';
 import { getCatalogItemPath } from '@/lib/slugs';
-import { CONSULTORIA_PRECADASTRO_URL } from '@/config/site';
+import { consultingPreCadastroPath } from '@/config/site';
+import { preCadastroPlanFromProductId } from '@/lib/preCadastroPlan';
 import { trackPreCadastroClick } from '@/lib/serviceLead';
 import { Button } from './ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -185,10 +186,8 @@ const ProgramCard = memo(({
     <div onClick={(e) => e.stopPropagation()}>
       {product && isConsultoria ? (
         <div className="space-y-2">
-          <a
-            href={CONSULTORIA_PRECADASTRO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to={consultingPreCadastroPath(preCadastroPlanFromProductId(product.productId))}
             onClick={(e) => {
               e.stopPropagation();
               trackPreCadastroClick({
@@ -202,7 +201,7 @@ const ProgramCard = memo(({
             aria-label={`Fazer pré-cadastro na ${title}`}
           >
             Fazer pré-cadastro
-          </a>
+          </Link>
           {detailsLink}
         </div>
       ) : product ? (

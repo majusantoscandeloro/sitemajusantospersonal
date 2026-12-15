@@ -12,6 +12,7 @@ export const GA4_CURRENCY = 'BRL';
 
 export const GA4_EVENTS = {
   preCadastroClick: 'consultoria_pre_cadastro_click',
+  preCadastroConcluido: 'consultoria_pre_cadastro_concluido',
   addToCart: 'add_to_cart',
   beginCheckout: 'begin_checkout',
   purchase: 'purchase',

@@ -22,10 +22,11 @@ import { MAJUNITY_GO_VALUE_COPY, ProgramDetails } from '@/data/programDetails';
 import { useCart } from '@/context/CartContext';
 import { formatPrice, getProductById, isProductAvailable } from '@/lib/products';
 import { trackViewContent } from '@/lib/pixel';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import WhatsAppIcon from './icons/WhatsApp';
-import { CONSULTORIA_PRECADASTRO_URL } from '@/config/site';
+import { consultingPreCadastroPath } from '@/config/site';
+import { preCadastroPlanFromProductId } from '@/lib/preCadastroPlan';
 import { preCadastroPageFromPathname, trackPreCadastroClick } from '@/lib/serviceLead';
 
 interface ProgramDetailsModalProps {
@@ -247,10 +248,10 @@ const ProgramDetailsModal = ({ program, open, onOpenChange }: ProgramDetailsModa
             )}
             {isConsultoria ? (
               <>
-                <a
-                  href={CONSULTORIA_PRECADASTRO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={consultingPreCadastroPath(
+                    product ? preCadastroPlanFromProductId(product.productId) : undefined,
+                  )}
                   onClick={() => {
                     if (!product) return;
                     trackPreCadastroClick({
@@ -263,7 +264,7 @@ const ProgramDetailsModal = ({ program, open, onOpenChange }: ProgramDetailsModa
                   className={`inline-flex items-center justify-center ${ctaButtonClass} border-0 bg-gradient-to-r from-[#b84f3e] to-[#743b38] text-primary-foreground shadow-sm transition-[filter] duration-200 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background`}
                 >
                   Fazer pré-cadastro
-                </a>
+                </Link>
                 <a
                   href={whatsappUrl}
                   target="_blank"

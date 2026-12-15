@@ -67,10 +67,10 @@ afterEach(() => {
 });
 
 describe('pré-cadastro', () => {
-  it('registra a dependência da conclusão no AppOnFit e não dispara esse evento', () => {
+  it('clique não dispara conclusão; conclusão só após gravação no formulário interno', () => {
+    expect(PRE_CADASTRO_CONCLUSION_DEPENDENCY).toContain('pre_cadastros');
+    expect(PRE_CADASTRO_CONCLUSION_DEPENDENCY).toContain('/consultoria-online/pre-cadastro');
     expect(PRE_CADASTRO_CONCLUSION_DEPENDENCY).toContain('AppOnFit');
-    expect(PRE_CADASTRO_CONCLUSION_DEPENDENCY).toContain('https://apponfit.web.app/');
-    expect(PRE_CADASTRO_CONCLUSION_DEPENDENCY).toContain('consultoria_pre_cadastro_concluido');
     setConsent('accepted');
     installTags();
 
@@ -83,7 +83,7 @@ describe('pré-cadastro', () => {
       }),
     ).toBe(true);
 
-    expect(gaEvents('consultoria_pre_cadastro_concluido')).toHaveLength(0);
+    expect(gaEvents(GA4_EVENTS.preCadastroConcluido)).toHaveLength(0);
     expect(gaEvents(GA4_EVENTS.preCadastroClick)).toEqual([
       {
         page: 'home',
@@ -131,13 +131,17 @@ describe('pré-cadastro', () => {
     expect(gaEvents(GA4_EVENTS.preCadastroClick)).toHaveLength(1);
   });
 
-  it('reconhece o destino externo e a página do clique', () => {
+  it('reconhece destino interno, externo e a página do clique', () => {
     expect(isConsultoriaPreCadastroUrl('https://apponfit.web.app/')).toBe(true);
     expect(isConsultoriaPreCadastroUrl('https://apponfit.web.app/inicio?plano=mensal')).toBe(true);
     expect(isConsultoriaPreCadastroUrl('https://apponfit.web.app.evil.com/')).toBe(false);
+    expect(isConsultoriaPreCadastroUrl('/consultoria-online/pre-cadastro')).toBe(true);
     expect(isConsultoriaPreCadastroUrl('https://majusantos.com.br/consultoria-online')).toBe(false);
     expect(preCadastroPageFromPathname('/')).toBe('home');
     expect(preCadastroPageFromPathname('/consultoria-online')).toBe('consultoria_online');
+    expect(preCadastroPageFromPathname('/consultoria-online/pre-cadastro')).toBe(
+      'consultoria_online',
+    );
     expect(preCadastroPageFromPathname('/links')).toBe('links');
   });
 

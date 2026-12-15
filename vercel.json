@@ -53,6 +53,10 @@
     {
       "source": "/eventos/wellness-experience/inscricao",
       "destination": "/spa.html"
+    },
+    {
+      "source": "/consultoria-online/pre-cadastro",
+      "destination": "/spa.html"
     }
   ]
 }

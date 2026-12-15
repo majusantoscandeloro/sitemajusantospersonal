@@ -25,13 +25,14 @@ import WhatsAppIcon from '@/components/icons/WhatsApp';
 import {
   CONSULTING_SEO_DESCRIPTION,
   CONSULTING_SEO_TITLE,
-  CONSULTORIA_PRECADASTRO_URL,
   CREF_NUMBER,
   PATHS,
+  consultingPreCadastroPath,
 } from '@/config/site';
 import { getConsultingCatalogItems, type CatalogItem } from '@/data/catalog';
 import { CONSULTING_FAQ } from '@/data/consultingFaq.mjs';
 import { programDetails } from '@/data/programDetails';
+import { preCadastroPlanFromProductId } from '@/lib/preCadastroPlan';
 import { titleWithBrand } from '@/lib/seo';
 import { buildConsultingServiceJsonLd } from '@/lib/schema';
 import { formatPrice } from '@/lib/products';
@@ -322,10 +323,8 @@ function PlanCard({
         ))}
       </ul>
       <div className="mt-6 space-y-2">
-        <a
-          href={CONSULTORIA_PRECADASTRO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to={consultingPreCadastroPath(preCadastroPlanFromProductId(plan.productId))}
           onClick={() => {
             trackPlan('planos');
             trackPreCadastroClick({
@@ -339,7 +338,7 @@ function PlanCard({
           aria-label={`Fazer pré-cadastro na ${planName}`}
         >
           Fazer pré-cadastro
-        </a>
+        </Link>
         <button type="button" onClick={onDetails} className={`${secondaryBtn} w-full`}>
           Ver condições do plano
         </button>
@@ -420,8 +419,20 @@ const Consulting = () => {
                 <p>Tudo isso diretamente pelo meu aplicativo, independentemente de onde você esteja.</p>
               </div>
               <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap">
-                <a href="#planos" onClick={() => trackPlan('hero')} className={primaryBtn}>
-                  Quero começar minha evolução
+                <Link
+                  to={PATHS.consultingPreCadastro}
+                  onClick={() =>
+                    trackPreCadastroClick({
+                      page: PAGE,
+                      cta_position: 'hero',
+                    })
+                  }
+                  className={primaryBtn}
+                >
+                  Fazer meu pré-cadastro
+                </Link>
+                <a href="#planos" onClick={() => trackPlan('hero')} className={secondaryBtn}>
+                  Ver planos e valores
                 </a>
                 <a href="#resultados" className={secondaryBtn}>
                   Ver resultados das alunas

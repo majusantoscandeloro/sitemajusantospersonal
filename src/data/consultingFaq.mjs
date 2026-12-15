@@ -58,6 +58,6 @@ export const CONSULTING_FAQ = [
   },
   {
     q: 'Como contratar a consultoria online?',
-    a: 'Escolha o plano nesta página e faça o pré-cadastro. Esse é o fluxo da consultoria, separado do carrinho dos programas. Se preferir alinhar uma dúvida antes, fale comigo no WhatsApp.',
+    a: 'Você pode fazer o pré-cadastro logo no topo da página ou escolher um plano e seguir pelo botão do card. O formulário fica em /consultoria-online/pre-cadastro, separado do carrinho dos programas. Se preferir alinhar uma dúvida antes, fale comigo no WhatsApp.',
   },
 ];
