@@ -1,11 +1,25 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SeoHead from '@/components/SeoHead';
-import { PATHS, SITE_NAME, WHATSAPP_URL } from '@/config/site';
+import {
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  PATHS,
+  SITE_NAME,
+  WHATSAPP_URL,
+} from '@/config/site';
+import CancelContactForm from '@/components/CancelContactForm';
 import { clearConsent } from '@/lib/consent';
 import { titleWithBrand } from '@/lib/seo';
+import { serviceWhatsAppUrl, trackServiceLead } from '@/lib/serviceLead';
+
+const CANCEL_WHATSAPP_URL = serviceWhatsAppUrl(
+  'contato_geral',
+  'Olá, Maju! Vim pelo site e quero comunicar a desistência da compra de um programa digital.',
+);
 
 function LegalShell({
   title,
@@ -18,6 +32,18 @@ function LegalShell({
   path: string;
   children: ReactNode;
 }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    const id = location.hash.replace(/^#/, '');
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    window.setTimeout(() => {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }, [location.hash, location.pathname]);
+
   return (
     <div className="min-h-screen bg-background">
       <SeoHead title={titleWithBrand(title)} description={description} path={path} />
@@ -25,7 +51,7 @@ function LegalShell({
       <main className="container mx-auto max-w-3xl px-4 py-12 md:py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#743B38]">Maju Santos</p>
         <h1 className="mt-2 font-display text-3xl font-bold text-[#171717] md:text-5xl">{title}</h1>
-        <p className="mt-4 text-sm text-[#6F6A68]">Atualizado em 14 de outubro de 2026.</p>
+        <p className="mt-4 text-sm text-[#6F6A68]">Atualizado em 15 de dezembro de 2026.</p>
         <div className="mt-8 space-y-8 text-sm leading-relaxed text-[#343131] md:text-base">{children}</div>
       </main>
       <Footer />
@@ -33,9 +59,17 @@ function LegalShell({
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  title,
+  id,
+  children,
+}: {
+  title: string;
+  id?: string;
+  children: ReactNode;
+}) {
   return (
-    <section>
+    <section id={id} className={id ? 'scroll-mt-28' : undefined}>
       <h2 className="font-display text-2xl font-bold text-[#171717]">{title}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </section>
@@ -107,6 +141,48 @@ export function TermsPage() {
       <Section title="Acesso">
         <p>A liberação do programa depende da confirmação do pagamento e do e-mail informado. Se esse e-mail já tiver conta no Majunity GO, entre com ela. Criar outra conta com outro e-mail não transfere a compra.</p>
       </Section>
+      <Section id="cancelamento" title="Cancelamento de programas digitais">
+        <p>
+          Se você comprou um programa de treino pelo site, pode desistir da compra em até 7 dias corridos,
+          contados da contratação ou do recebimento do programa, conforme o caso. Dentro desse prazo, você
+          tem direito à devolução integral do valor pago, sem precisar justificar a decisão. Para comunicar
+          sua desistência, use{' '}
+          <CancelContactForm />
+          {' '}pelo site. Você também pode usar nosso{' '}
+          <a className="font-semibold text-[#C15847]" href={CONTACT_MAILTO}>
+            e-mail
+          </a>{' '}
+          ou{' '}
+          <a
+            className="font-semibold text-[#C15847]"
+            href={CANCEL_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackServiceLead('contato_geral')}
+          >
+            WhatsApp
+          </a>
+          .
+        </p>
+        <p className="text-sm text-[#6F6A68]">
+          Canais oficiais:{' '}
+          <a className="font-semibold text-[#C15847]" href={CONTACT_MAILTO}>
+            {CONTACT_EMAIL}
+          </a>
+          {' · '}
+          <a
+            className="font-semibold text-[#C15847]"
+            href={CANCEL_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackServiceLead('contato_geral')}
+          >
+            WhatsApp +55 14 91011-7854
+          </a>
+          . Esta seção vale apenas para programas digitais comprados neste site; consultoria e eventos
+          seguem fluxos próprios.
+        </p>
+      </Section>
       <Section title="Saúde">
         <p>O conteúdo é orientação de treino. Não substitui avaliação médica, fisioterapêutica ou nutricional. Interrompa o exercício e procure atendimento se sentir dor aguda, tontura ou mal-estar.</p>
       </Section>
@@ -118,6 +194,11 @@ export function TermsPage() {
           Dúvidas sobre pedido, acesso ou evento:{' '}
           <a className="font-semibold text-[#C15847]" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             WhatsApp oficial
+          </a>
+          {' '}
+          ou{' '}
+          <a className="font-semibold text-[#C15847]" href={CONTACT_MAILTO}>
+            {CONTACT_EMAIL}
           </a>
           . Leia também a{' '}
           <Link className="font-semibold text-[#C15847]" to={PATHS.privacy}>

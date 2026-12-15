@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import aboutImage from '@/assets/fotos atuais maju/IMG_7212.webp';
-import { PATHS } from '@/config/site';
+import { CREF_NUMBER, PATHS } from '@/config/site';
 import LazyImage from './LazyImage';
 import AnimatedSection from './AnimatedSection';
 
@@ -43,8 +43,8 @@ const AboutSection = () => {
               <div className="space-y-4 text-base leading-relaxed text-[#6F6A68] md:text-lg">
                 <p>
                   Sou Maria Julia Candeloro dos Santos, Personal Trainer e graduada em Educação
-                  Física. Há mais de 6 anos ajudo mulheres a tornarem o treino parte da rotina e a
-                  evoluírem com mais confiança, constância e propósito.
+                  Física (CREF {CREF_NUMBER}). Há mais de 6 anos ajudo mulheres a tornarem o treino
+                  parte da rotina e a evoluírem com mais confiança, constância e propósito.
                 </p>
                 <p>
                   Ao longo desses anos, acompanhei diferentes objetivos, níveis e realidades. Foi

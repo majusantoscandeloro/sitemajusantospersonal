@@ -193,10 +193,21 @@ function personNode() {
       addressRegion: 'SP',
       addressCountry: 'BR',
     },
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'Graduação em Educação Física',
-    },
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Graduação em Educação Física',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'Professional License',
+        name: 'CREF 185447-G/SP',
+        recognizedBy: {
+          '@type': 'Organization',
+          name: 'Conselho Regional de Educação Física — São Paulo',
+        },
+      },
+    ],
     knowsAbout: [
       'Treinamento feminino',
       'Personal trainer',
@@ -373,6 +384,16 @@ function buildPages(catalog, intentMap) {
               availability: p.available
                 ? 'https://schema.org/InStock'
                 : 'https://schema.org/PreOrder',
+              hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'BR',
+                returnPolicyCategory:
+                  'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 7,
+                returnFees: 'https://schema.org/FreeReturn',
+                refundType: 'https://schema.org/FullRefund',
+                merchantReturnLink: absoluteUrl('/termos#cancelamento'),
+              },
             },
           },
           breadcrumb([
@@ -703,6 +724,8 @@ function buildPages(catalog, intentMap) {
       <main style="padding:24px;font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;line-height:1.5">
         <h1>Termos de uso</h1>
         <p>Cada pagamento no Mercado Pago libera um programa no Majunity GO, na conta do e-mail informado. A consultoria VIP é um serviço individual, separado dos programas de treinamento. O treino não substitui orientação médica.</p>
+        <h2 id="cancelamento">Cancelamento de programas digitais</h2>
+        <p>Se você comprou um programa de treino pelo site, pode desistir da compra em até 7 dias corridos, contados da contratação ou do recebimento do programa, conforme o caso. Dentro desse prazo, você tem direito à devolução integral do valor pago, sem precisar justificar a decisão. Para comunicar sua desistência, use Entrar em contato pelo site, ou o e-mail ou WhatsApp oficiais.</p>
         <p><a href="/privacidade">Política de privacidade</a></p>
       </main>`,
   });
@@ -756,5 +779,18 @@ for (const page of pages) {
   console.log(`prerender: ${page.path} → ${out.replace(ROOT + '\\', '').replace(ROOT + '/', '')}`);
 }
 
-console.log(`Prerender concluído: ${count} páginas + spa.html (fallback transacional)`);
+// 404.html: na Vercel, este arquivo é servido com HTTP 404 para rotas inexistentes.
+const notFoundRoot = render('/rota-inexistente-prerender-404');
+const notFoundHtml = applySeo(template, {
+  title: titleWithBrand('Página não encontrada'),
+  description:
+    'A página que você procura não existe. Veja os programas de treino ou a consultoria online da Maju Santos.',
+  path: '/404',
+  robots: 'noindex, follow',
+  rootHtml: notFoundRoot,
+  hydrate: true,
+});
+writeFileSync(join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(`Prerender concluído: ${count} páginas + spa.html + 404.html`);
 console.log(`SITE_URL=${SITE_URL}`);

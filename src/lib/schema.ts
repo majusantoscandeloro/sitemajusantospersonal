@@ -12,6 +12,8 @@ import {
   PERSONAL_SEO_TITLE,
   PROGRAMS_SEO_DESCRIPTION,
   PROGRAMS_SEO_TITLE,
+  CREF_NUMBER,
+  LEGAL_NAME,
   SITE_NAME,
   SITE_URL,
   TIKTOK_URL,
@@ -56,7 +58,7 @@ export function buildPersonJsonLd(): Record<string, unknown> {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE_NAME,
-    alternateName: 'Maria Julia Candeloro dos Santos',
+    alternateName: LEGAL_NAME,
     jobTitle: 'Personal Trainer',
     description:
       'Personal trainer graduada em Educação Física, com atendimento presencial em Marília e consultoria online para mulheres.',
@@ -64,10 +66,21 @@ export function buildPersonJsonLd(): Record<string, unknown> {
     image: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
     telephone: WHATSAPP_DISPLAY,
     address: MARILIA_ADDRESS,
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'Graduação em Educação Física',
-    },
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Graduação em Educação Física',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'Professional License',
+        name: `CREF ${CREF_NUMBER}`,
+        recognizedBy: {
+          '@type': 'Organization',
+          name: 'Conselho Regional de Educação Física — São Paulo',
+        },
+      },
+    ],
     knowsAbout: [
       'Treinamento feminino',
       'Personal trainer',
@@ -135,6 +148,12 @@ export function buildHomeJsonLd(): Record<string, unknown> {
   };
 }
 
+/**
+ * Product/Offer para páginas de programa.
+ * Sem shippingDetails (produto digital). Sem review/aggregateRating até haver
+ * avaliações reais daquele programa na página. hasMerchantReturnPolicy espelha
+ * /termos#cancelamento (7 dias, devolução integral, só programas digitais).
+ */
 export function buildProgramProductJsonLd(item: CatalogItem): Record<string, unknown> {
   const slug = getCatalogItemSlug(item);
   const path = getCatalogItemPath(item);
@@ -149,6 +168,15 @@ export function buildProgramProductJsonLd(item: CatalogItem): Record<string, unk
     availability: isBuyable
       ? 'https://schema.org/InStock'
       : 'https://schema.org/PreOrder',
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'BR',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 7,
+      returnFees: 'https://schema.org/FreeReturn',
+      refundType: 'https://schema.org/FullRefund',
+      merchantReturnLink: absoluteUrl(`${PATHS.terms}#cancelamento`),
+    },
   };
 
   const product: Record<string, unknown> = {

@@ -26,6 +26,7 @@ import {
   CONSULTING_SEO_DESCRIPTION,
   CONSULTING_SEO_TITLE,
   CONSULTORIA_PRECADASTRO_URL,
+  CREF_NUMBER,
   PATHS,
 } from '@/config/site';
 import { getConsultingCatalogItems, type CatalogItem } from '@/data/catalog';
@@ -741,9 +742,9 @@ const Consulting = () => {
               <div className="mt-5 space-y-4 text-base leading-relaxed text-[#343131] md:text-lg">
                 <p>Prazer, eu sou a Maju Santos!</p>
                 <p>
-                  Sou Maria Julia Candeloro dos Santos, personal trainer graduada em Educação Física.
-                  Há mais de 6 anos, ajudo mulheres a construírem uma rotina de treinamento com mais
-                  confiança, estratégia e propósito.
+                  Sou Maria Julia Candeloro dos Santos, personal trainer graduada em Educação Física
+                  (CREF {CREF_NUMBER}). Há mais de 6 anos, ajudo mulheres a construírem uma rotina de
+                  treinamento com mais confiança, estratégia e propósito.
                 </p>
                 <p>
                   Ao longo da minha trajetória, acompanhei mais de 500 alunas com diferentes

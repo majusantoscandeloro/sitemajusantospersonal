@@ -14,6 +14,11 @@ export const SITE_URL = (
 export const SITE_NAME = 'Maju Santos';
 export const SITE_TAGLINE = 'Personal Trainer em Marília, Consultoria e Programas';
 
+/** Nome civil e registro profissional (CREF) exibidos no site. */
+export const LEGAL_NAME = 'Maria Julia Candeloro dos Santos';
+export const CREF_NUMBER = '185447-G/SP';
+export const CREF_LINE = `${LEGAL_NAME} · CREF ${CREF_NUMBER}`;
+
 export const DEFAULT_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
   'Personal trainer presencial em Marília, consultoria online personalizada para todo o Brasil e programas de treino no Majunity GO.';
@@ -42,6 +47,10 @@ export const DEFAULT_OG_IMAGE_PATH = '/og-image.jpg?v=2';
 export const WHATSAPP_NUMBER = '5514910117854';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const WHATSAPP_DISPLAY = '+55 14 91011-7854';
+
+/** E-mail público de atendimento (programas, parcerias e dúvidas). */
+export const CONTACT_EMAIL = 'majuscandeloro@outlook.com';
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/majusantospersonal/';
 export const TIKTOK_URL = 'https://www.tiktok.com/@majusantospersonal';

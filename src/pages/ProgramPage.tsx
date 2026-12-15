@@ -274,6 +274,14 @@ const ProgramPage = () => {
                 <WhatsAppIcon size={18} className="shrink-0" />
                 Falar no WhatsApp
               </a>
+              <p className="pt-1 text-center text-sm text-foreground/70">
+                <Link
+                  to={`${PATHS.terms}#cancelamento`}
+                  className="font-medium text-[#C15847] underline-offset-2 hover:underline"
+                >
+                  Condições de compra e cancelamento
+                </Link>
+              </p>
             </div>
           </div>
         </div>

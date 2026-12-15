@@ -82,18 +82,10 @@ const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname === '/';
-  const isLinksPage = location.pathname === PATHS.links;
-  const isUgcPage = location.pathname === PATHS.ugcCreator;
-  /** Em Links/UGC: menu enxuto para não misturar com o site principal. */
-  const isCreatorNav = isLinksPage || isUgcPage;
   const { user, logout, loading: authLoading } = useAuth();
   const { clearCart } = useCart();
 
-  const navLinks = isLinksPage
-    ? allNavLinks.filter((link) => link.href === PATHS.ugcCreator)
-    : isUgcPage
-      ? allNavLinks.filter((link) => link.href === PATHS.links)
-      : allNavLinks;
+  const navLinks = allNavLinks;
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     link: (typeof navLinks)[number],
@@ -187,20 +179,12 @@ const Header = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex h-[64px] items-center justify-between md:h-[72px]">
-          {/* Logo — em Links/UGC não leva ao site principal */}
-          {isCreatorNav ? (
+          <a href="/" onClick={handleLogoClick} className="flex items-center gap-2">
             <span className="font-display text-lg font-bold tracking-tight md:text-xl">
               <span className="text-[#C15847]">Maju</span>{' '}
               <span className="text-[#171717]">Santos</span>
             </span>
-          ) : (
-            <a href="/" onClick={handleLogoClick} className="flex items-center gap-2">
-              <span className="font-display text-lg font-bold tracking-tight md:text-xl">
-                <span className="text-[#C15847]">Maju</span>{' '}
-                <span className="text-[#171717]">Santos</span>
-              </span>
-            </a>
-          )}
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-4 2xl:gap-6" role="navigation" aria-label="Menu principal">
@@ -226,53 +210,49 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center gap-3">
-            {!isCreatorNav && (
-              <>
-                <CartButton />
+            <CartButton />
 
-                {/* Auth Controls - Desktop */}
-                {!authLoading && (
-                  <>
-                    {user ? (
-                      <div className="flex items-center gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-sm text-[#6F6A68]"
-                          onClick={() => navigate('/minha-conta')}
-                        >
-                          <User className="w-4 h-4 mr-1" />
-                          Conta
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-sm text-[#6F6A68] hover:text-destructive"
-                          onClick={handleLogout}
-                          disabled={isLoggingOut}
-                        >
-                          {isLoggingOut ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                          ) : (
-                            <LogOut className="w-4 h-4" />
-                          )}
-                        </Button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setShowAuthModal(true)}
-                        className="
-                          text-sm font-medium
-                          text-[#171717]/75
-                          transition-colors
-                          hover:text-[#C15847]
-                        "
-                      >
-                        Área do aluno
-                      </button>
-                    )}
-                  </>
+            {/* Auth Controls - Desktop */}
+            {!authLoading && (
+              <>
+                {user ? (
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-sm text-[#6F6A68]"
+                      onClick={() => navigate('/minha-conta')}
+                    >
+                      <User className="w-4 h-4 mr-1" />
+                      Conta
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-sm text-[#6F6A68] hover:text-destructive"
+                      onClick={handleLogout}
+                      disabled={isLoggingOut}
+                    >
+                      {isLoggingOut ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <LogOut className="w-4 h-4" />
+                      )}
+                    </Button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowAuthModal(true)}
+                    className="
+                      text-sm font-medium
+                      text-[#171717]/75
+                      transition-colors
+                      hover:text-[#C15847]
+                    "
+                  >
+                    Área do aluno
+                  </button>
                 )}
               </>
             )}
@@ -343,22 +323,20 @@ const Header = () => {
           );
           })}
           
-          {!isCreatorNav && (
-            <a
-              href="/cart"
-              onClick={(e) => {
-                e.preventDefault();
-                setIsMobileMenuOpen(false);
-                navigate('/cart');
-              }}
-              className="rounded-lg px-3 py-3 text-lg font-medium text-[#171717] hover:text-primary"
-            >
-              Carrinho
-            </a>
-          )}
+          <a
+            href="/cart"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsMobileMenuOpen(false);
+              navigate('/cart');
+            }}
+            className="rounded-lg px-3 py-3 text-lg font-medium text-[#171717] hover:text-primary"
+          >
+            Carrinho
+          </a>
 
           {/* Auth Controls - Mobile */}
-          {!isCreatorNav && !authLoading && (
+          {!authLoading && (
             <>
               {user ? (
                 <>

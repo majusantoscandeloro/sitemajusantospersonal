@@ -32,6 +32,7 @@ import Eventos from "./pages/Eventos";
 import UgcCreator from "./pages/UgcCreator";
 import WellnessExperience from "./pages/WellnessExperience";
 import { PrivacyPage, TermsPage } from "./pages/Legal";
+import NotFound from "./pages/NotFound";
 
 const Cart = lazy(() => import("./pages/Cart"));
 const Checkout = lazy(() => import("./pages/Checkout"));
@@ -40,7 +41,6 @@ const Pending = lazy(() => import("./pages/Pending"));
 const Failure = lazy(() => import("./pages/Failure"));
 const MyAccount = lazy(() => import("./pages/MyAccount"));
 const LegacyWellnessRedirect = lazy(() => import("./pages/LegacyWellnessRedirect"));
-const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient({
   defaultOptions: {

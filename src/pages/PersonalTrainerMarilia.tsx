@@ -20,6 +20,7 @@ import SkipToContent from '@/components/SkipToContent';
 import PageBreadcrumb, { homeCrumb } from '@/components/PageBreadcrumb';
 import WhatsAppIcon from '@/components/icons/WhatsApp';
 import {
+  CREF_NUMBER,
   GOOGLE_BUSINESS_PROFILE_URL,
   PATHS,
   PERSONAL_SEO_DESCRIPTION,
@@ -328,9 +329,9 @@ const PersonalTrainerMarilia = () => {
               <div className="mt-5 space-y-4 text-base leading-relaxed text-[#343131] md:text-lg">
                 <p>Prazer, eu sou a Maju Santos!</p>
                 <p>
-                  Sou Maria Julia Candeloro dos Santos, personal trainer graduada em Educação Física.
-                  Há mais de 6 anos, ajudo mulheres a construírem uma relação mais positiva com o
-                  treino e a evoluírem com confiança, constância e propósito.
+                  Sou Maria Julia Candeloro dos Santos, personal trainer graduada em Educação Física
+                  (CREF {CREF_NUMBER}). Há mais de 6 anos, ajudo mulheres a construírem uma relação mais
+                  positiva com o treino e a evoluírem com confiança, constância e propósito.
                 </p>
                 <p>
                   Ao longo da minha trajetória, já acompanhei mais de 500 alunas, com diferentes

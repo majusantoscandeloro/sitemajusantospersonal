@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ShoppingCart, Trash2, ArrowLeft } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -143,6 +143,14 @@ const Cart = () => {
               >
                 Ir para Checkout
               </Button>
+              <p className="pt-1 text-center text-sm text-muted-foreground">
+                <Link
+                  to={`${PATHS.terms}#cancelamento`}
+                  className="font-medium text-[#C15847] underline-offset-2 hover:underline"
+                >
+                  Condições de compra e cancelamento
+                </Link>
+              </p>
             </div>
           </div>
         </div>
