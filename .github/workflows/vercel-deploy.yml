@@ -41,22 +41,53 @@ jobs:
       - name: Deploy to Vercel
         id: vercel-deploy
         run: |
-          set -o pipefail
-          test -f dist/vercel.json
-          test -f dist/index.html
-          test -f dist/spa.html
+          set -uo pipefail
+
+          missing=0
+          for f in dist/vercel.json dist/index.html dist/spa.html dist/404.html; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Arquivo ausente: $f"
+              missing=1
+            else
+              echo "OK: $f"
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Build incompleto: faltam arquivos obrigatórios em dist/"
+            ls -la dist || true
+            exit 1
+          fi
+
+          # Captura stdout/stderr sem perder o código de saída do vercel.
+          # O Actions mascara automaticamente valores de secrets no log.
+          set +e
           if [ "${{ github.event_name }}" == "pull_request" ]; then
             OUTPUT=$(vercel deploy dist --yes --token="${{ secrets.VERCEL_TOKEN }}" --scope="${{ secrets.VERCEL_ORG_ID }}" 2>&1)
-            echo "$OUTPUT"
-            DEPLOY_URL=$(echo "$OUTPUT" | grep -oE 'https://[^[:space:]]+\.vercel\.app' | head -1)
-            echo "preview_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
-            echo "🚀 Preview deployment: $DEPLOY_URL"
+            STATUS=$?
           else
             OUTPUT=$(vercel deploy dist --prod --yes --token="${{ secrets.VERCEL_TOKEN }}" --scope="${{ secrets.VERCEL_ORG_ID }}" 2>&1)
-            echo "$OUTPUT"
-            DEPLOY_URL=$(echo "$OUTPUT" | grep -oE 'https://[^[:space:]]+\.vercel\.app' | head -1)
+            STATUS=$?
+          fi
+          set -e
+
+          echo "$OUTPUT"
+
+          if [ "$STATUS" -ne 0 ]; then
+            echo "::error::vercel deploy falhou com código $STATUS"
+            exit "$STATUS"
+          fi
+
+          DEPLOY_URL=$(echo "$OUTPUT" | grep -oE 'https://[^[:space:]]+\.vercel\.app' | head -1 || true)
+          if [ -z "$DEPLOY_URL" ]; then
+            echo "::warning::Deploy concluiu, mas não foi possível extrair a URL *.vercel.app da saída"
+          fi
+
+          if [ "${{ github.event_name }}" == "pull_request" ]; then
+            echo "preview_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+            echo "Preview deployment: $DEPLOY_URL"
+          else
             echo "production_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
-            echo "✅ Production deployment: $DEPLOY_URL"
+            echo "Production deployment: $DEPLOY_URL"
           fi
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
